@@ -50,10 +50,6 @@
       "destination": "/from-a-dad.html"
     },
     {
-      "source": "/saturday-mornings",
-      "destination": "/saturday-mornings.html"
-    },
-    {
       "source": "/((?!api/)(?!.*\\.).*)",
       "destination": "/index.html"
     }
