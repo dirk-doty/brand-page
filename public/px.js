@@ -12,9 +12,11 @@
   fbq('track', 'PageView');
   var path = location.pathname.replace(/\/$/, '').replace(/\.html$/, '');
   if (path === '/deck' || path === '/deck-preview') fbq('track', 'ViewContent', { content_name: 'Dad Shift sales page' });
+  if (path === '/saturday-mornings') fbq('track', 'ViewContent', { content_name: '52 Saturday Mornings sales page' });
   if (path === '/thanks') {
     var p = new URLSearchParams(location.search).get('p');
     var order = p === 'phone-talk' ? { value: 19, content_name: 'The Phone Talk' }
+      : p === '52' ? { value: 29, content_name: '52 Saturday Mornings' }
       : p === 'both' ? { value: 39, content_name: 'Dad Shift and The Phone Talk' }
       : { value: 29, content_name: 'Dad Shift' };
     order.currency = 'USD';

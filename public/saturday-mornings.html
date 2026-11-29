@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>52 Saturday Mornings That Will Live Forever</title>
+<link rel="icon" type="image/svg+xml" href="/images/mono-pine.svg">
+<link rel="stylesheet" href="/launch.css">
+<style>
+.hero.ty{padding-block:clamp(32px,4vw,44px) clamp(36px,4.4vw,52px)}
+.ty h1{font-size:clamp(40px,5vw,60px);line-height:1.05}
+.ty .lede{margin:14px 0 0;font-size:clamp(19px,1.9vw,22px);color:#F5F6E1;max-width:none}
+.steps{list-style:none;margin:clamp(18px,2.2vw,24px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:1px solid rgba(245,246,225,.3);border-bottom:1px solid rgba(245,246,225,.3)}
+.steps li{display:flex;flex-direction:row;gap:12px;align-items:center;padding:14px 28px 14px 0;color:rgba(245,246,225,.92);font-family:'DM Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
+.steps li+li{border-left:1px solid rgba(245,246,225,.3);padding-left:28px}
+.steps li b{flex:none;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;background:#FFB413;color:#022822;font:500 13px 'DM Mono',ui-monospace,monospace;letter-spacing:0}
+.ty .ty-note{margin:14px 0 0;font-size:14px;line-height:1.5;font-style:italic;color:rgba(245,246,225,.72);max-width:none}
+.ty-gift{margin-top:clamp(28px,3.4vw,40px)}
+.ty-gift h2{font-size:clamp(26px,2.8vw,36px);line-height:1.12;color:#F5F6E1}
+.ty-gift p{margin:10px 0 0;font-size:18px;line-height:1.5;color:#F5F6E1;max-width:none}
+@media (max-width:900px){.steps{grid-template-columns:1fr}.steps li{padding:12px 0}.steps li+li{border-left:0;padding-left:0;border-top:1px solid rgba(245,246,225,.3)}}
+.share{background:#F5F6E1;text-align:left;padding:0}
+.share-grid{--gw:min(50vw,960px);display:grid;grid-template-columns:var(--gw) minmax(0,1fr);align-items:stretch}
+.gift-photo{position:relative;overflow:hidden;background:#022822;color:#F5F6E1;min-height:calc(var(--gw)*.617 + 400px)}
+.gift-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.gift-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#022822 0%,rgba(2,40,34,.9) 30%,rgba(2,40,34,.55) 52%,rgba(2,40,34,.08) 74%,rgba(2,40,34,0) 100%)}
+.gift-copy{position:relative;z-index:1;padding:clamp(40px,6vw,72px) clamp(23px,5vw,56px) 0;max-width:560px;margin-left:auto}
+.gift-copy .eyebrow{color:#FFB413;margin-bottom:12px}
+.gift-title{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.12;text-wrap:balance}
+.gift-title em{color:#FFB413;font-style:italic}
+.gift-what{margin:16px 0 0;font-size:17px;line-height:1.55;color:rgba(245,246,225,.92);max-width:440px}
+.gift-what strong{font-weight:700;color:#F5F6E1}
+.form-wrap{display:flex;align-items:center;justify-content:center;padding:clamp(48px,6vw,96px) clamp(23px,5vw,72px)}
+.form-side{width:100%;max-width:560px;background:#fff;border:2px solid #022822;box-shadow:14px 14px 0 #FFB413;padding:clamp(26px,3.4vw,48px)}
+.form-side h2{margin:0 0 14px;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(28px,2.9vw,40px);line-height:1.12;text-wrap:balance}
+.form-side h2 em{font-style:italic;color:#006C4C}
+.form-side p.lede{margin:0 0 26px;font-size:18px;line-height:1.55;max-width:none}
+.fields{display:grid;gap:12px}
+.frow{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0;align-items:stretch}
+.frow b{display:flex;align-items:center;justify-content:center;height:56px;border-radius:0;background:#022822;color:#FFB413;font:500 16px 'DM Mono',ui-monospace,monospace}
+.frow input{width:100%;height:56px;padding:0 16px;border:2px solid #022822;border-left:0;border-radius:0;background:#F5F6E1;color:#022822;font:500 16px 'DM Mono',ui-monospace,monospace}
+.frow input::placeholder{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(2,40,34,.6);opacity:1}
+.frow input:focus{outline:3px solid #FFB413;outline-offset:0;background:#fff}
+.frow.bad b{background:#B03A0B;color:#fff}
+.frow.bad input{border-color:#B03A0B;background:#fff}
+.sendbtn{display:block;width:100%;height:58px;margin:16px 0 0;border:0;border-radius:0;background:#FF6B01;color:#fff;font:600 18px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s}
+.sendbtn:hover{background:#B03A0B}
+.sendnote{margin:12px 0 0;font-size:15px;line-height:1.5;color:rgba(2,40,34,.7);max-width:none}
+.is-sent .frow b{background:#006C4C;color:#fff}
+.is-sent .sendbtn{background:#006C4C}
+.share .copied{min-height:0;margin:10px 0 0;font-size:14px;color:#B03A0B;text-align:left}
+.share .gift{margin-top:22px}
+.share .eyebrow{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.share p{max-width:none}
+.share h2{text-align:left}
+@media (max-width:1180px){.frow{grid-template-columns:46px minmax(0,1fr)}.frow input{padding:0 12px}.frow input::placeholder{font-size:11.5px;letter-spacing:.05em}}
+@media (min-width:1220px){
+.share-grid{position:relative;overflow:hidden;background:#022822;grid-template-columns:minmax(0,400px) 420px;column-gap:40px;justify-content:start;align-items:start;min-height:clamp(600px,44vw,720px);padding:56px max(24px,calc((100vw - 1056px)/2)) 72px}
+.gift-photo{position:static;overflow:visible;background:none;min-height:0}
+.gift-photo img{object-position:50% 62%}
+.gift-photo::after{background:linear-gradient(180deg,#022822 0%,rgba(2,40,34,.6) 14%,rgba(2,40,34,0) 40%),linear-gradient(90deg,rgba(2,40,34,.93) 0%,rgba(2,40,34,.84) 38%,rgba(2,40,34,.5) 66%,rgba(2,40,34,.12) 100%)}
+.gift-copy{position:relative;z-index:2;max-width:none;padding:0;margin:0}
+.form-wrap{position:relative;z-index:2;display:block;padding:0}
+.form-side{max-width:420px;padding:clamp(24px,2.4vw,34px)}
+.form-side h2{font-size:clamp(26px,2.2vw,32px)}
+.form-side p.lede{font-size:16px;margin-bottom:20px}
+.frow{grid-template-columns:46px minmax(0,1fr)}.frow input{padding:0 12px}.frow input::placeholder{font-size:11.5px;letter-spacing:.05em}
+}
+@media (max-width:1219px){.share-grid{grid-template-columns:1fr}.gift-photo{min-height:700px}.gift-copy{margin-left:0}.form-wrap{padding-right:calc(clamp(23px,5vw,72px) + 8px)}.form-side{box-shadow:8px 8px 0 #FFB413}}
+.sf{background:#0D3B2E;padding:0;border-top:0;font-size:inherit;color:inherit}.sf-in{max-width:1280px;margin:0 auto;padding:36px 24px 32px}
+.sf-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px}
+.sf-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.sf-links span,.sf-links a{font-size:12px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;transition:color .15s}
+.sf-links a:hover{color:#fff}.sf-bar{height:6px;background:#E07820}
+@media (min-width:768px){.sf-in{padding:40px 64px 40px}.sf-row{flex-direction:row;align-items:center}.sf-links{flex-direction:row;align-items:center;gap:32px}}
+/* Buttons in the label font, capitals (Dirk, 19 Nov 2:37pm) */
+.sendbtn{font-family:'DM Mono',monospace;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+</style>
+<script src="/ph.js" defer></script>
+<script src="/px.js" defer></script>
+<style>
+.buy52 ul{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:10px}
+.buy52 li{position:relative;padding-left:28px;font-size:16.5px;line-height:1.45;color:#022822}
+.buy52 li:before{content:"\2713";position:absolute;left:2px;top:0;color:#006C4C;font-weight:700}
+.buy52 .price{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:40px;line-height:1;color:#022822;margin:6px 0 0}
+.buy52 .go{display:block;text-align:center;background:#FF6B01;color:#fff;font-family:'DM Mono',ui-monospace,monospace;font-size:15px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:18px 16px}
+.buy52 .refund{margin:14px 0 0;font-size:14px;line-height:1.5;color:rgba(2,40,34,.75)}
+.buy52 .lab{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#B03A0B}
+</style>
+</head>
+<body>
+<main>
+<section class="share"><div class="share-grid">
+  <div class="gift-photo">
+    <picture><source media="(min-width:1220px)" srcset="/images/thanks-gift-wide.webp"><img src="/images/gift-52-photo.webp" width="1000" height="1210" decoding="async" alt="A dad and his kid sit on a rock above a valley"></picture>
+    <div class="gift-copy">
+      <div class="eyebrow">Dad of the Year</div>
+      <div class="gift-title">52 Saturday Mornings That Will Live <em>Forever</em></div>
+      <p class="gift-what">Your kids get a morning with you every Saturday of the year. We already built the plan. <strong>It&rsquo;s a playbook you print. Every sheet tells you what to pack and what to do.</strong> A year from now you&rsquo;ll have a book of 52 photos and memories you&rsquo;ll treasure forever.</p>
+    </div>
+  </div>
+  <div class="form-wrap"><div class="form-side buy52">
+    <div class="lab">The playbook</div>
+    <p class="price">$29</p>
+    <ul><li>A morning with your kids for every Saturday of the year.</li><li>Every sheet tells you what to pack and what to do.</li><li>Print it tonight and start this Saturday.</li></ul>
+    <a class="go" href="https://buy.stripe.com/5kQ5kF6984ulc3N4fTes00d" data-cta="buy-52">Get 52 Saturday Mornings for $29</a>
+    <p class="refund">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re happy.</p>
+  </div></div>
+</div></section>
+</main>
+<footer class="sf"><div class="sf-in"><div class="sf-row">
+  <div style="opacity:.4"><img src="/images/logo-dark.png" alt="Dad of the Year" width="140" style="display:block;max-width:100%;height:auto;filter:brightness(0) invert(1)"></div>
+  <div class="sf-links"><span>&copy; 2026 Dad of the Year, LLC.</span><span>All Rights Reserved.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div>
+</div></div><div class="sf-bar"></div></footer>
+</body>
+</html>

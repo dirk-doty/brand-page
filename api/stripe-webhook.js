@@ -12,10 +12,12 @@ const PRICES = {
   price_1UUtpxRSkOmNEmoxjumeVMCo: 'phone',  // The Phone Talk $19
   price_1UVdfQRSkOmNEmoxE3vxHq7a: 'reset',  // The Reset $149
   price_1Uccm1RSkOmNEmoxXwJRoG9D: 'both',   // Dad Shift and The Phone Talk $39 (the bundle tile)
+  price_1UhEquRSkOmNEmoxU1nwndPS: 'b52',    // 52 Saturday Mornings That Will Live Forever $29 (sold on its own)
 };
-const TAGS = { deck: 25434786, phone: 25434787, reset: 25434788 };
+const TAGS = { deck: 25434786, phone: 25434787, reset: 25434788, b52: 26601154 };
 const WELCOME_SEQUENCE = 2958112; // Dad Shift welcome
 const PHONE_TALK_SEQUENCE = 2974405; // The Phone Talk welcome, for a dad who bought only The Phone Talk
+const PLAYBOOK_SEQUENCE = 2991521; // 52 Saturday Mornings welcome, for a dad who bought only the playbook
 
 async function kit(path, key, body) {
   const r = await fetch(`https://api.kit.com/v4${path}`, {
@@ -76,6 +78,9 @@ export default async function handler(req, res) {
   } else if (bought.has('phone')) {
     const q = await kit(`/sequences/${PHONE_TALK_SEQUENCE}/subscribers`, kitKey, { email_address: email });
     out.sequence = q.status;
+  } else if (bought.has('b52')) {
+    const q = await kit(`/sequences/${PLAYBOOK_SEQUENCE}/subscribers`, kitKey, { email_address: email });
+    out.sequence = q.status;
   }
   // Server side Purchase for Meta. Free test orders (100 percent off code) are not sent.
   const metaToken = process.env.META_CAPI_TOKEN;
@@ -83,7 +88,7 @@ export default async function handler(req, res) {
     const h = (v) => createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex');
     const user = { em: [h(email)] };
     if (name) user.fn = [h(name)];
-    const names = { deck: 'Dad Shift', phone: 'The Phone Talk', reset: 'The Reset' };
+    const names = { deck: 'Dad Shift', phone: 'The Phone Talk', reset: 'The Reset', b52: '52 Saturday Mornings' };
     try {
       const m = await fetch(`https://graph.facebook.com/v21.0/3008122299534568/events?access_token=${encodeURIComponent(metaToken)}`, {
         method: 'POST',
