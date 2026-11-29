@@ -268,6 +268,16 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
 .osent{margin:2px 0 4px;font-size:16.5px;line-height:1.5;color:#022822;font-weight:500}
 .osent.top{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:21px;line-height:1.4;margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid rgba(2,40,34,.18)}
 @media (max-width:820px){.osent.top{font-size:18px}}
+.fold .secs{padding:0;margin:30px 0 26px}
+.fold .cards{gap:10px}
+.fold .card{padding:14px 14px 16px;gap:8px;border-width:3px}
+.fold .card h3{font-size:15px}
+.fold .card .pct{font-size:26px}
+.fold .card p{display:none}
+.fold .tier{font-size:9px;letter-spacing:.12em;padding:3px 6px}
+.osent.top{font-weight:400!important;font-size:19px!important;line-height:1.55!important;color:#022822}
+.osent.top em{font-style:italic;font-weight:700}
+@media (max-width:820px){.fold .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.fold .card{padding:10px}.fold .card h3{font-size:13px;white-space:normal}.fold .card .pct{font-size:20px}.fold .tier{display:none}.osent.top{font-size:17px!important}}
 </style>
 <script src="/ph.js" defer></script>
 <script src="/px.js" defer></script>
@@ -293,12 +303,19 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
       </div>
     </div>
     </div>
+    <div class="secs">
+  <div class="cards">
+    <div class="card c-f" data-k="f"><div class="card-top"><h3>Your fuse</h3><span class="pct"></span></div><div class="bar"><i></i></div><p>How steady you stay when they push every button.</p><span class="tier"></span></div>
+    <div class="card c-m" data-k="m"><div class="card-top"><h3>Your time</h3><span class="pct"></span></div><div class="bar"><i></i></div><p>How much of you your kids get.</p><span class="tier"></span></div>
+    <div class="card c-c" data-k="c"><div class="card-top"><h3>Your corner</h3><span class="pct"></span></div><div class="bar"><i></i></div><p>Who&rsquo;s in your corner, and who you&rsquo;re in it for.</p><span class="tier"></span></div>
+  </div>
+    </div>
     <p class="first">Work on this first: <em id="low"></em></p>
     <p class="bridge" id="bridge"></p>
   </div>
   <div class="fr">
   <div class="ocard">
-    <p class="osent top">The Dad Shift system to catch yourself before you yell this week, without counting to ten, timeouts or another parenting book you won&rsquo;t finish.</p>
+    <p class="osent top">The Dad Shift system to <em>catch yourself before you yell this week,</em> without counting to ten, timeouts or another parenting book you won&rsquo;t finish.</p>
     <div class="otop"><span class="oname" id="oname">Dad Shift</span><span class="oprice" id="oprice">$29</span></div>
     <div class="rx" id="rx" hidden><span class="olabel">Your first three cards, picked from your score</span><span id="rxl"></span></div>
     <div class="olabel">What you get</div>
@@ -312,14 +329,7 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
 </div>
 </div></section>
 
-<section class="secs"><div class="wrap">
-  <p class="intro">Your score is out of 100. Below it are your three sections. The lowest one is where to start this month.</p>
-  <div class="cards">
-    <div class="card c-f" data-k="f"><div class="card-top"><h3>Your fuse</h3><span class="pct"></span></div><div class="bar"><i></i></div><p>How steady you stay when they push every button.</p><span class="tier"></span></div>
-    <div class="card c-m" data-k="m"><div class="card-top"><h3>Your time</h3><span class="pct"></span></div><div class="bar"><i></i></div><p>How much of you your kids get.</p><span class="tier"></span></div>
-    <div class="card c-c" data-k="c"><div class="card-top"><h3>Your corner</h3><span class="pct"></span></div><div class="bar"><i></i></div><p>Who&rsquo;s in your corner, and who you&rsquo;re in it for.</p><span class="tier"></span></div>
-  </div>
-</div></section>
+
 
 <section class="share" id="share"><div class="share-grid">
   <div class="gift-photo">
