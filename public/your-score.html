@@ -322,7 +322,7 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
     <ul class="olist"><li>Know what to say and do the next time your voice starts to climb.</li><li>Each audio card takes under three minutes on your phone.</li><li>Thirteen tough moments covered, from screens off to bedtime.</li><li>Free with your order: <b>52 Saturday Mornings That Will Live Forever</b>, a $19 value.</li></ul>
     <div class="paybox" id="paybox" hidden><div id="pay"></div></div>
     <a class="go" id="go" href="https://buy.stripe.com/00w3cxdBAbWN4BlbIles00a">Get Dad Shift for $29</a>
-    <label class="bump"><input type="checkbox" id="bump"><span><span class="bump-top"><b>Add The Phone Talk.</b> <span class="bump-tag">Bundle for <s>$48</s> $39</span></span><span class="bump-l">Six audio cards for the day before they get their first phone.</span><span class="bump-l">What to say and the rules that keep the peace.</span></span></label>
+    <label class="bump"><input type="checkbox" id="bump"><span><span class="bump-top"><b>Add The Phone Talk.</b> <span class="bump-tag">Add for <s>$19</s> $10</span></span><span class="bump-l">Six audio cards for the day before they get their first phone.</span><span class="bump-l">What to say and the rules that keep the peace.</span></span></label>
   </div>
   <p class="refund">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re happy.</p>
   </div>
@@ -478,7 +478,7 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
     go.href = both ? 'https://buy.stripe.com/dRm7sNcxwf8Z4BlcMpes00b' : 'https://buy.stripe.com/00w3cxdBAbWN4BlbIles00a';
     go.textContent = both ? 'Get both for $39' : 'Get Dad Shift for $29';
     oname.textContent = both ? 'Dad Shift + The Phone Talk' : 'Dad Shift';
-    oprice.innerHTML = both ? '<s>$48</s>$39' : '$29';
+    oprice.innerHTML = both ? '$39' : '$29';
     if (payOn) mountPay();
   }
   go.addEventListener('click', function () {
