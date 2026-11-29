@@ -286,6 +286,15 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
 .osent.top{font-size:23px!important;line-height:1.45!important}
 .osent.top em{color:#FF6B01;font-style:italic;font-weight:700}
 @media (max-width:820px){.osent.top{font-size:19px!important}}
+.ohead{display:flex;flex-direction:column;gap:10px}
+.ohead .olabel{margin:0}
+.oh{margin:0;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(26px,2.2vw,34px);line-height:1.22;color:#022822}
+.oh em{color:#FF6B01;font-style:italic}
+.osub{margin:0;font-size:17px;line-height:1.5;color:rgba(2,40,34,.82)}
+.fold .rec2{margin-top:30px}
+.no-score .rec2{display:none}
+@media (min-width:1400px){.fold .bridge{font-size:18.5px;max-width:600px}.fold .first{font-size:28px}.btxt .band2{font-size:19px}}
+@media (max-width:820px){.oh{font-size:24px}.osub{font-size:16px}.fold .rec2{margin-top:14px}}
 </style>
 <script src="/ph.js" defer></script>
 <script src="/px.js" defer></script>
@@ -320,12 +329,13 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
     </div>
     <p class="first">Work on this first: <em id="low"></em></p>
     <p class="bridge" id="bridge"></p>
+    <p class="first rec2">We recommend: <em>Dad Shift</em></p>
   </div>
   <div class="fr">
   <div class="ocard">
-    <p class="osent top">The Dad Shift system to <em>catch yourself before you yell this week,</em> without counting to ten, timeouts or another parenting book you won&rsquo;t finish.</p>
+    <div class="ohead"><span class="olabel">The Dad Shift system</span><h2 class="oh">Catch yourself <em>before you yell</em> this week.</h2><p class="osub">Without counting to ten, timeouts or another parenting book you won&rsquo;t finish.</p></div>
     <div class="otop"><span class="oname" id="oname">Dad Shift</span><span class="oprice" id="oprice">$29</span></div>
-    <div class="rx" id="rx" hidden><span class="olabel">Your first three cards, picked from your score</span><span id="rxl"></span></div>
+    <div class="rx" id="rx" hidden><span class="olabel">Picked from your score</span><span id="rxl"></span></div>
     <div class="olabel">What you get</div>
     <ul class="olist"><li>Know what to say and do the next time your voice starts to climb.</li><li>Each audio card takes under three minutes on your phone.</li><li>Thirteen tough moments covered, from screens off to bedtime.</li><li>Free with your order: <b>52 Saturday Mornings That Will Live Forever</b>, a $19 value.</li></ul>
     <div class="paybox" id="paybox" hidden><div id="pay"></div></div>
@@ -359,6 +369,13 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
   <h2>Every dad has moments like this. <em>You&rsquo;re not the only one.</em></h2>
   <div style="columns: 3 300px; column-gap: 28px; padding: 12px 8px 24px; overflow-x: clip"><figure style="margin: 0 0 -24px; break-inside: avoid; position: relative; z-index: 1; transform: translateX(0px) rotate(-1.6deg); padding-bottom: 14px"><img src="/images/xproof/x01.webp" width="920" height="454" loading="lazy" decoding="async" alt="A dad's post on X, name and photo blurred" style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid rgba(2,40,34,0.14); box-shadow: 0 10px 28px rgba(2,40,34,0.16)"></figure> <figure style="margin: 0 0 -24px; break-inside: avoid; position: relative; z-index: 2; transform: translateX(18px) rotate(1.2deg); padding-bottom: 14px"><img src="/images/xproof/x02.webp" width="920" height="506" loading="lazy" decoding="async" alt="A dad's post on X, name and photo blurred" style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid rgba(2,40,34,0.14); box-shadow: 0 10px 28px rgba(2,40,34,0.16)"></figure> <figure style="margin: 0 0 -24px; break-inside: avoid; position: relative; z-index: 3; transform: translateX(-10px) rotate(-0.6deg); padding-bottom: 14px"><img src="/images/xproof/x03.webp" width="920" height="305" loading="lazy" decoding="async" alt="A dad's post on X, name and photo blurred" style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid rgba(2,40,34,0.14); box-shadow: 0 10px 28px rgba(2,40,34,0.16)"></figure> <figure style="margin: 0 0 -24px; break-inside: avoid; position: relative; z-index: 4; transform: translateX(14px) rotate(1.8deg); padding-bottom: 14px"><img src="/images/xproof/x04.webp" width="920" height="385" loading="lazy" decoding="async" alt="A dad's post on X, name and photo blurred" style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid rgba(2,40,34,0.14); box-shadow: 0 10px 28px rgba(2,40,34,0.16)"></figure> <figure style="margin: 0 0 -24px; break-inside: avoid; position: relative; z-index: 5; transform: translateX(-16px) rotate(-1.2deg); padding-bottom: 14px"><img src="/images/xproof/x05.webp" width="920" height="385" loading="lazy" decoding="async" alt="A dad's post on X, name and photo blurred" style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid rgba(2,40,34,0.14); box-shadow: 0 10px 28px rgba(2,40,34,0.16)"></figure> <figure style="margin: 0 0 -24px; break-inside: avoid; position: relative; z-index: 6; transform: translateX(8px) rotate(0.8deg); padding-bottom: 14px"><img src="/images/xproof/x07.webp" width="920" height="665" loading="lazy" decoding="async" alt="A dad's post on X, name and photo blurred" style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid rgba(2,40,34,0.14); box-shadow: 0 10px 28px rgba(2,40,34,0.16)"></figure> <figure style="margin: 0 0 -24px; break-inside: avoid; position: relative; z-index: 7; transform: translateX(-6px) rotate(-1.8deg); padding-bottom: 14px"><img src="/images/xproof/x06.webp" width="920" height="385" loading="lazy" decoding="async" alt="A dad's post on X, name and photo blurred" style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid rgba(2,40,34,0.14); box-shadow: 0 10px 28px rgba(2,40,34,0.16)"></figure> <figure style="margin: 0 0 -24px; break-inside: avoid; position: relative; z-index: 8; transform: translateX(16px) rotate(1.4deg); padding-bottom: 14px"><img src="/images/xproof/x08.webp" width="920" height="346" loading="lazy" decoding="async" alt="A dad's post on X, name and photo blurred" style="display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid rgba(2,40,34,0.14); box-shadow: 0 10px 28px rgba(2,40,34,0.16)"></figure></div>
   <p class="by">Built by dads. Dad Shift comes from thousands of real life experiences in the home and guidance from top experts.</p>
+</div></section>
+
+<section class="stakes"><div class="wrap">
+  <div class="eyebrow" style="color:#B03A0B;margin-bottom:14px">What&rsquo;s at stake</div>
+  <div class="l-stk" style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0; margin-top: 6px"><img src="/images/stakes-dad-daughter.webp" width="1280" height="960" loading="lazy" decoding="async" alt="A dad kneels in a meadow, eye to eye with his young daughter." style="display: block; width: 100%; height: 100%; min-height: 300px; object-fit: cover; object-position: 50% 50%"><div style="background: #022822; color: #F5F6E1; padding: clamp(28px, 4vw, 48px); display: flex; align-items: center"><h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.25">Your kids are watching how dad handles pressure, and <em style="color: #FFB413">they learn it from you.</em></h2></div></div><div class="l-stk" style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0"><div style="background: #FF6B01; color: #022822; padding: clamp(24px, 3.2vw, 36px); font-family: 'Libre Baskerville', Georgia, serif; font-size: clamp(19px, 2vw, 23px); line-height: 1.45">If they see you lose it and yell, that&rsquo;s what they&rsquo;ll do one day.</div><div style="background: #BFF3D3; color: #022822; padding: clamp(24px, 3.2vw, 36px); font-family: 'Libre Baskerville', Georgia, serif; font-size: clamp(19px, 2vw, 23px); line-height: 1.45">If they see you stay calm and collected, they&rsquo;ll do that instead.</div></div>
+
+  <p style="text-align:center;margin:40px 0 0"><a class="btn" href="#hero" data-cta="after-stakes">Get Dad Shift for $29</a></p>
 </div></section>
 
 <section class="share" id="share"><div class="share-grid">
