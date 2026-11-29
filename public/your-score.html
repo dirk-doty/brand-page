@@ -266,6 +266,8 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
   .fold .ocard{padding:18px}
 }
 .osent{margin:2px 0 4px;font-size:16.5px;line-height:1.5;color:#022822;font-weight:500}
+.osent.top{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:21px;line-height:1.4;margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid rgba(2,40,34,.18)}
+@media (max-width:820px){.osent.top{font-size:18px}}
 </style>
 <script src="/ph.js" defer></script>
 <script src="/px.js" defer></script>
@@ -296,11 +298,11 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
   </div>
   <div class="fr">
   <div class="ocard">
+    <p class="osent top">The Dad Shift system to catch yourself before you yell this week, without counting to ten, timeouts or another parenting book you won&rsquo;t finish.</p>
     <div class="otop"><span class="oname" id="oname">Dad Shift</span><span class="oprice" id="oprice">$29</span></div>
-    <p class="osent">The Dad Shift system to catch yourself before you yell this week, without counting to ten, timeouts or another parenting book you won&rsquo;t finish.</p>
     <div class="rx" id="rx" hidden><span class="olabel">Your first three cards, picked from your score</span><span id="rxl"></span></div>
     <div class="olabel">What you get</div>
-    <ul class="olist"><li>Thirteen audio cards, each for a tough moment at home.</li><li>Under three minutes a card, on your phone.</li><li>Free with your order: <b>52 Saturday Mornings That Will Live Forever</b>, a $19 value.</li></ul>
+    <ul class="olist"><li>Know what to say and do the next time your voice starts to climb.</li><li>Each audio card takes under three minutes on your phone.</li><li>Thirteen tough moments covered, from screens off to bedtime.</li><li>Free with your order: <b>52 Saturday Mornings That Will Live Forever</b>, a $19 value.</li></ul>
     <div class="paybox" id="paybox" hidden><div id="pay"></div></div>
     <a class="go" id="go" href="https://buy.stripe.com/00w3cxdBAbWN4BlbIles00a">Get Dad Shift for $29</a>
     <label class="bump"><input type="checkbox" id="bump"><span><span class="bump-top"><b>Add The Phone Talk.</b> <span class="bump-tag">Bundle for <s>$48</s> $39</span></span><span class="bump-l">Six audio cards for the day before they get their first phone.</span><span class="bump-l">What to say and the rules that keep the peace.</span></span></label>
@@ -405,7 +407,7 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
     if (!have.length) document.querySelector('.secs').style.display = 'none';
     var lowEl = document.getElementById('low');
     if (low) lowEl.textContent = names[low] + '.'; else lowEl.parentNode.textContent = 'Work on this first';
-    var BR = {"f": "Your kids test your fuse in the same moments every week: screens off, sibling fights, the fifth time you\u2019ve asked. Dad Shift is audio coaching to keep you calm and in command when it counts.", "m": "Start with the time you already have. One blowup at dinner can ruin the whole evening. Dad Shift is audio coaching to keep you calm and in command when it counts. Every order also comes with 52 Saturday Mornings That Will Live Forever, a plan for one morning a week with them.", "c": "A bad day is harder without a dad to text. Dad Shift is audio coaching to keep you calm and in command when it counts. Built by dads. Dad Shift comes from thousands of real life experiences in the home and guidance from top experts."};
+    var BR = {"f": "Your kids test your fuse in the same moments every week: screens off, sibling fights, the fifth time you\u2019ve asked. Dad Shift tells you what to do in that moment, before you yell.", "m": "Start with the time you already have. One blowup at dinner can ruin the whole evening. Dad Shift tells you what to do in that moment, before you yell. Every order also comes with 52 Saturday Mornings That Will Live Forever, a plan for one morning a week with them.", "c": "A bad day is harder without a dad to text. Dad Shift tells you what to do in that moment, before you yell. Built by dads. Dad Shift comes from thousands of real life experiences in the home and guidance from top experts."};
     if (low && BR[low]) document.getElementById('bridge').textContent = BR[low];
     if (fresh) { try { var tries = 0; (function w() { if (window.fbq) window.fbq('track', 'CompleteRegistration'); else if (++tries < 40) setTimeout(w, 250); })(); } catch (e) {} }
   }
