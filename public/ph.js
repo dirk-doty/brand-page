@@ -65,13 +65,13 @@
   }
 
   /* Sections seen, the bundle box and the share button. */
-  function seen(id, name) {
+  function seen(id, name, th) {
     var el = document.getElementById(id); if (!el || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { cap(name); io.disconnect(); } }); }, { threshold: 0.35 });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { cap(name); io.disconnect(); } }); }, { threshold: th || 0.35 });
     io.observe(el);
   }
   function ready() {
-    seen('buy', 'offer seen');
+    seen('buy', 'offer seen', 0.12); /* the order box is taller than a phone screen, so a small share counts */
     seen('share', 'share seen');
     var b = document.getElementById('bump');
     if (b) b.addEventListener('change', function () { cap(b.checked ? 'bundle box ticked' : 'bundle box unticked'); });
