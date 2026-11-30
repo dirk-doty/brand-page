@@ -136,6 +136,7 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
 .proof .by{margin:24px 0 0;font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;color:#006C4C;max-width:720px}
 .stakes{padding-bottom:72px}
 /* the offer: one stack, one button, one order bump */
+.oh em{white-space:nowrap}
 .ocard{background:#F5F6E1;color:#022822;width:100%;max-width:640px;align-self:center;padding:30px;display:flex;flex-direction:column;gap:16px}
 .otop{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:3px solid #022822;padding-bottom:12px}
 .oname{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:28px}
@@ -340,7 +341,7 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
   </div>
   <div class="fr">
   <div class="ocard" id="buy">
-    <div class="ohead"><span class="olabel">The Dad Shift system</span><h2 class="oh">Catch yourself <em>before you yell</em> this week.</h2><p class="osub">Without counting to ten, timeouts or another parenting book you won&rsquo;t finish.</p></div>
+    <div class="ohead"><span class="olabel">The Dad Shift system</span><h2 class="oh" id="oh">Catch yourself <em>before you yell</em>.</h2><p class="osub">Without counting to ten, timeouts or another parenting book you won&rsquo;t finish.</p></div>
     <div class="otop"><span class="oname" id="oname">13 audio cards</span><span class="oprice" id="oprice">$29</span></div>
     <div class="rx" id="rx" hidden><span class="olabel">Picked from your score</span><span id="rxl"></span></div>
     <div class="olabel">What you get</div>
@@ -473,6 +474,10 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
     if (low) lowEl.textContent = names[low] + '.'; else lowEl.parentNode.textContent = 'Work on this first';
     var BR = {"f": "Your kids test your fuse in the same moments every week: screens off, sibling fights, the fifth time you\u2019ve asked. Dad Shift tells you what to do in those moments, before you yell.", "m": "Start with the time you already have. One blowup at dinner can ruin the whole evening. Dad Shift tells you what to do in that moment, before you yell. Every order also comes with 52 Saturday Mornings That Will Live Forever, a plan for one morning a week with them.", "c": "A bad day is harder without a dad to text. Dad Shift tells you what to do when you bring a bad day home, before you yell. Built by dads. Dad Shift comes from thousands of real life experiences in the home and guidance from top experts."};
     if (low && BR[low]) document.getElementById('bridge').textContent = BR[low];
+    /* The offer headline follows the section he should work on first (Dirk, 30 Nov). */
+    var OH = {"f": ["Catch yourself ", "before you yell", "."], "m": ["Keep one blowup from costing you ", "the whole evening", "."], "c": ["Leave the bad day ", "at the door", "."]};
+    var oh = document.getElementById('oh');
+    if (oh && low && OH[low]) { oh.textContent = OH[low][0]; var em = document.createElement('em'); em.textContent = OH[low][1]; oh.appendChild(em); oh.appendChild(document.createTextNode(OH[low][2])); }
     if (fresh) { try { var tries = 0; (function w() { if (window.fbq) window.fbq('track', 'CompleteRegistration'); else if (++tries < 40) setTimeout(w, 250); })(); } catch (e) {} }
   }
 
