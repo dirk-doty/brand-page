@@ -4,7 +4,8 @@
      scorecard finished   (results page, fresh arrival from ScoreApp)
      offer seen           (the order box scrolls into view)
      bundle box ticked    (Add The Phone Talk)
-     checkout started     (card form opened or Stripe button pressed)
+     checkout started     (card form loaded on the page, or Stripe button pressed; fires for every visitor who reaches it)
+     card form tapped     (the dad tapped into the card form: the real sign he started to pay)
      order placed         (thank you page, once per order)
      share seen / share sent (the share card)
      buddy landed         (doty.media/from-a-dad)
@@ -70,7 +71,28 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { cap(name); io.disconnect(); } }); }, { threshold: th || 0.35 });
     io.observe(el);
   }
+  /* Card form tapped. Stripe's card form is its own window inside our page, so taps inside it are
+     invisible to us. When focus moves from our page into that window, he has tapped into it.
+     Fires once per page view. Window blur catches it at once; a light check every 0.7s backs it up. */
+  function payTap() {
+    var box = document.getElementById('pay'); if (!box) return;
+    var done = false, n = 0, t;
+    function check() {
+      if (done) return;
+      if (++n > 1300) { clearInterval(t); return; } /* stop looking after about 15 minutes */
+      var a = document.activeElement;
+      if (a && a.tagName === 'IFRAME' && box.contains(a)) {
+        done = true; clearInterval(t); window.removeEventListener('blur', onBlur);
+        var b = document.getElementById('bump');
+        cap('card form tapped', { bundle: !!(b && b.checked) });
+      }
+    }
+    function onBlur() { setTimeout(check, 0); }
+    window.addEventListener('blur', onBlur);
+    t = setInterval(check, 700);
+  }
   function ready() {
+    payTap();
     seen('buy', 'offer seen', 0.12); /* the order box is taller than a phone screen, so a small share counts */
     seen('share', 'share seen');
     var b = document.getElementById('bump');
