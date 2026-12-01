@@ -77,9 +77,9 @@
   function payTap() {
     var box = document.getElementById('pay'); if (!box) return;
     var done = false, n = 0, t;
+    function tick() { if (++n > 1300) { clearInterval(t); return; } check(); } /* the timer stops after about 15 minutes; blur keeps watching */
     function check() {
       if (done) return;
-      if (++n > 1300) { clearInterval(t); return; } /* stop looking after about 15 minutes */
       var a = document.activeElement;
       if (a && a.tagName === 'IFRAME' && box.contains(a)) {
         done = true; clearInterval(t); window.removeEventListener('blur', onBlur);
@@ -89,7 +89,7 @@
     }
     function onBlur() { setTimeout(check, 0); }
     window.addEventListener('blur', onBlur);
-    t = setInterval(check, 700);
+    t = setInterval(tick, 700);
   }
   function ready() {
     payTap();
