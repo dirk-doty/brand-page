@@ -507,6 +507,8 @@ html:not(.offer-b) .ob{display:none!important}
 
     var names = { f: 'Your fuse', m: 'Your time', c: 'Your corner' }, low = null;
     ['f', 'm', 'c'].forEach(function (k) { if (sc[k] != null && (low == null || sc[k] < sc[low])) low = k; });
+    /* Emails only know the lowest section by name (Kit field assessment_lowest_section), passed as lo. */
+    if (!low) { var lo = (q.get('lo') || '').toLowerCase(); low = lo.indexOf('fuse') > -1 ? 'f' : lo.indexOf('time') > -1 ? 'm' : lo.indexOf('corner') > -1 ? 'c' : null; }
     var cards = document.querySelectorAll('.card');
     for (var i = 0; i < cards.length; i++) (function (card) {
       var k = card.getAttribute('data-k'), v = sc[k];
