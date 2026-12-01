@@ -429,21 +429,21 @@ html:not(.offer-b) .ob{display:none!important}
     <img src="/images/gift-52-photo.webp" width="1000" height="1210" loading="lazy" decoding="async" alt="A dad and his kid sit on a rock above a valley">
     <div class="gift-copy">
       <div class="eyebrow">Your gift for sharing</div>
-      <div class="gift-title">The first 10 Saturday <em>mornings</em></div>
-      <p class="gift-what">Ten mornings with your kids, already planned. <strong>It&rsquo;s a playbook you print. Every sheet tells you what to pack and what to do.</strong> They come from 52 Saturday Mornings That Will Live Forever.</p>
-      <a class="btn giftopen" id="giftopen" href="/downloads/DOTY_52-Saturday-Mornings_First-10.pdf" target="_blank" rel="noopener" hidden>Open your first 10 mornings</a>
+      <div class="gift-title">The first 4 Saturday <em>mornings</em></div>
+      <p class="gift-what">Four mornings with your kids, already planned. <strong>It&rsquo;s a playbook you print. Every sheet tells you what to pack and what to do.</strong> They come from 52 Saturday Mornings That Will Live Forever.</p>
+      <a class="btn giftopen" id="giftopen" href="/downloads/DOTY_52-Saturday-Mornings_First-4.pdf" target="_blank" rel="noopener" hidden>Open your first 4 mornings</a>
     </div>
   </div>
   <div class="form-wrap"><div class="form-side">
     <h2 id="shareh">Share the Dad Score <em>assessment</em></h2>
-    <p class="lede" id="sharel">As soon as you share with 3 dads, you get <strong>the first 10 mornings</strong> of 52 Saturday Mornings That Will Live Forever. They get them too when they take the assessment.</p>
+    <p class="lede" id="sharel">As soon as you share with 3 dads, you get <strong>the first 4 mornings</strong> of 52 Saturday Mornings That Will Live Forever. They get them too when they take the assessment.</p>
     <form id="shareform" novalidate>
       <div class="fields" id="fields"></div>
       <button type="submit" class="sendbtn" id="send">Share</button>
       <p class="sendnote">Your email opens with a note already written. You hit send.</p>
     </form>
     <div class="copied" id="copied" aria-live="polite"></div>
-    <div class="gift" id="gift" hidden><p>Thank you! Here&rsquo;s your gift.</p><a class="btn" href="/downloads/DOTY_52-Saturday-Mornings_First-10.pdf" target="_blank" rel="noopener">Open your first 10 mornings</a></div>
+    <div class="gift" id="gift" hidden><p>Thank you! Here&rsquo;s your gift.</p><a class="btn" href="/downloads/DOTY_52-Saturday-Mornings_First-4.pdf" target="_blank" rel="noopener">Open your first 4 mornings</a></div>
   </div></div>
 </div></section>
 
@@ -521,7 +521,7 @@ html:not(.offer-b) .ob{display:none!important}
 
   /* Three email fields and one button. The button opens HIS email with the three addresses and the note filled in.
      Nothing he types here is sent to us or stored. The gift opens once he has pressed it. */
-  var MSG = "I took this dad scorecard. Tell me what you get. Finish it and they give you the first 10 mornings from a playbook called 52 Saturday Mornings. It has a morning planned for you and your kids every Saturday. https://doty.media/from-a-dad";
+  var MSG = "I took this dad scorecard. Tell me what you get. Finish it and they give you the first 4 mornings from a playbook called 52 Saturday Mornings. It has a morning planned for you and your kids every Saturday. https://doty.media/from-a-dad";
   var HOLD = ['Your best buddy\u2019s email', 'The grill master\u2019s email', 'The dad next door\u2019s email'];
   var form = document.getElementById('shareform'), fields = document.getElementById('fields'), sendBtn = document.getElementById('send');
   var copied = document.getElementById('copied'), gift = document.getElementById('gift');
@@ -543,8 +543,8 @@ html:not(.offer-b) .ob{display:none!important}
   if (gifted) {
     document.getElementById('giftopen').hidden = false;
     document.querySelector('.share-grid').classList.add('is-gifted');
-    document.getElementById('shareh').innerHTML = 'Give 10 Saturday mornings to <em>3 dads</em>';
-    document.getElementById('sharel').textContent = 'Share the Dad Score assessment. Each dad who takes it gets the first 10 mornings.';
+    document.getElementById('shareh').innerHTML = 'Give 4 Saturday mornings to <em>3 dads</em>';
+    document.getElementById('sharel').textContent = 'Share the Dad Score assessment. Each dad who takes it gets the first 4 mornings.';
   }
   function paint() {
     var done = get('doty-shared') === '1';
