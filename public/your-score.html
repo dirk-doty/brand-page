@@ -322,7 +322,7 @@ html:not(.offer-b) .ob{display:none!important}
    SPLIT is the share of new dads who get B. Each dad keeps his half (localStorage doty-offer-1). ?offer=a or ?offer=b forces a half for testing.
    Set before the page paints, so a B dad never sees A first. */
 (function () {
-  var SPLIT = 0, v = 'a';
+  var SPLIT = 0.5, v = 'a';
   try {
     var q = location.search.match(/[?&]offer=([ab])(&|$)/);
     if (q) { v = q[1]; localStorage.setItem('doty-offer-1', v); }
