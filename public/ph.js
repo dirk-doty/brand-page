@@ -32,6 +32,9 @@
     session_recording: { maskAllInputs: true }
   });
 
+  /* The offer test half (A or B) rides along on every event, so the funnel splits by offer. Set by the results page. */
+  if (window.DOTY_OFFER) { try { posthog.register({ offer: window.DOTY_OFFER }); } catch (e) {} }
+
   var path = location.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/';
   function cap(name, props) { try { posthog.capture(name, props || {}); } catch (e) {} }
 

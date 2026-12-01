@@ -303,7 +303,28 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
 @media (min-width:821px){.fold .band2{font-size:20px}.fold .bridge{font-size:19px;max-width:620px}.fold .first{font-size:25px}}
 .bump-v{display:block;margin-top:6px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#B03A0B}
 @media (max-width:700px){.stakes .l-stk{grid-template-columns:1fr!important}.stakes .l-stk>*{min-width:0}.stakes .l-stk h2{font-size:26px!important}}
+html:not(.offer-b) .ob{display:none!important}
+.offer-b .oa{display:none!important}
+.offer-b #rx{display:none!important}
 </style>
+<script>
+/* Offer test (1 Dec 2026). A = Dad Shift leads (the offer as it was). B = 52 Saturday Mornings leads, with Dad Shift and The Phone Talk as bonuses.
+   SPLIT is the share of new dads who get B. Each dad keeps his half (localStorage doty-offer-1). ?offer=a or ?offer=b forces a half for testing.
+   Set before the page paints, so a B dad never sees A first. */
+(function () {
+  var SPLIT = 0, v = 'a';
+  try {
+    var q = location.search.match(/[?&]offer=([ab])(&|$)/);
+    if (q) { v = q[1]; localStorage.setItem('doty-offer-1', v); }
+    else {
+      v = localStorage.getItem('doty-offer-1');
+      if (v !== 'a' && v !== 'b') { v = Math.random() < SPLIT ? 'b' : 'a'; localStorage.setItem('doty-offer-1', v); }
+    }
+  } catch (e) { v = 'a'; }
+  window.DOTY_OFFER = v;
+  document.documentElement.classList.add('offer-' + v);
+})();
+</script>
 <script src="/ph.js" defer></script>
 <script src="/px.js" defer></script>
 </head>
@@ -337,18 +358,19 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
     </div>
     <p class="first">Work on this first: <em id="low"></em></p>
     <p class="bridge" id="bridge"></p>
-    <p class="first rec2">We recommend: <em>Dad Shift</em></p>
+    <p class="first rec2 oa">We recommend: <em>Dad Shift</em></p><p class="first rec2 ob">We recommend: <em>52 Saturday Mornings</em></p>
   </div>
   <div class="fr">
   <div class="ocard" id="buy">
-    <div class="ohead"><span class="olabel">The Dad Shift system</span><h2 class="oh" id="oh">Catch yourself <em>before you yell</em>.</h2><p class="osub">Without counting to ten, timeouts or another parenting book you won&rsquo;t finish.</p></div>
+    <div class="ohead"><span class="olabel oa">The Dad Shift system</span><span class="olabel ob">52 Saturday Mornings</span><h2 class="oh oa" id="oh">Catch yourself <em>before you yell</em>.</h2><h2 class="oh ob" id="ohb">Every Saturday of the year, <em>already planned</em>.</h2><p class="osub oa">Without counting to ten, timeouts or another parenting book you won&rsquo;t finish.</p><p class="osub ob">It&rsquo;s a playbook you print. Every sheet tells you what to pack and what to do.</p></div>
     <div class="otop"><span class="oname" id="oname">13 audio cards</span><span class="oprice" id="oprice">$29</span></div>
     <div class="rx" id="rx" hidden><span class="olabel">Picked from your score</span><span id="rxl"></span></div>
     <div class="olabel">What you get</div>
-    <ul class="olist"><li>Know what to say and do the next time your voice starts to climb.</li><li>Each audio card takes under three minutes on your phone.</li><li>Thirteen tough moments covered, from screens off to bedtime.</li><li>Free with your order: <b>52 Saturday Mornings That Will Live Forever</b>, a $29 value.</li></ul>
+    <ul class="olist ob"><li><b>52 Saturday Mornings That Will Live Forever.</b> A morning with your kids planned for every Saturday of the year.</li><li>Bonus: <b>Dad Shift</b>. Thirteen audio cards for the toughest moments with your kids, a $29 value.</li><li>Bonus: <b>The Phone Talk</b>. Six audio cards for the day before they get their first phone, a $19 value.</li><li>All three: a $77 value for $29.</li></ul>
+    <ul class="olist oa"><li>Know what to say and do the next time your voice starts to climb.</li><li>Each audio card takes under three minutes on your phone.</li><li>Thirteen tough moments covered, from screens off to bedtime.</li><li>Free with your order: <b>52 Saturday Mornings That Will Live Forever</b>, a $29 value.</li></ul>
     <div class="paybox" id="paybox" hidden><div id="pay"></div></div>
     <a class="go" id="go" href="https://buy.stripe.com/00w3cxdBAbWN4BlbIles00a">Get Dad Shift for $29</a>
-    <label class="bump"><input type="checkbox" id="bump"><span><span class="bump-top"><b>Add The Phone Talk.</b> <span class="bump-tag"><s>$19</s> $10</span></span><span class="bump-l">Six audio cards for the day before they get their first phone.</span><span class="bump-l">What to say and the rules that keep the peace.</span><span class="bump-v">All three, with the free gift: a $77 value for $39.</span></span></label>
+    <label class="bump oa"><input type="checkbox" id="bump"><span><span class="bump-top"><b>Add The Phone Talk.</b> <span class="bump-tag"><s>$19</s> $10</span></span><span class="bump-l">Six audio cards for the day before they get their first phone.</span><span class="bump-l">What to say and the rules that keep the peace.</span><span class="bump-v">All three, with the free gift: a $77 value for $39.</span></span></label>
   </div>
   <p class="refund fref">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you.<br>We only want to keep your money if you&rsquo;re happy.</p>
   </div>
@@ -383,29 +405,29 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
   <div class="eyebrow" style="color:#B03A0B;margin-bottom:14px">What&rsquo;s at stake</div>
   <div class="l-stk" style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0; margin-top: 6px"><img src="/images/stakes-dad-daughter.webp" width="1280" height="960" loading="lazy" decoding="async" alt="A dad kneels in a meadow, eye to eye with his young daughter." style="display: block; width: 100%; height: 100%; min-height: 300px; object-fit: cover; object-position: 50% 50%"><div style="background: #022822; color: #F5F6E1; padding: clamp(28px, 4vw, 48px); display: flex; align-items: center"><h2 style="margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.25">Your kids are watching. <em style="color: #FFB413">Be the one they count on.</em></h2></div></div><div class="l-stk" style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0"><div style="background: #FF6B01; color: #022822; padding: clamp(24px, 3.2vw, 36px); font-family: 'Libre Baskerville', Georgia, serif; font-size: clamp(19px, 2vw, 23px); line-height: 1.45">If they see you lose it and yell, that&rsquo;s what they&rsquo;ll do one day.</div><div style="background: #BFF3D3; color: #022822; padding: clamp(24px, 3.2vw, 36px); font-family: 'Libre Baskerville', Georgia, serif; font-size: clamp(19px, 2vw, 23px); line-height: 1.45">If they see you stay calm and collected, they&rsquo;ll do that instead.</div></div>
 
-  <p style="text-align:center;margin:40px 0 0"><a class="btn" href="#hero" data-cta="after-stakes">Get Dad Shift for $29</a></p>
+  <p style="text-align:center;margin:40px 0 0"><a class="btn oa" href="#hero" data-cta="after-stakes">Get Dad Shift for $29</a><a class="btn ob" href="#hero" data-cta="after-stakes">Get 52 Saturday Mornings for $29</a></p>
 </div></section>
 
 <section class="share" id="share"><div class="share-grid">
   <div class="gift-photo">
     <img src="/images/gift-52-photo.webp" width="1000" height="1210" loading="lazy" decoding="async" alt="A dad and his kid sit on a rock above a valley">
     <div class="gift-copy">
-      <div class="eyebrow">Your gift</div>
+      <div class="eyebrow">Your gift for sharing</div>
       <div class="gift-title">52 Saturday Mornings That Will Live <em>Forever</em></div>
       <p class="gift-what">Your kids get a morning with you every Saturday of the year. We already built the plan. <strong>It&rsquo;s a playbook you print. Every sheet tells you what to pack and what to do.</strong> A year from now you&rsquo;ll have a book of 52 photos and memories you&rsquo;ll treasure forever.</p>
-      <a class="btn giftopen" id="giftopen" href="/downloads/DOTY_52-Saturday-Mornings_Playbook.pdf" target="_blank" rel="noopener" hidden>Open 52 Saturday Mornings</a>
+      <a class="btn giftopen" id="giftopen" href="/downloads/DOTY_52-Saturday-Mornings_First-10.pdf" target="_blank" rel="noopener" hidden>Open your first 10 mornings</a>
     </div>
   </div>
   <div class="form-wrap"><div class="form-side">
     <h2 id="shareh">Share the Dad Score <em>assessment</em></h2>
-    <p class="lede" id="sharel">As soon as you share with 3 dads, you get <strong>52 Saturday Mornings That Will Live Forever</strong>. They get it too when they take the assessment.</p>
+    <p class="lede" id="sharel">As soon as you share with 3 dads, you get <strong>the first 10 mornings</strong> of 52 Saturday Mornings That Will Live Forever. They get them too when they take the assessment.</p>
     <form id="shareform" novalidate>
       <div class="fields" id="fields"></div>
       <button type="submit" class="sendbtn" id="send">Share</button>
       <p class="sendnote">Your email opens with a note already written. You hit send.</p>
     </form>
     <div class="copied" id="copied" aria-live="polite"></div>
-    <div class="gift" id="gift" hidden><p>Thank you! Here&rsquo;s your gift.</p><a class="btn" href="/downloads/DOTY_52-Saturday-Mornings_Playbook.pdf" target="_blank" rel="noopener">Open 52 Saturday Mornings</a></div>
+    <div class="gift" id="gift" hidden><p>Thank you! Here&rsquo;s your gift.</p><a class="btn" href="/downloads/DOTY_52-Saturday-Mornings_First-10.pdf" target="_blank" rel="noopener">Open your first 10 mornings</a></div>
   </div></div>
 </div></section>
 
@@ -483,7 +505,7 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
 
   /* Three email fields and one button. The button opens HIS email with the three addresses and the note filled in.
      Nothing he types here is sent to us or stored. The gift opens once he has pressed it. */
-  var MSG = "I took this dad scorecard. Tell me what you get. Finish it and they give you a playbook called 52 Saturday Mornings. It has a morning planned for you and your kids every Saturday. https://doty.media/from-a-dad";
+  var MSG = "I took this dad scorecard. Tell me what you get. Finish it and they give you the first 10 mornings from a playbook called 52 Saturday Mornings. It has a morning planned for you and your kids every Saturday. https://doty.media/from-a-dad";
   var HOLD = ['Your best buddy\u2019s email', 'The grill master\u2019s email', 'The dad next door\u2019s email'];
   var form = document.getElementById('shareform'), fields = document.getElementById('fields'), sendBtn = document.getElementById('send');
   var copied = document.getElementById('copied'), gift = document.getElementById('gift');
@@ -505,8 +527,8 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
   if (gifted) {
     document.getElementById('giftopen').hidden = false;
     document.querySelector('.share-grid').classList.add('is-gifted');
-    document.getElementById('shareh').innerHTML = 'Give 52 Saturday Mornings to <em>3 dads</em>';
-    document.getElementById('sharel').textContent = 'Share the Dad Score assessment. Each dad who takes it gets the playbook.';
+    document.getElementById('shareh').innerHTML = 'Give 10 Saturday mornings to <em>3 dads</em>';
+    document.getElementById('sharel').textContent = 'Share the Dad Score assessment. Each dad who takes it gets the first 10 mornings.';
   }
   function paint() {
     var done = get('doty-shared') === '1';
@@ -532,7 +554,17 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
 
   var go = document.getElementById('go'), bumpBox = document.getElementById('bump');
   var oname = document.getElementById('oname'), oprice = document.getElementById('oprice');
+  var B = window.DOTY_OFFER === 'b';
+  if (B) bumpBox.checked = false;
   function offer() {
+    if (B) {
+      bumpBox.checked = false;
+      go.href = 'https://buy.stripe.com/cNi14pfJIbWN0l56o1es00e';
+      go.textContent = 'Get 52 Saturday Mornings for $29';
+      oname.textContent = 'The playbook and two bonuses';
+      oprice.innerHTML = '$29';
+      return;
+    }
     var both = bumpBox.checked;
     go.href = both ? 'https://buy.stripe.com/dRm7sNcxwf8Z4BlcMpes00b' : 'https://buy.stripe.com/00w3cxdBAbWN4BlbIles00a';
     go.textContent = both ? 'Get both for $39' : 'Get Dad Shift for $29';
@@ -541,7 +573,7 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
     if (payOn) mountPay();
   }
   go.addEventListener('click', function () {
-    if (window.fbq) { try { window.fbq('track', 'InitiateCheckout', { content_name: bumpBox.checked ? 'Dad Shift and The Phone Talk' : 'Dad Shift' }); } catch (e) {} }
+    if (window.fbq) { try { window.fbq('track', 'InitiateCheckout', { content_name: B ? '52 Saturday Mornings with bonuses' : bumpBox.checked ? 'Dad Shift and The Phone Talk' : 'Dad Shift' }); } catch (e) {} }
   });
 
   /* The card form opens inside the offer box (Stripe embedded Checkout). /api/checkout opens the session.
@@ -564,7 +596,7 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
       stripeObj = stripeObj || window.Stripe(PK);
       if (co) { try { co.destroy(); } catch (e) {} co = null; }
       return stripeObj.initEmbeddedCheckout({ fetchClientSecret: function () {
-        return fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ bump: want }) })
+        return fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(B ? { offer: 'b' } : { bump: want }) })
           .then(function (r) { if (!r.ok) throw new Error('checkout'); return r.json(); })
           .then(function (j) { return j.clientSecret; });
       } });
@@ -573,9 +605,9 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
       ocard.insertBefore(bumpLabel, paybox);   /* the add on sits above the form, so he sees it before he pays */
       paybox.hidden = false; go.classList.add('is-off');
       c.mount('#pay');
-      if (!payOn && window.fbq) { try { window.fbq('track', 'InitiateCheckout', { content_name: 'Dad Shift' }); } catch (e) {} }
+      if (!payOn && window.fbq) { try { window.fbq('track', 'InitiateCheckout', { content_name: B ? '52 Saturday Mornings with bonuses' : 'Dad Shift' }); } catch (e) {} }
       payOn = true; busy = false;
-      if (bumpBox.checked !== want) mountPay();
+      if (!B && bumpBox.checked !== want) mountPay();
     }).catch(function () {
       busy = false; payOn = false; paybox.hidden = true; go.classList.remove('is-off');
     });

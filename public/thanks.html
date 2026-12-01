@@ -110,8 +110,8 @@
     </div>
   </div>
   <div class="form-wrap"><div class="form-side">
-    <h2>Which 3 dads should get <em>52 Saturday Mornings?</em></h2>
-    <p class="lede">Share the Dad Score assessment. Each dad who takes it gets the playbook.</p>
+    <h2>Which 3 dads should get <em>10 Saturday mornings?</em></h2>
+    <p class="lede">Share the Dad Score assessment. Each dad who takes it gets the first 10 mornings.</p>
     <form id="shareform" novalidate>
       <div class="fields" id="fields"></div>
       <button type="submit" class="sendbtn" id="send">Share</button>
@@ -142,14 +142,20 @@
     set('s1', 'Open the email and tap the button.'); set('s2', 'Print the playbook.'); set('s3', 'Pick this Saturday\u2019s morning.');
     var g = document.querySelector('.ty-gift'); if (g) g.style.display = 'none';
     var ey = document.querySelector('.gift-copy .eyebrow'); if (ey) ey.textContent = 'Your playbook';
+  } else if (p === 'all') {
+    set('tag', '52 Saturday Mornings'); set('eyebrow', 'Dad of the Year \u00b7 52 Saturday Mornings');
+    set('p1', '52 Saturday Mornings, Dad Shift and The Phone Talk are on their way to your inbox.');
+    set('s1', 'Open the email on your phone.'); set('s2', 'Print the playbook and pick this Saturday\u2019s morning.'); set('s3', 'Listen to two or three Dad Shift audio cards today.');
+    var g2 = document.querySelector('.ty-gift'); if (g2) g2.style.display = 'none';
+    var ey2 = document.querySelector('.gift-copy .eyebrow'); if (ey2) ey2.textContent = 'Your playbook';
   } else if (p === 'both') {
     set('tag', 'Dad Shift and The Phone Talk'); set('eyebrow', 'Dad of the Year · Dad Shift and The Phone Talk');
     set('p1', 'Dad Shift and The Phone Talk are on their way to your inbox.');
     set('s1', 'Open each one on your phone.'); set('s3', 'Listen to two or three Dad Shift audio cards today.');
   }
   /* The share card for buyers: three emails and one button. The button opens HIS email with the note written.
-     Nothing he types is sent to us. Each dad who takes the scorecard from the note gets 52 Saturday Mornings. */
-  var MSG = "I took this dad scorecard. Tell me what you get. Finish it and they give you a playbook called 52 Saturday Mornings. It has a morning planned for you and your kids every Saturday. https://doty.media/from-a-dad";
+     Nothing he types is sent to us. Each dad who takes the scorecard from the note gets the first 10 mornings of 52 Saturday Mornings. */
+  var MSG = "I took this dad scorecard. Tell me what you get. Finish it and they give you the first 10 mornings from a playbook called 52 Saturday Mornings. It has a morning planned for you and your kids every Saturday. https://doty.media/from-a-dad";
   var HOLD = ['Your best buddy\u2019s email', 'The grill master\u2019s email', 'The dad next door\u2019s email'];
   var form = document.getElementById('shareform'), fields = document.getElementById('fields'), sendBtn = document.getElementById('send'), hint = document.getElementById('copied');
   for (var s = 0; s < 3; s++) {
