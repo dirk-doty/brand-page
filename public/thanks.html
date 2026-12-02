@@ -20,7 +20,7 @@
 .ty-council h2{font-size:clamp(26px,2.8vw,36px);line-height:1.12;color:#F5F6E1;margin-top:8px}
 .ty-council p{margin:12px 0 0;font-size:18px;line-height:1.5;color:#F5F6E1;max-width:none}
 .ty-council ul{margin:14px 0 0;padding:0 0 0 20px;color:#F5F6E1;font-size:17px;line-height:1.5}.ty-council li{margin-top:8px}
-.ty-council .btn{margin-top:18px}.ty-council .ty-cprice b{color:#FFB413}
+.ty-council .btn{margin-top:18px}.ty-ceb{display:block}.ty-council .ty-cnote{font-size:15px;font-style:normal}.ty-council .ty-cprice{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:20px}.ty-council .ty-cprice s{opacity:.6;font-weight:400}.ty-council .ty-cprice b{color:#FFB413}
 .ty-gift{margin-top:clamp(28px,3.4vw,40px)}
 .ty-gift h2{font-size:clamp(26px,2.8vw,36px);line-height:1.12;color:#F5F6E1}
 .ty-gift p{margin:10px 0 0;font-size:18px;line-height:1.5;color:#F5F6E1;max-width:none}
@@ -100,18 +100,18 @@
       </ol>
       <p class="ty-note">If the email isn&rsquo;t there in a few minutes, check your spam folder. If it&rsquo;s not there either, reply to your receipt and we&rsquo;ll send it again.</p>
       <div class="ty-council" id="council" hidden>
-        <p class="eyebrow on-feature">One more thing, before you go</p>
+        <span class="eyebrow on-feature ty-ceb">Add to your order</span>
         <h2>Bring your guys. <em>The Dad Council</em>.</h2>
-        <p>The hardest part of staying in touch with your dad friends is remembering to do it and knowing what to say. We do both.</p>
+        <p>The hardest part of staying in touch with your dad friends is remembering to do it and knowing what to say. Every Tuesday we remind you and give you the words.</p>
         <ul>
           <li><b>Four copies of 52 Saturday Mornings</b> for the dads you pick. That&rsquo;s five of you doing the same Saturday.</li>
-          <li><b>The invite,</b> written for you, to start the group.</li>
-          <li><b>A plan every Tuesday:</b> what to send the group this week and how to open it.</li>
+          <li><b>The invite to start the group.</b> We wrote it for you.</li>
+          <li><b>A plan every Tuesday.</b> It tells you what to text the group that week and gives you the first line.</li>
           <li><b>One meet a month,</b> in person or on a call, and one weekend or trip a year.</li>
         </ul>
-        <p class="ty-cprice">Four copies alone are $116. The Dad Council is <b>$39</b>.</p>
-        <a class="btn" id="councilgo" href="https://buy.stripe.com/5kQ6oJ8hgf8Zc3N13Hes00f" data-cta="dad-council">Add The Dad Council for $39</a>
-        <p class="ty-note">The four copies arrive today. The playbook and your first Tuesday plan arrive by 12 December.</p>
+        <p class="ty-cprice">The Dad Council. <s>$116</s> <b>$39</b></p>
+        <a class="btn primary" id="councilgo" href="https://buy.stripe.com/5kQ6oJ8hgf8Zc3N13Hes00f" data-cta="dad-council">Add The Dad Council for $39</a>
+        <p class="ty-note ty-cnote">You get the four copies today. The Dad Council playbook and your first Tuesday plan arrive by 12 December.</p>
       </div>
       <div class="ty-gift">
         <h2>You also get a <em>free gift</em></h2>
@@ -169,10 +169,11 @@
     var ey2 = document.querySelector('.gift-copy .eyebrow'); if (ey2) ey2.textContent = 'Your playbook';
     if (/[?&]r=1(&|$)/.test(location.search)) set('p1', '52 Saturday Mornings, Dad Shift and The Phone Talk are on their way to your inbox. The Rainy Day arrives by 12 December.');
     var dc = document.getElementById('council'); if (dc) dc.hidden = false;
+    var tn = document.querySelector('.ty .ty-note'); if (tn) tn.insertAdjacentHTML('afterend', '<p><a class="btn primary" href="/downloads/DOTY_52-Saturday-Mornings.ics" data-cta="calendar">Put all 52 on your phone calendar</a></p>');
   } else if (p === 'council') {
     set('tag', 'The Dad Council'); set('eyebrow', 'Dad of the Year \u00b7 The Dad Council');
     set('p1', 'Your four copies of 52 Saturday Mornings are on their way to your inbox.');
-    set('s1', 'Pick your four dads.'); set('s2', 'Forward each of them a copy.'); set('s3', 'Your first Tuesday plan arrives by 12 December.');
+    set('s1', 'Pick your four dads.'); set('s2', 'Forward each of them a copy.'); set('s3', 'Watch for your first Tuesday plan by 12 December.');
     var g3 = document.querySelector('.ty-gift'); if (g3) g3.style.display = 'none';
   } else if (p === 'both') {
     set('tag', 'Dad Shift and The Phone Talk'); set('eyebrow', 'Dad of the Year · Dad Shift and The Phone Talk');

@@ -86,8 +86,8 @@
       var a = document.activeElement;
       if (a && a.tagName === 'IFRAME' && box.contains(a)) {
         done = true; clearInterval(t); window.removeEventListener('blur', onBlur);
-        var b = document.getElementById('bump');
-        cap('card form tapped', { bundle: !!(b && b.checked) });
+        var b = document.getElementById('bump'), b2 = document.getElementById('bump2');
+        cap('card form tapped', { bundle: !!(b && b.checked), rainy_day: !!(b2 && b2.checked) });
       }
     }
     function onBlur() { setTimeout(check, 0); }
@@ -100,6 +100,8 @@
     seen('share', 'share seen');
     var b = document.getElementById('bump');
     if (b) b.addEventListener('change', function () { cap(b.checked ? 'bundle box ticked' : 'bundle box unticked'); });
+    var b2 = document.getElementById('bump2');
+    if (b2) b2.addEventListener('change', function () { cap(b2.checked ? 'rainy day box ticked' : 'rainy day box unticked'); });
     var f = document.getElementById('shareform');
     if (f) f.addEventListener('submit', function () {
       var n = 0; f.querySelectorAll('input[type=email]').forEach(function (i) { if (/@/.test(i.value)) n++; });
