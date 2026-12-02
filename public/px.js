@@ -17,7 +17,8 @@
     var order = p === 'phone-talk' ? { value: 19, content_name: 'The Phone Talk' }
       : p === '52' ? { value: 29, content_name: '52 Saturday Mornings' }
       : p === 'both' ? { value: 39, content_name: 'Dad Shift and The Phone Talk' }
-      : p === 'all' ? { value: 29, content_name: '52 Saturday Mornings with bonuses' }
+      : p === 'all' ? (/[?&]r=1(&|$)/.test(location.search) ? { value: 41, content_name: '52 Saturday Mornings with bonuses and The Rainy Day' } : { value: 29, content_name: '52 Saturday Mornings with bonuses' })
+      : p === 'council' ? { value: 39, content_name: 'The Dad Council' }
       : { value: 29, content_name: 'Dad Shift' };
     order.currency = 'USD';
     /* A reload of the thank-you page must not count as a second order. */

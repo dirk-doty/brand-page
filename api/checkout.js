@@ -1,6 +1,6 @@
 // Vercel serverless function: POST /api/checkout
 // Opens a Stripe Checkout Session for the card form that sits inside the offer box (embedded Checkout).
-// Body: { bump: true | false } or { offer: 'b' }. Three carts: Dad Shift, Dad Shift and The Phone Talk (the $39 bundle price),
+// Body: { bump: true | false }, { offer: 'b', rainy: true | false } or { offer: 'council' }. Three carts: Dad Shift, Dad Shift and The Phone Talk (the $39 bundle price),
 // or the offer test's B side: 52 Saturday Mornings with Dad Shift and The Phone Talk as bonuses ($29, 1 Dec 2026).
 // Needs in Vercel env: STRIPE_KEY (the restricted key, with Checkout Sessions set to Write).
 // Fulfilment does not change: Stripe still sends checkout.session.completed to api/stripe-webhook.js, which reads the same price ids.
@@ -9,6 +9,8 @@ const PRICE = {
   deck: 'price_1UUtpoRSkOmNEmoxmnO1G44Z', // Dad Shift $29
   both: 'price_1Uccm1RSkOmNEmoxXwJRoG9D', // Dad Shift and The Phone Talk $39
   all: 'price_1UhveWRSkOmNEmoxYsf1xlSl', // 52 Saturday Mornings, with Dad Shift and The Phone Talk $29 (offer B)
+  rainy: 'price_1UiMjhRSkOmNEmox8j13oWIt', // The Rainy Day $12, the add on to the 52 offer (2 Dec 2026)
+  council: 'price_1UiMjiRSkOmNEmoxmJHx7tDz', // The Dad Council $39, offered on the thank you page after a 52 order (2 Dec 2026)
 };
 const SITES = ['https://doty.media', 'https://www.doty.media'];
 
@@ -22,15 +24,17 @@ export default async function handler(req, res) {
 
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
-  const cart = body && body.offer === 'b' ? 'all' : body && body.bump === true ? 'both' : 'deck';
+  const cart = body && body.offer === 'council' ? 'council' : body && body.offer === 'b' ? 'all' : body && body.bump === true ? 'both' : 'deck';
+  const rainy = cart === 'all' && body.rainy === true;
 
   const p = new URLSearchParams();
   p.set('mode', 'payment');
   p.set('ui_mode', 'embedded');
   p.set('line_items[0][price]', PRICE[cart]);
   p.set('line_items[0][quantity]', '1');
+  if (rainy) { p.set('line_items[1][price]', PRICE.rainy); p.set('line_items[1][quantity]', '1'); }
   p.set('allow_promotion_codes', 'true'); // the test orders use a 100 percent off code
-  p.set('return_url', 'https://doty.media/thanks?' + (cart === 'both' ? 'p=both&' : cart === 'all' ? 'p=all&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
+  p.set('return_url', 'https://doty.media/thanks?' + (cart === 'both' ? 'p=both&' : cart === 'council' ? 'p=council&' : cart === 'all' ? (rainy ? 'p=all&r=1&' : 'p=all&') : '') + 'session_id={CHECKOUT_SESSION_ID}');
 
   let r, j = null;
   try {

@@ -13,6 +13,8 @@ const PRICES = {
   price_1UVdfQRSkOmNEmoxE3vxHq7a: 'reset',  // The Reset $149
   price_1Uccm1RSkOmNEmoxXwJRoG9D: 'both',   // Dad Shift and The Phone Talk $39 (the bundle tile)
   price_1UhEquRSkOmNEmoxU1nwndPS: 'b52',    // 52 Saturday Mornings That Will Live Forever $29 (sold on its own)
+  price_1UiMjhRSkOmNEmox8j13oWIt: 'rainy',  // The Rainy Day $12 (add on to the 52 offer, 2 Dec 2026)
+  price_1UiMjiRSkOmNEmoxmJHx7tDz: 'council', // The Dad Council $39 (after checkout, 2 Dec 2026)
   price_1UhveWRSkOmNEmoxYsf1xlSl: 'all',    // 52 Saturday Mornings, with Dad Shift and The Phone Talk $29 (offer B, 1 Dec 2026)
 };
 const TAGS = { deck: 25434786, phone: 25434787, reset: 25434788, b52: 26601154 };
@@ -69,6 +71,7 @@ export default async function handler(req, res) {
   const sid = sub.json?.subscriber?.id;
   const out = { email, bought: [...bought], subscriber: sid || null, tags: {}, sequence: null };
   for (const k of bought) {
+    if (!TAGS[k]) { out.tags[k] = 'no-tag-yet'; continue; } // rainy and council get their Kit tags before go live
     const t = await kit(`/tags/${TAGS[k]}/subscribers`, kitKey, { email_address: email });
     out.tags[k] = t.status;
   }
@@ -90,7 +93,7 @@ export default async function handler(req, res) {
     const h = (v) => createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex');
     const user = { em: [h(email)] };
     if (name) user.fn = [h(name)];
-    const names = { deck: 'Dad Shift', phone: 'The Phone Talk', reset: 'The Reset', b52: '52 Saturday Mornings' };
+    const names = { deck: 'Dad Shift', phone: 'The Phone Talk', reset: 'The Reset', b52: '52 Saturday Mornings', rainy: 'The Rainy Day', council: 'The Dad Council' };
     try {
       const m = await fetch(`https://graph.facebook.com/v21.0/3008122299534568/events?access_token=${encodeURIComponent(metaToken)}`, {
         method: 'POST',
