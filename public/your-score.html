@@ -320,19 +320,16 @@ html:not(.offer-b) .ob{display:none!important}
 .proof p.by{text-align:center;margin-left:auto;margin-right:auto;max-width:none}.bybr{display:none}@media(min-width:700px){.bybr{display:inline}}
 </style>
 <script>
-/* Offer test (1 Dec 2026). A = Dad Shift leads (the offer as it was). B = 52 Saturday Mornings leads, with Dad Shift and The Phone Talk as bonuses.
-   SPLIT is the share of new dads who get B. Each dad keeps his half (localStorage doty-offer-1). ?offer=a or ?offer=b forces a half for testing.
-   Set before the page paints, so a B dad never sees A first. */
+/* Offer (2 Dec 2026): every dad gets B, 52 Saturday Mornings with Dad Shift and The Phone Talk as bonuses. Dirk's call, 2 Dec.
+   A (Dad Shift leads) is kept in the page and shows only with ?offer=a, for checks. The old 50/50 pin (localStorage doty-offer-1) is ignored,
+   so dads pinned to A on 1 Dec now see B. Set before the page paints. */
 (function () {
-  var SPLIT = 0.5, v = 'a';
+  var v = 'b';
   try {
     var q = location.search.match(/[?&]offer=([ab])(&|$)/);
-    if (q) { v = q[1]; localStorage.setItem('doty-offer-1', v); }
-    else {
-      v = localStorage.getItem('doty-offer-1');
-      if (v !== 'a' && v !== 'b') { v = Math.random() < SPLIT ? 'b' : 'a'; localStorage.setItem('doty-offer-1', v); }
-    }
-  } catch (e) { v = 'a'; }
+    if (q) v = q[1];
+    localStorage.setItem('doty-offer-1', v);
+  } catch (e) {}
   window.DOTY_OFFER = v;
   document.documentElement.classList.add('offer-' + v);
 })();
