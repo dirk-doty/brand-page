@@ -4,7 +4,7 @@
      scorecard finished   (results page, fresh arrival from ScoreApp)
      offer seen           (the order box scrolls into view)
      bundle box ticked    (Add The Phone Talk)
-     checkout started     (card form loaded on the page, or Stripe button pressed; fires for every visitor who reaches it)
+     checkout started     (mirrors Meta's InitiateCheckout: since 2 Dec 2026, the first tap into the card form, or the Stripe button pressed; before that, every card form load)
      card form tapped     (the dad tapped into the card form: the real sign he started to pay)
      order placed         (thank you page, once per order)
      share seen / share sent (the share card)

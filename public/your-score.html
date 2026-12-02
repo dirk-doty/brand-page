@@ -629,13 +629,26 @@ html:not(.offer-b) .ob{display:none!important}
       ocard.insertBefore(bumpLabel, paybox);   /* the add on sits above the form, so he sees it before he pays */
       paybox.hidden = false; go.classList.add('is-off');
       c.mount('#pay');
-      if (!payOn && window.fbq) { try { window.fbq('track', 'InitiateCheckout', { content_name: B ? '52 Saturday Mornings with bonuses' : 'Dad Shift' }); } catch (e) {} }
       payOn = true; busy = false;
       if (!B && bumpBox.checked !== want) mountPay();
     }).catch(function () {
       busy = false; payOn = false; paybox.hidden = true; go.classList.remove('is-off');
     });
   }
+  /* Meta's InitiateCheckout (2 Dec 2026, Dirk's call): it used to fire when the card form loaded, which is every visitor,
+     so Meta read every finisher as a near buyer. Now it fires once, the first time he taps into the card form.
+     Stripe's form is its own window inside the page, so the tap shows up as focus moving into that window. */
+  var icSent = false, icN = 0, icT;
+  function icCheck() {
+    if (icSent) return;
+    var a = document.activeElement;
+    if (a && a.tagName === 'IFRAME' && paybox.contains(a)) {
+      icSent = true; clearInterval(icT);
+      if (window.fbq) { try { window.fbq('track', 'InitiateCheckout', { content_name: B ? '52 Saturday Mornings with bonuses' : bumpBox.checked ? 'Dad Shift and The Phone Talk' : 'Dad Shift' }); } catch (e) {} }
+    }
+  }
+  window.addEventListener('blur', function () { setTimeout(icCheck, 0); });
+  icT = setInterval(function () { if (icSent || ++icN > 1300) { clearInterval(icT); return; } icCheck(); }, 700);
   bumpBox.addEventListener('change', offer); offer();
   if (PK && sc.t != null) {
     if ('IntersectionObserver' in window) {
