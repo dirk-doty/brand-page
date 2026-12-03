@@ -168,7 +168,7 @@
     var g2 = document.querySelector('.ty-gift'); if (g2) g2.style.display = 'none';
     var ey2 = document.querySelector('.gift-copy .eyebrow'); if (ey2) ey2.textContent = 'Your playbook';
     if (/[?&]r=1(&|$)/.test(location.search)) set('p1', '52 Saturday Mornings, Dad Shift and The Phone Talk are on their way to your inbox. The Rainy Day arrives by 12 December.');
-    var dc = document.getElementById('council'); if (dc) dc.hidden = false;
+    var dc = document.getElementById('council'); if (dc && /[?&]council=1(&|$)/.test(location.search)) dc.hidden = false; // The Dad Council stays hidden until its delivery exists; ?council=1 shows it for review
     var tn = document.querySelector('.ty .ty-note'); if (tn) tn.insertAdjacentHTML('afterend', '<p><a class="btn primary" href="/downloads/DOTY_52-Saturday-Mornings.ics" data-cta="calendar">Put all 52 on your phone calendar</a></p>');
   } else if (p === 'council') {
     set('tag', 'The Dad Council'); set('eyebrow', 'Dad of the Year \u00b7 The Dad Council');
