@@ -18,6 +18,10 @@
   ],
   "rewrites": [
     {
+      "source": "/saturdays",
+      "destination": "/saturdays.html"
+    },
+    {
       "source": "/deck",
       "destination": "/deck.html"
     },
