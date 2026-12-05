@@ -110,7 +110,7 @@ export default async function handler(req, res) {
           action_source: 'website',
           event_source_url: 'https://doty.media/thanks',
           user_data: user,
-          custom_data: { currency: 'USD', value: (session.amount_total || 0) / 100, content_name: [...bought].map((k) => names[k]).join(' and ') },
+          custom_data: { currency: 'USD', value: (session.amount_total || 0) / 100, content_name: system ? (bought.has('rainy') ? '52 Saturday Mornings with bonuses and The Rainy Day' : '52 Saturday Mornings with bonuses') : [...bought].map((k) => names[k]).join(' and ') },
         }] }),
       });
       out.meta = m.status;

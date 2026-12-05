@@ -15,7 +15,8 @@
 .steps li{display:flex;flex-direction:row;gap:12px;align-items:center;padding:14px 28px 14px 0;color:rgba(245,246,225,.92);font-family:'DM Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
 .steps li+li{border-left:1px solid rgba(245,246,225,.3);padding-left:28px}
 .steps li b{flex:none;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;background:#FFB413;color:#022822;font:500 13px 'DM Mono',ui-monospace,monospace;letter-spacing:0}
-.ty .ty-note{margin:14px 0 0;font-size:14px;line-height:1.5;font-style:italic;color:rgba(245,246,225,.72);max-width:none}
+.ty a.btn{font-family:'DM Mono',monospace;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;display:block;max-width:420px;text-align:center;box-sizing:border-box}
+.ty .ty-note{margin:14px 0 0;font-size:15px;line-height:1.5;font-style:italic;color:rgba(245,246,225,.72);max-width:none}
 .ty-council{margin-top:clamp(28px,3.4vw,40px);padding:clamp(20px,2.6vw,32px);border:2px solid #FFB413;max-width:760px}
 .ty-council h2{font-size:clamp(26px,2.8vw,36px);line-height:1.12;color:#F5F6E1;margin-top:8px}
 .ty-council p{margin:12px 0 0;font-size:18px;line-height:1.5;color:#F5F6E1;max-width:none}
@@ -163,13 +164,13 @@
     var ey = document.querySelector('.gift-copy .eyebrow'); if (ey) ey.textContent = 'Your playbook';
   } else if (p === 'all') {
     set('tag', '52 Saturday Mornings'); set('eyebrow', 'Dad of the Year \u00b7 52 Saturday Mornings');
-    set('p1', '52 Saturday Mornings, Dad Shift and The Phone Talk are on their way to your inbox.');
-    set('s1', 'Open the email on your phone.'); set('s2', 'Print the playbook and pick this Saturday\u2019s morning.'); set('s3', 'Listen to two or three Dad Shift audio cards today.');
+    set('p1', '52 Saturday Mornings, Dad Shift and The Phone Talk are on their way to your inbox. The rest arrives by email within a week.');
+    set('s1', 'Open the playbook.'); set('s2', 'Print this week\u2019s sheet.'); set('s3', 'Listen to two or three Dad Shift audio cards today.');
     var g2 = document.querySelector('.ty-gift'); if (g2) g2.style.display = 'none';
     var ey2 = document.querySelector('.gift-copy .eyebrow'); if (ey2) ey2.textContent = 'Your playbook';
-    if (/[?&]r=1(&|$)/.test(location.search)) set('p1', '52 Saturday Mornings, Dad Shift and The Phone Talk are on their way to your inbox. The Rainy Day arrives by email within a week.');
+    if (/[?&]r=1(&|$)/.test(location.search)) set('p1', '52 Saturday Mornings, Dad Shift and The Phone Talk are on their way to your inbox. The rest, The Rainy Day included, arrives by email within a week.');
     var dc = document.getElementById('council'); if (dc && /[?&]council=1(&|$)/.test(location.search)) dc.hidden = false; // The Dad Council stays hidden until its delivery exists; ?council=1 shows it for review
-    var tn = document.querySelector('.ty .ty-note'); if (tn) tn.insertAdjacentHTML('afterend', '<p><a class="btn primary" href="/downloads/DOTY_52-Saturday-Mornings_Playbook.pdf" target="_blank" rel="noopener" data-cta="playbook">Open 52 Saturday Mornings</a></p><p><a class="btn primary" href="/downloads/DOTY_52-Saturday-Mornings.ics" data-cta="calendar">Put all 52 on your phone calendar</a></p>');
+    var st = document.querySelector('.ty .steps'); if (st) st.insertAdjacentHTML('afterend', '<p style="margin:16px 0 0"><a class="btn primary" href="/downloads/DOTY_52-Saturday-Mornings_Playbook.pdf" target="_blank" rel="noopener" data-cta="playbook">Open 52 Saturday Mornings</a></p><p style="margin:16px 0 0"><a class="btn primary" href="/downloads/DOTY_52-Saturday-Mornings.ics" data-cta="calendar">Put all 52 on your phone calendar</a></p>');
   } else if (p === 'council') {
     set('tag', 'The Dad Council'); set('eyebrow', 'Dad of the Year \u00b7 The Dad Council');
     set('p1', 'Your four copies of 52 Saturday Mornings are on their way to your inbox.');
