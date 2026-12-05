@@ -3,6 +3,8 @@
    The scorecard on ScoreApp carries the same Pixel and sends Lead and CompleteRegistration from there. */
 (function () {
   if (window.fbq) return;
+  /* Our own review links never reach the Pixel (4 Dec 2026). */
+  try { if (/[?&](review|internal)=1(&|$)/.test(location.search) || localStorage.getItem('doty-internal') === '1') return; } catch (e) {}
   !function (f, b, e, v, n, t, s) {
     if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
     if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];

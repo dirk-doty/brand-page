@@ -167,9 +167,9 @@
     set('s1', 'Open the email on your phone.'); set('s2', 'Print the playbook and pick this Saturday\u2019s morning.'); set('s3', 'Listen to two or three Dad Shift audio cards today.');
     var g2 = document.querySelector('.ty-gift'); if (g2) g2.style.display = 'none';
     var ey2 = document.querySelector('.gift-copy .eyebrow'); if (ey2) ey2.textContent = 'Your playbook';
-    if (/[?&]r=1(&|$)/.test(location.search)) set('p1', '52 Saturday Mornings, Dad Shift and The Phone Talk are on their way to your inbox. The Rainy Day arrives by 12 December.');
+    if (/[?&]r=1(&|$)/.test(location.search)) set('p1', '52 Saturday Mornings, Dad Shift and The Phone Talk are on their way to your inbox. The Rainy Day arrives by email within a week.');
     var dc = document.getElementById('council'); if (dc && /[?&]council=1(&|$)/.test(location.search)) dc.hidden = false; // The Dad Council stays hidden until its delivery exists; ?council=1 shows it for review
-    var tn = document.querySelector('.ty .ty-note'); if (tn) tn.insertAdjacentHTML('afterend', '<p><a class="btn primary" href="/downloads/DOTY_52-Saturday-Mornings.ics" data-cta="calendar">Put all 52 on your phone calendar</a></p>');
+    var tn = document.querySelector('.ty .ty-note'); if (tn) tn.insertAdjacentHTML('afterend', '<p><a class="btn primary" href="/downloads/DOTY_52-Saturday-Mornings_Playbook.pdf" target="_blank" rel="noopener" data-cta="playbook">Open 52 Saturday Mornings</a></p><p><a class="btn primary" href="/downloads/DOTY_52-Saturday-Mornings.ics" data-cta="calendar">Put all 52 on your phone calendar</a></p>');
   } else if (p === 'council') {
     set('tag', 'The Dad Council'); set('eyebrow', 'Dad of the Year \u00b7 The Dad Council');
     set('p1', 'Your four copies of 52 Saturday Mornings are on their way to your inbox.');
@@ -182,7 +182,9 @@
   }
   /* The share card for buyers: three emails and one button. The button opens HIS email with the note written.
      Nothing he types is sent to us. Each dad who takes the scorecard from the note gets the first 4 mornings of 52 Saturday Mornings. */
+  var BUYER = new URLSearchParams(location.search).get("p") === "all";
   var MSG = "I took this dad scorecard. Tell me what you get. Finish it and they give you the first 4 mornings from a playbook called 52 Saturday Mornings. It has a morning planned for you and your kids every Saturday. https://doty.media/from-a-dad";
+  if (BUYER) MSG = "I got a playbook called 52 Saturday Mornings. It has a morning planned for you and your kids every Saturday. Take their dad scorecard and they give you the first 4 mornings. https://doty.media/from-a-dad";
   var HOLD = ['Your best buddy\u2019s email', 'The grill master\u2019s email', 'The dad next door\u2019s email'];
   var form = document.getElementById('shareform'), fields = document.getElementById('fields'), sendBtn = document.getElementById('send'), hint = document.getElementById('copied');
   for (var s = 0; s < 3; s++) {
