@@ -17,9 +17,10 @@ const PRICES = {
   price_1UiMjiRSkOmNEmoxmJHx7tDz: 'council', // The Dad Council $39 (after checkout, 2 Dec 2026)
   price_1UhveWRSkOmNEmoxYsf1xlSl: 'all',    // 52 Saturday Mornings, with Dad Shift and The Phone Talk $29 (offer B, 1 Dec 2026)
 };
-const TAGS = { deck: 25434786, phone: 25434787, reset: 25434788, b52: 26601154 };
+const TAGS = { deck: 25434786, phone: 25434787, reset: 25434788, b52: 26601154, rainy: 26905652, council: 26905653 };
 const WELCOME_SEQUENCE = 2958112; // Dad Shift welcome
 const PHONE_TALK_SEQUENCE = 2974405; // The Phone Talk welcome, for a dad who bought only The Phone Talk
+const SYSTEM_SEQUENCE = 3000512; // The Saturday System welcome, for the 52 offer with Dad Shift and The Phone Talk (4 Dec 2026). Its email must be published in Kit before this goes live.
 const PLAYBOOK_SEQUENCE = 2991521; // 52 Saturday Mornings welcome, for a dad who bought only the playbook
 
 async function kit(path, key, body) {
@@ -58,10 +59,11 @@ export default async function handler(req, res) {
   if (!email) return res.status(200).json({ skipped: 'no-email' });
   const name = (session.customer_details?.name || '').split(' ')[0] || undefined;
   const bought = new Set();
+  let system = false;
   for (const li of session.line_items?.data || []) {
     const k = PRICES[li.price?.id];
     if (k === 'both') { bought.add('deck'); bought.add('phone'); }
-    else if (k === 'all') { bought.add('b52'); bought.add('deck'); bought.add('phone'); }
+    else if (k === 'all') { bought.add('b52'); bought.add('deck'); bought.add('phone'); system = true; }
     else if (k) bought.add(k);
   }
   if (!bought.size) return res.status(200).json({ skipped: 'no-known-product' });
@@ -77,7 +79,10 @@ export default async function handler(req, res) {
   }
   // The Dad Shift welcome email also carries The Phone Talk link for anyone tagged phone-talk-buyer,
   // so a dad who bought both gets one email. Only a Phone Talk only buyer gets the Phone Talk welcome.
-  if (bought.has('deck')) {
+  if (system) {
+    const q = await kit(`/sequences/${SYSTEM_SEQUENCE}/subscribers`, kitKey, { email_address: email });
+    out.sequence = q.status;
+  } else if (bought.has('deck')) {
     const q = await kit(`/sequences/${WELCOME_SEQUENCE}/subscribers`, kitKey, { email_address: email });
     out.sequence = q.status;
   } else if (bought.has('phone')) {
