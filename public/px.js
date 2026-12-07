@@ -15,8 +15,9 @@
   var path = location.pathname.replace(/\/$/, '').replace(/\.html$/, '');
   if (path === '/deck' || path === '/deck-preview') fbq('track', 'ViewContent', { content_name: 'Dad Shift sales page' });
   if (path === '/saturdays') fbq('track', 'ViewContent', { content_name: '52 Saturday Mornings sales page', value: 29, currency: 'USD' });
-  if (path === '/thanks') {
-    var p = new URLSearchParams(location.search).get('p');
+  /* The Saturday System sends buyers to /council first (the offer after checkout), so its Purchase fires there. */
+  if (path === '/thanks' || path === '/council') {
+    var p = path === '/council' ? 'all' : new URLSearchParams(location.search).get('p');
     var order = p === 'phone-talk' ? { value: 19, content_name: 'The Phone Talk' }
       : p === '52' ? { value: 29, content_name: '52 Saturday Mornings' }
       : p === 'both' ? { value: 39, content_name: 'Dad Shift and The Phone Talk' }
