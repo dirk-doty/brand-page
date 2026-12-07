@@ -248,7 +248,7 @@ h2{font-size:clamp(24px,7vw,30px)}
 .oto .eb{color:#FFB413}.oto h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(34px,5vw,58px);line-height:1.08;margin:14px 0 16px}.oto h1 em{color:#FFB413}
 .oto p{font-size:18px;line-height:1.6;color:rgba(245,246,225,.9);margin:0 auto 16px;max-width:620px}
 .oto p.big{font-family:'Libre Baskerville',Georgia,serif;font-size:21px;line-height:1.45;color:#F5F6E1}
-.prod{width:100%;height:auto;display:block;margin:20px 0 22px}
+.crew{margin:34px 0 0}.crew img{width:100%;height:auto;display:block;aspect-ratio:21/9;object-fit:cover;object-position:50% 55%}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;margin:44px 0 10px}.prod{width:100%;height:auto;display:block}.two .eb{color:#FFB413}.gets{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px}.gets li{position:relative;padding-left:30px;font-size:18px;line-height:1.55;color:rgba(245,246,225,.92)}.gets li:before{content:'';position:absolute;left:0;top:9px;width:12px;height:12px;background:#FFB413}.gets b{color:#F5F6E1}.buy{margin-top:30px}@media (max-width:860px){.two{grid-template-columns:1fr;gap:26px}.crew img{aspect-ratio:16/10}}
 .price{display:flex;justify-content:center;align-items:baseline;gap:16px;margin:8px 0 18px}.price s{font-family:'Libre Baskerville',Georgia,serif;font-size:24px;color:rgba(245,246,225,.55)}.price b{font-family:'Libre Baskerville',Georgia,serif;font-size:58px;line-height:1;color:#F5F6E1}
 .yes{display:block;width:100%;max-width:520px;margin:0 auto;border:0;cursor:pointer;font-size:17px;padding:22px 24px}.yes[disabled]{opacity:.6;cursor:wait}
 .oto .fine{font-size:14px;color:rgba(245,246,225,.7);margin:12px auto 0}
@@ -264,9 +264,23 @@ h2{font-size:clamp(24px,7vw,30px)}
 <div class="one">
 <div class="eb">Wait. Add this before you go</div>
 <h1><span class="nw">Bring your guys.</span> <em class="nw">The Dad Council.</em></h1>
-<p class="big">You just planned 52 Saturdays. Give four dads the same plan, and do them together.</p>
-<img class="prod" src="/images/sat/dad-council.webp" width="1485" height="900" alt="The Dad Council playbook with four copies of 52 Saturday Mornings That Will Live Forever." fetchpriority="high">
-<p>You get The Dad Council playbook and four copies of 52 Saturday Mornings, one for each dad you pick. Every Tuesday we tell you what to text the group. A year from now you&rsquo;ll have four dads you can call about anything.</p>
+<p class="big">Most dads lose touch with their friends after kids. The Dad Council helps you build a crew of five dads who show up for each other, every week, all year.</p>
+</div>
+<figure class="crew"><img src="/images/sat/council-crew.webp" width="1440" height="807" alt="A group of dads talk around a grill under string lights in a backyard." fetchpriority="high"></figure>
+<div class="two">
+<img class="prod" src="/images/sat/dad-council.webp" width="1485" height="900" alt="The Dad Council playbook with four copies of 52 Saturday Mornings That Will Live Forever." loading="lazy">
+<div>
+<div class="eb">How it works</div>
+<ul class="gets">
+<li><b>You start the crew.</b> Pick four dads you respect. We give you the invite to send each one.</li>
+<li><b>It never goes quiet.</b> Every Tuesday we send you one text for the group and the line to open it.</li>
+<li><b>Talk about the real stuff.</b> The kids, the marriage, work, how you&rsquo;re doing. The things dads don&rsquo;t usually bring up.</li>
+<li><b>Get together.</b> One meet a month, in person or on a call. One trip a year with the guys.</li>
+<li><b>Do Saturdays together.</b> Four copies of 52 Saturday Mornings, so every dad starts with the same plan.</li>
+</ul>
+</div>
+</div>
+<div class="one buy">
 <div class="price"><s>$116</s><b>$39</b></div>
 <button class="btn yes" id="yes" type="button">Yes, add The Dad Council for $39</button>
 <p class="fine" id="msg">One click. We charge the card you just used.</p>
