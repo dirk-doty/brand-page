@@ -310,8 +310,8 @@ document.querySelectorAll('.yes').forEach(function(y){y.addEventListener('click'
    .then(function(x){
      if(x.ok&&x.j.ok){var q=new URLSearchParams(location.search);q.set('p','council');location.href='/start?'+q.toString();return;}
      y.disabled=false; y.textContent='Yes, add The Dad Council for $39';
-     m.textContent='That didn’t go through. Try again, or reply to your receipt and we’ll add it for you.';
-   }).catch(function(){y.disabled=false;y.textContent='Yes, add The Dad Council for $39';m.textContent='That didn’t go through. Try again, or reply to your receipt and we’ll add it for you.';});
+     m.innerHTML='That didn’t go through. <a href="https://buy.stripe.com/5kQ6oJ8hgf8Zc3N13Hes00f" style="color:#FFB413">Add it with your card here</a>.';
+   }).catch(function(){y.disabled=false;y.textContent='Yes, add The Dad Council for $39';m.innerHTML='That didn’t go through. <a href="https://buy.stripe.com/5kQ6oJ8hgf8Zc3N13Hes00f" style="color:#FFB413">Add it with your card here</a>.';});
 });});
 })();</script>
 </body>
