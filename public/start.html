@@ -255,7 +255,7 @@ h2{font-size:clamp(24px,7vw,30px)}
 .s3{background:#fff;padding:24px;border:1px solid rgba(2,40,34,.12)}.s3 b{font-family:'Libre Baskerville',Georgia,serif;font-size:30px;color:#006C4C;display:block}.s3 h3{font-family:'Libre Baskerville',Georgia,serif;font-size:20px;margin:8px 0 6px}.s3 p{margin:0;font-size:16px;line-height:1.55}
 .when{margin-top:26px;font-size:17px;line-height:1.6}.when b{font-family:'Libre Baskerville',Georgia,serif;font-size:inherit;line-height:inherit;letter-spacing:0;display:inline}
 .who{background:#022822;color:#F5F6E1;padding:34px;text-align:center;margin-top:34px}.who h2{font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(24px,2.6vw,32px);margin:8px 0 12px}.who h2 em{color:#FFB413}.who p{color:rgba(245,246,225,.85);font-size:17px;margin:0 auto 18px;max-width:560px}.who .eb{color:#FFB413}
-.help{font-size:15px;color:rgba(2,40,34,.7);margin-top:24px;text-align:center}
+.sf3{max-width:520px;margin:6px auto 0;display:grid;gap:12px}.sf3 label{display:grid;grid-template-columns:48px 1fr;border:2px solid #F5F6E1;background:#F5F6E1}.sf3 label span{display:flex;align-items:center;justify-content:center;background:#022822;color:#FFB413;font-family:'Libre Baskerville',Georgia,serif;font-weight:700}.sf3 input{border:0;background:#F5F6E1;color:#022822;padding:15px 14px;font-size:16px;font-family:inherit;min-width:0}.sf3 .btn{width:100%;margin-top:6px;border:0;cursor:pointer}.sferr{min-height:20px;font-size:15px;color:#FFB413;margin:4px 0 0!important}.help{font-size:15px;color:rgba(2,40,34,.7);margin-top:24px;text-align:center}
 @media (max-width:860px){.tg{grid-template-columns:1fr;gap:30px}.steps3{grid-template-columns:1fr}.card{grid-template-columns:1fr}.card img{width:96px}}
 </style>
 <script>window.DOTY_PAGE='start';</script>
@@ -286,11 +286,19 @@ h2{font-size:clamp(24px,7vw,30px)}
 </div>
 <p class="when" id="when"><b>What arrives when.</b> You get the playbook, the calendar file, Dad Shift and The Phone Talk today. Set for Saturday, Pick Your Saturdays, The Short Saturdays and The Traditions Planner arrive by email within a week.</p>
 
-<div class="who"><div class="eb">One more thing</div><h2>Who&rsquo;s the first dad <em>you&rsquo;d do this with?</em></h2><p>Send him the link. Your email opens with a note already written. You hit send.</p><a class="btn" href="mailto:?subject=Saturdays%20with%20the%20kids&body=Hey%2C%20I%20just%20got%20this%20for%20Saturdays%20with%20the%20kids.%20It%20plans%20a%20morning%20for%20every%20Saturday%20of%20the%20year.%20Want%20to%20do%20some%20of%20them%20together%3F%20https%3A//doty.media/saturdays" data-cta="share-saturdays">Send it to him</a></div>
+<div class="who" id="who"><div class="eb">Share the mornings</div><h2>Which 3 dads should get <em class="nw">4 Saturday mornings?</em></h2><p>Each dad you send gets the first 4 mornings free. Your email opens with a note already written. You hit send.</p>
+<form id="shareform" class="sf3" novalidate>
+<label><span>1</span><input type="email" placeholder="Your best buddy&rsquo;s email" autocomplete="off"></label>
+<label><span>2</span><input type="email" placeholder="The grill master&rsquo;s email" autocomplete="off"></label>
+<label><span>3</span><input type="email" placeholder="The dad next door&rsquo;s email" autocomplete="off"></label>
+<button class="btn" type="submit" data-cta="share-saturdays">Send them the mornings</button>
+<p class="sferr" id="sferr" aria-live="polite"></p>
+</form></div>
 <p class="help">If the email isn&rsquo;t in your inbox in a few minutes, check your spam folder. If it&rsquo;s still not there, reply to your receipt and we&rsquo;ll send it again.</p>
 </div></section>
 <footer class="sf"><div class="sf-in"><div class="sf-row"> <div style="opacity:.4"><img src="/images/logo-dark.png" alt="Dad of the Year" width="140" style="display:block;max-width:100%;height:auto;filter:brightness(0) invert(1)"></div> <div class="sf-links"><span>&copy; 2026 Dad of the Year, LLC.</span><span>All Rights Reserved.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div> </div></div><div class="sf-bar"></div></footer><script>(function(){var q=new URLSearchParams(location.search);
-if(q.get('p')==='council'){var c=document.getElementById('council');if(c)c.hidden=false;}
+if(q.get('p')==='council'){var c=document.getElementById('council');if(c)c.hidden=false;var wh=document.getElementById('who');if(wh)wh.hidden=true;}
+var f=document.getElementById('shareform');if(f)f.addEventListener('submit',function(e){e.preventDefault();var em=[].slice.call(f.querySelectorAll('input')).map(function(i){return i.value.trim();}).filter(function(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);});var er=document.getElementById('sferr');if(!em.length){er.textContent='Add at least one email.';return;}er.textContent='';location.href='mailto:'+em.map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent('4 Saturday mornings for you and the kids')+'&body='+encodeURIComponent('I just got a playbook that plans a Saturday morning with the kids for every week of the year. Here are the first 4 mornings, free: https://doty.media/downloads/DOTY_52-Saturday-Mornings_First-4.pdf\n\nWant to do a few of them together? The whole year is here: https://doty.media/saturdays');});
 if(q.get('r')==='1'){var w=document.getElementById('when');if(w)w.innerHTML=w.innerHTML.replace('The Traditions Planner arrive','The Traditions Planner and The Rainy Day arrive');}
 })();</script>
 </body>
