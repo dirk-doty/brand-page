@@ -241,7 +241,44 @@ h2{font-size:clamp(24px,7vw,30px)}
 .tl .ln{font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.5}
 .tl .ln .who{font-family:Inter,system-ui,sans-serif;font-size:17px;letter-spacing:0;text-transform:none;font-weight:700;opacity:1;margin-right:4px}
 @media (max-width:760px){.st{grid-template-columns:1fr}.st>img{aspect-ratio:16/10}.tl li{grid-template-columns:1fr;row-gap:6px}}
-.it.found img[src*="app-phone"]{background:none;box-shadow:none;object-fit:contain;height:auto;filter:drop-shadow(0 6px 10px rgba(2,40,34,.22))}.it.found{grid-template-columns:180px minmax(0,1fr) auto}.it.found img[src*="app-phone"]{width:172px!important;justify-self:center}@media (max-width:760px){.it.found{grid-template-columns:minmax(0,1fr);grid-template-areas:'hd' 'img' 'p' 'v' 'cnt'}.it.found img[src*="app-phone"]{float:none;display:block;width:180px!important;margin:14px auto 4px}.it.found p{overflow:visible}}
+.it.found img[src*="app-phone"]{background:none;box-shadow:none;object-fit:contain;height:auto;filter:drop-shadow(0 6px 10px rgba(2,40,34,.22))}.it.found{grid-template-columns:180px minmax(0,1fr) auto}.it.found img[src*="app-phone"]{width:172px!important;justify-self:center}@media (max-width:760px){.it.found{grid-template-columns:minmax(0,1fr);grid-template-areas:'hd' 'img' 'p' 'v' 'cnt'}.it.found img[src*="app-phone"]{float:none;display:block;width:180px!important;margin:14px auto 4px}.it.found p{overflow:visible}}.share{background:#F5F6E1;text-align:left;padding:0}
+.share-grid{--gw:min(50vw,960px);display:grid;grid-template-columns:var(--gw) minmax(0,1fr);align-items:stretch}
+.gift-photo{position:relative;overflow:hidden;background:#022822;color:#F5F6E1;min-height:calc(var(--gw)*.617 + 400px)}
+.gift-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.gift-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#022822 0%,rgba(2,40,34,.9) 30%,rgba(2,40,34,.55) 52%,rgba(2,40,34,.08) 74%,rgba(2,40,34,0) 100%)}
+.gift-copy{position:relative;z-index:1;padding:clamp(40px,6vw,72px) clamp(23px,5vw,56px) 0;max-width:560px;margin-left:auto}
+.gift-copy .eyebrow{color:#FFB413;margin-bottom:12px}
+.gift-title{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.12;text-wrap:balance}
+.gift-title em{color:#FFB413;font-style:italic}
+.gift-what{margin:16px 0 0;font-size:17px;line-height:1.55;color:rgba(245,246,225,.92);max-width:440px}
+.gift-what strong{font-weight:700;color:#F5F6E1}
+.form-wrap{display:flex;align-items:center;justify-content:center;padding:clamp(48px,6vw,96px) clamp(23px,5vw,72px)}
+.form-side{width:100%;max-width:560px;background:#fff;border:2px solid #022822;box-shadow:14px 14px 0 #FFB413;padding:clamp(26px,3.4vw,48px)}
+.form-side h2{margin:0 0 14px;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(28px,2.9vw,40px);line-height:1.12;text-wrap:balance}
+.form-side h2 em{font-style:italic;color:#006C4C}
+.form-side p.lede{margin:0 0 26px;font-size:18px;line-height:1.55;max-width:none}
+.fields{display:grid;gap:12px}
+.frow{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0;align-items:stretch}
+.frow b{display:flex;align-items:center;justify-content:center;height:56px;border-radius:0;background:#022822;color:#FFB413;font:500 16px 'DM Mono',ui-monospace,monospace}
+.frow input{width:100%;height:56px;padding:0 16px;border:2px solid #022822;border-left:0;border-radius:0;background:#F5F6E1;color:#022822;font:500 16px 'DM Mono',ui-monospace,monospace}
+.frow input::placeholder{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(2,40,34,.6);opacity:1}
+.frow input:focus{outline:3px solid #FFB413;outline-offset:0;background:#fff}
+.frow.bad b{background:#B03A0B;color:#fff}
+.frow.bad input{border-color:#B03A0B;background:#fff}
+.sendbtn{display:block;width:100%;height:58px;margin:16px 0 0;border:0;border-radius:0;background:#FF6B01;color:#fff;font:600 18px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s}
+.sendbtn:hover{background:#B03A0B}
+.sendnote{margin:12px 0 0;font-size:15px;line-height:1.5;color:rgba(2,40,34,.7);max-width:none}
+.is-sent .frow b{background:#006C4C;color:#fff}
+.is-sent .sendbtn{background:#006C4C}
+.share .copied{min-height:0;margin:10px 0 0;font-size:14px;color:#B03A0B;text-align:left}
+.share .gift{margin-top:22px}
+.share .eyebrow{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.share p{max-width:none}
+.share h2{text-align:left}
+@media (max-width:1180px){.frow{grid-template-columns:46px minmax(0,1fr)}.frow input{padding:0 12px}.frow input::placeholder{font-size:11.5px;letter-spacing:.05em}}
+@media (min-width:1220px){.share-grid{position:relative;overflow:hidden;background:#022822;grid-template-columns:minmax(0,400px) 420px;column-gap:40px;justify-content:start;align-items:start;min-height:clamp(600px,44vw,720px);padding:56px max(24px,calc((100vw - 1056px)/2)) 72px}.gift-photo{position:static;overflow:visible;background:none;min-height:0}.gift-photo img{object-position:50% 62%}.gift-photo::after{background:linear-gradient(180deg,#022822 0%,rgba(2,40,34,.6) 14%,rgba(2,40,34,0) 40%),linear-gradient(90deg,rgba(2,40,34,.93) 0%,rgba(2,40,34,.84) 38%,rgba(2,40,34,.5) 66%,rgba(2,40,34,.12) 100%)}.gift-copy{position:relative;z-index:2;max-width:none;padding:0;margin:0}.form-wrap{position:relative;z-index:2;display:block;padding:0}.form-side{max-width:420px;padding:clamp(24px,2.4vw,34px)}.form-side h2{font-size:clamp(26px,2.2vw,32px)}.form-side p.lede{font-size:16px;margin-bottom:20px}.frow{grid-template-columns:46px minmax(0,1fr)}.frow input{padding:0 12px}.frow input::placeholder{font-size:11.5px;letter-spacing:.05em}}
+@media (max-width:1219px){.share-grid{grid-template-columns:1fr}.gift-photo{min-height:700px}.gift-copy{margin-left:0}.form-wrap{padding-right:calc(clamp(23px,5vw,72px) + 8px)}.form-side{box-shadow:8px 8px 0 #FFB413}}
+.sendbtn{font-family:'DM Mono',monospace;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
 .st-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.st-top img{height:34px}
 .tg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;margin-top:40px}
 .tyh .eb{color:#FFB413}.tyh h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(36px,4.8vw,60px);line-height:1.06;margin:12px 0 18px}.tyh h1 em{color:#FFB413}
@@ -280,26 +317,71 @@ h2{font-size:clamp(24px,7vw,30px)}
 
 <div class="eb" style="margin-top:34px">Start this week</div>
 <div class="steps3">
-<div class="s3"><b>1</b><h3>Print the playbook once</h3><p>Open it and print the whole thing. Every Saturday has its own page.</p></div>
+<div class="s3"><b>1</b><h3>Print the playbook</h3><p>Open it and print the whole thing. Every Saturday has its own page.</p></div>
 <div class="s3"><b>2</b><h3>Put all 52 on your calendar</h3><p>Open the file on your phone and every Saturday goes on your calendar.</p></div>
 <div class="s3"><b>3</b><h3>Pick this Saturday</h3><p>Read the page tonight. Grab what&rsquo;s on the list by Friday.</p></div>
 </div>
 <p class="when" id="when"><b>What arrives when.</b> You get the playbook, the calendar file, Dad Shift and The Phone Talk today. Set for Saturday, Pick Your Saturdays, The Short Saturdays and The Traditions Planner arrive by email over the next few days. We space them out so you can get familiar with each one.</p>
 
-<div class="who" id="who"><div class="eb">Share the mornings</div><h2>Which 3 dads should get <em class="nw">4 Saturday mornings?</em></h2><p>Each dad you send gets the first 4 mornings free. Your email opens with a note already written. You hit send.</p>
-<form id="shareform" class="sf3" novalidate>
-<label><span>1</span><input type="email" placeholder="Your best buddy&rsquo;s email" autocomplete="off"></label>
-<label><span>2</span><input type="email" placeholder="The grill master&rsquo;s email" autocomplete="off"></label>
-<label><span>3</span><input type="email" placeholder="The dad next door&rsquo;s email" autocomplete="off"></label>
-<button class="btn" type="submit" data-cta="share-saturdays">Send them the mornings</button>
-<p class="sferr" id="sferr" aria-live="polite"></p>
-</form></div>
+
 <p class="help">If the email isn&rsquo;t in your inbox in a few minutes, check your spam folder. If it&rsquo;s still not there, reply to your receipt and we&rsquo;ll send it again.</p>
 </div></section>
-<footer class="sf"><div class="sf-in"><div class="sf-row"> <div style="opacity:.4"><img src="/images/logo-dark.png" alt="Dad of the Year" width="140" style="display:block;max-width:100%;height:auto;filter:brightness(0) invert(1)"></div> <div class="sf-links"><span>&copy; 2026 Dad of the Year, LLC.</span><span>All Rights Reserved.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div> </div></div><div class="sf-bar"></div></footer><script>(function(){var q=new URLSearchParams(location.search);
+<section class="share" id="who"><div class="share-grid">
+  <div class="gift-photo">
+    <picture><source media="(min-width:1220px)" srcset="/images/thanks-gift-wide.webp"><img src="/images/gift-52-photo.webp" width="1000" height="1210" loading="lazy" decoding="async" alt="A dad and his kid sit on a rock above a valley"></picture>
+    <div class="gift-copy">
+      <div class="eyebrow">Your gift</div>
+      <div class="gift-title">52 Saturday Mornings That Will Live <em>Forever</em></div>
+      <p class="gift-what">Your kids get a morning with you every Saturday of the year. We already built the plan. <strong>It&rsquo;s a playbook you print. Every page tells you what to pack and what to do.</strong> A year from now you&rsquo;ll have a book of 52 photos and memories you&rsquo;ll treasure forever.</p>
+    </div>
+  </div>
+  <div class="form-wrap"><div class="form-side">
+    <h2>Which 3 dads should get <em>4 Saturday mornings?</em></h2>
+    <p class="lede">Share the Dad Score assessment. Each dad who takes it gets the first 4 mornings.</p>
+    <form id="shareform" novalidate>
+      <div class="fields" id="fields"></div>
+      <button type="submit" class="sendbtn" id="send">Share</button>
+      <p class="sendnote">Your email opens with a note already written. You hit send.</p>
+    </form>
+    <div class="copied" id="copied" aria-live="polite"></div>
+  </div></div>
+</div></section>
+<footer class="sf"><div class="sf-in"><div class="sf-row"> <div style="opacity:.4"><img src="/images/logo-dark.png" alt="Dad of the Year" width="140" style="display:block;max-width:100%;height:auto;filter:brightness(0) invert(1)"></div> <div class="sf-links"><span>&copy; 2026 Dad of the Year, LLC.</span><span>All Rights Reserved.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div> </div></div><div class="sf-bar"></div></footer><script>(function(){var q=new URLSearchParams(location.search);var ey=document.querySelector('.gift-copy .eyebrow');if(ey)ey.textContent='Your playbook';
 if(q.get('p')==='council'){var c=document.getElementById('council');if(c)c.hidden=false;var wh=document.getElementById('who');if(wh)wh.hidden=true;}
-var f=document.getElementById('shareform');if(f)f.addEventListener('submit',function(e){e.preventDefault();var em=[].slice.call(f.querySelectorAll('input')).map(function(i){return i.value.trim();}).filter(function(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);});var er=document.getElementById('sferr');if(!em.length){er.textContent='Add at least one email.';return;}er.textContent='';location.href='mailto:'+em.map(encodeURIComponent).join(',')+'?subject='+encodeURIComponent('4 Saturday mornings for you and the kids')+'&body='+encodeURIComponent('I just got a playbook that plans a Saturday morning with the kids for every week of the year. Here are the first 4 mornings, free: https://doty.media/downloads/DOTY_52-Saturday-Mornings_First-4.pdf\n\nWant to do a few of them together? The whole year is here: https://doty.media/saturdays');});
+
 if(q.get('r')==='1'){var w=document.getElementById('when');if(w)w.innerHTML=w.innerHTML.replace('The Traditions Planner arrive','The Traditions Planner and The Rainy Day arrive');}
+})();</script><script>(function(){
+  /* The share card for buyers: three emails and one button. The button opens HIS email with the note written.
+     Nothing he types is sent to us. Each dad who takes the scorecard from the note gets the first 4 mornings of 52 Saturday Mornings. */
+  var BUYER = new URLSearchParams(location.search).get("p") === "all";
+  var MSG = "I took this dad scorecard. Tell me what you get. Finish it and they give you the first 4 mornings from a playbook called 52 Saturday Mornings. It has a morning planned for you and your kids every Saturday. https://doty.media/from-a-dad";
+  if (BUYER) MSG = "I got a playbook called 52 Saturday Mornings. It has a morning planned for you and your kids every Saturday. Take their dad scorecard and they give you the first 4 mornings. https://doty.media/from-a-dad";
+  var HOLD = ['Your best buddy\u2019s email', 'The grill master\u2019s email', 'The dad next door\u2019s email'];
+  var form = document.getElementById('shareform'), fields = document.getElementById('fields'), sendBtn = document.getElementById('send'), hint = document.getElementById('copied');
+  for (var s = 0; s < 3; s++) {
+    var row = document.createElement('div'); row.className = 'frow';
+    row.innerHTML = '<b>' + (s + 1) + '</b><input type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Email for dad ' + (s + 1) + '">';
+    row.querySelector('input').placeholder = HOLD[s];
+    row.querySelector('input').addEventListener('input', function () { this.parentNode.classList.remove('bad'); hint.textContent = ''; });
+    fields.appendChild(row);
+  }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var to = [], first = null;
+    for (var k = 0; k < 3; k++) {
+      var r = fields.children[k], v = r.querySelector('input').value.trim(), ok = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(v);
+      r.classList.toggle('bad', !ok);
+      if (ok) to.push(encodeURIComponent(v)); else if (!first) first = r.querySelector('input');
+    }
+    if (first) { hint.textContent = 'Add three emails first.'; first.focus(); return; }
+    hint.textContent = '';
+    window.location.href = 'mailto:' + to.join(',') + '?subject=' + encodeURIComponent('What\u2019s your Dad Score?') + '&body=' + encodeURIComponent(MSG);
+    setTimeout(function () {
+      form.classList.add('is-sent'); sendBtn.textContent = 'Sent';
+      for (var k = 0; k < 3; k++) fields.children[k].querySelector('b').textContent = '\u2713';
+    }, 600);
+  });
+
 })();</script>
 </body>
 </html>
