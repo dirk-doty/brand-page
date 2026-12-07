@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desktop view (review only)</title>
+<!-- Review helper, never linked from the site. Shows a page of this site at desktop width, scaled to fit a narrow window. Remove before go live. -->
+<style>
+html,body{margin:0;background:#022822}
+#wrap{position:relative;overflow:hidden}
+#f{border:0;display:block;transform-origin:0 0}
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="f" title="Desktop view of the page"></iframe></div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var p=(q.get('p')||'saturdays').replace(/[^a-z0-9\/-]/gi,'');
+  var W=parseInt(q.get('w')||'1440',10); if(!(W>=900&&W<=2000)) W=1440;
+  var f=document.getElementById('f'), wrap=document.getElementById('wrap');
+  f.style.width=W+'px';
+  f.src='/'+p+'?review=1';
+  function fit(){
+    var s=document.documentElement.clientWidth/W, h=0;
+    try{ h=f.contentDocument.documentElement.scrollHeight; }catch(e){}
+    if(!h) h=9000;
+    f.style.height=h+'px';
+    f.style.transform='scale('+s+')';
+    wrap.style.height=Math.ceil(h*s)+'px';
+  }
+  f.addEventListener('load',function(){
+    fit(); setTimeout(fit,800); setTimeout(fit,2500);
+    try{ new ResizeObserver(fit).observe(f.contentDocument.body); }catch(e){}
+  });
+  addEventListener('resize',fit);
+})();
+</script>
+</body>
+</html>
