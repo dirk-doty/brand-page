@@ -29,10 +29,10 @@
     /* Links we open to check the page carry review=1 and are not orders. */
     if (/[?&]review=1(&|$)/.test(location.search)) return;
     var sid = new URLSearchParams(location.search).get('session_id');
-    var key = 'doty_fb_purchase_' + (sid || p || 'deck');
+    var key = 'doty_fb_purchase_' + (p === 'council' ? 'council_' : '') + (sid || p || 'deck');
     try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
     /* Same id as the server event from /api/stripe-webhook, so Meta counts the order once. */
-    if (sid && /^cs_[A-Za-z0-9_]+$/.test(sid)) fbq('track', 'Purchase', order, { eventID: 'purchase_' + sid });
+    if (sid && /^cs_[A-Za-z0-9_]+$/.test(sid)) fbq('track', 'Purchase', order, { eventID: (p === 'council' ? 'purchase_council_' : 'purchase_') + sid });
     else fbq('track', 'Purchase', order);
   }
 })();
