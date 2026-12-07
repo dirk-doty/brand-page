@@ -227,10 +227,10 @@ h2{font-size:clamp(24px,7vw,30px)}
 @media (min-width:981px) and (max-width:1280px){.it.found{grid-template-columns:132px minmax(0,1fr) auto;padding:20px 22px 24px;column-gap:20px}.it.found.tall img{width:132px}.it.found .nm{font-size:23px}.it.found .v{font-size:22px}}
 @media (max-width:760px){.it.found .nm{font-size:22px}.it.found.tall img{width:120px}.cnt{clear:both;padding-top:12px}}
 /* the page: front and back side by side, upright */
-.sheet-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'t t' 'f b';column-gap:36px;row-gap:34px;align-items:start}
-.sheet-t{max-width:720px}
+.sheet-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'t t' 'f b' 'l l';column-gap:36px;row-gap:34px;align-items:start}
+.sheet-t{max-width:720px}.sheet-l{grid-area:l;margin:0;text-align:center}.sheet-l a{color:#022822;text-underline-offset:4px}
 .sheet-b{max-width:none}.sheet-b .paper{transform:none}
-@media (max-width:760px){.sheet-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'t t' 'f b';column-gap:14px}.sheet-b{max-width:none}.sheet-g figcaption{font-size:10px;letter-spacing:.06em;white-space:nowrap}}
+@media (max-width:760px){.sheet-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'t t' 'f b' 'l l';column-gap:14px}.sheet-b{max-width:none}.sheet-g figcaption{font-size:10px;letter-spacing:.06em;white-space:nowrap}}
 /* 7:10am: two columns, plain readable type, photo as a wide band on top */
 .st{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .st>img{grid-column:1 / -1;grid-row:1;min-height:0;height:auto;aspect-ratio:21/8;object-position:50% 40%}
@@ -267,7 +267,7 @@ h2{font-size:clamp(24px,7vw,30px)}
 <div class="when"><b>7:10<small>am</small></b><span class="eb">A Saturday at your house</span></div>
 <div class="st">
 <div class="st-t">
-<div class="tl"><h3>Without a plan</h3><ol><li><span class="tm">6:00am</span><div><p>They&rsquo;re up.</p><p class="ln"><b class="who">Your kids:</b> &ldquo;Dad, what are we doing today?&rdquo;</p><p class="ln"><b class="who">You:</b> &ldquo;Give me a minute.&rdquo;</p></div></li><li><span class="tm">7:10am</span><div><p class="ln"><b class="who">Your kids:</b> &ldquo;Dad. What are we doing today?&rdquo;</p><p>You pick up your phone.</p></div></li><li><span class="tm">7:20am</span><div><p>They wait next to the couch. Then they turn on the TV.</p></div></li><li><span class="tm">Noon</span><div><p>You look up. They&rsquo;re still in their pajamas.</p></div></li></ol></div>
+<div class="tl"><h3>Without a plan</h3><ol><li><span class="tm">6:00am</span><div><p>They&rsquo;re up.</p><p class="ln"><b class="who">Your kids:</b> &ldquo;Dad, what are we doing today?&rdquo;</p><p class="ln"><b class="who">You:</b> &ldquo;Give me a minute.&rdquo;</p></div></li><li><span class="tm">7:10am</span><div><p class="ln"><b class="who">Your kids:</b> &ldquo;Dad. What are we doing today?&rdquo;</p><p>You pick up your phone.</p></div></li><li><span class="tm">7:20am</span><div><p>They wait next to the couch. Then they turn on the TV.</p></div></li><li><span class="tm">9:30am</span><div><p class="ln"><b class="who">Your kids:</b> &ldquo;Can we go outside?&rdquo;</p><p class="ln"><b class="who">You:</b> &ldquo;Maybe later, bud.&rdquo;</p></div></li><li><span class="tm">Noon</span><div><p>You look up. They&rsquo;re still in their pajamas.</p></div></li></ol></div>
 <div class="tl yes"><h3>With a plan</h3><ol><li><span class="tm">Monday</span><div><p>Saturday&rsquo;s page is in your email.</p></div></li><li><span class="tm">Friday night</span><div><p>You set the saw and the thermos by the door.</p></div></li><li><span class="tm">7:10am</span><div><p class="ln"><b class="who">You:</b> &ldquo;Get your boots on. We&rsquo;re going to cut down our Christmas tree.&rdquo;</p><p class="ln"><b class="who">Your kids:</b> &ldquo;Can I do the sawing?&rdquo;</p><p class="ln"><b class="who">You:</b> &ldquo;That&rsquo;s your job. I&rsquo;ll carry the heavy end.&rdquo;</p></div></li><li><span class="tm">9:00am</span><div><p>They pick the tree and saw it down.</p></div></li><li><span class="tm">10:30am</span><div><p>You drink hot chocolate on the tailgate.</p><p class="ln"><b class="who">Your kids:</b> &ldquo;Can we do this every year?&rdquo;</p></div></li><li><span class="tm">Noon</span><div><p>The tree is up in the living room. They tell Mom how they cut it down.</p></div></li></ol></div>
 </div>
 <img src="/images/sat/m03.webp" width="1000" height="1096" loading="lazy" decoding="async" alt="A dad and his daughter smile over an open book at the kitchen table.">
@@ -287,9 +287,9 @@ h2{font-size:clamp(24px,7vw,30px)}
 <h2>Every page tells you what to pack <span class="nw">and <em>what to do.</em></span></h2>
 <p class="lead">You see the time and the cost before you start. Every page has tips for kids under 6 and for kids 6 and up.</p>
 <p class="lead">The back has a spot for that morning&rsquo;s photo. A year from now you&rsquo;ll have a book of 52 photos and memories you&rsquo;ll treasure forever.</p>
-<p class="lead"><a href="/images/sat/sheet-front.webp" target="_blank" rel="noopener">See the page full size.</a></p>
 </div>
 <figure class="sheet-b"><img class="paper" src="/images/sat/sheet-back.webp" width="1000" height="1294" loading="lazy" decoding="async" alt="The back of the week one sheet, with a spot for the photo, the date, who was there and the memories made."><figcaption class="cap">Week 1 &middot; The back</figcaption></figure>
+<p class="lead sheet-l"><a href="/images/sat/sheet-front.webp" target="_blank" rel="noopener">See the page full size.</a></p>
 </div></section>
 
 <section class="sec canvas" id="plan"><div class="in pl">
