@@ -30,6 +30,10 @@
       "destination": "/thanks.html"
     },
     {
+      "source": "/council",
+      "destination": "/council.html"
+    },
+    {
       "source": "/d/deck",
       "destination": "/d-deck.html"
     },
