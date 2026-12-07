@@ -51,8 +51,13 @@ h2 em,h3 em{font-style:italic;color:#006C4C}.pine h2 em,.pine h1 em,.pine h3 em{
 .when b{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:60px;line-height:1}.when b small{font-size:22px}
 .st{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:stretch}
 .st-t{display:grid;gap:18px}
-.st-t>div{background:#F5F6E1;padding:30px 32px}.st-t>div.yes{background:#BFF3D3}
-.st-t h3{font-size:26px;margin-bottom:12px}.st-t p{margin:0;font-size:18px;line-height:1.65;text-wrap:pretty}
+.st-t>div{background:#F5F6E1;padding:26px 30px 14px}.st-t>div.yes{background:#BFF3D3}
+.st-t h3{font-size:24px;margin-bottom:10px}.st-t p{margin:0;font-size:17px;line-height:1.55;text-wrap:pretty}
+.tl ol{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:18px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(2,40,34,.16)}
+.tl .tm{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#B03A0B;white-space:nowrap}
+.tl.yes .tm{color:#006C4C}
+.tl .q{font-family:'Libre Baskerville',Georgia,serif;font-weight:700}
 .st img{display:block;width:100%;height:100%;min-height:320px;object-fit:cover;object-position:50% 55%}
 /* mornings */
 .hd{display:flex;flex-direction:column;gap:14px;margin-bottom:36px;max-width:640px}
@@ -93,21 +98,25 @@ h2 em,h3 em{font-style:italic;color:#006C4C}.pine h2 em,.pine h1 em,.pine h3 em{
 .offer-h{display:flex;flex-direction:column;gap:14px;max-width:640px;margin-bottom:40px}
 .offer-h p{margin:0;font-size:18px;line-height:1.6;color:rgba(245,246,225,.86)}
 .stk1{background:#F5F6E1;color:#022822}
-.grp{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#B03A0B;padding:22px 30px 10px}
+.grp{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#B03A0B;padding:18px 28px 4px}
 .grp.fd{color:#022822;background:#FFB413;padding-bottom:0}
 .grp span{white-space:nowrap}
-.it{display:grid;grid-template-columns:230px minmax(0,1fr) auto;grid-template-areas:'img hd v' 'img p v';column-gap:28px;row-gap:8px;align-items:center;padding:14px 30px;border-bottom:1px solid rgba(2,40,34,.14)}
+.it{display:grid;grid-template-columns:132px minmax(0,1fr) auto;grid-template-areas:'img hd v' 'img p p' 'img inc inc';grid-template-rows:auto auto 1fr;column-gap:20px;row-gap:6px;align-items:start;padding:16px 28px;border-bottom:1px solid rgba(2,40,34,.14)}
 .it img{grid-area:img}.it .hd{grid-area:hd;align-self:end;display:block;margin:0;max-width:none}.it .v{grid-area:v}
 .it img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .it .tag{font-family:'DM Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#B03A0B;margin-bottom:6px}
-.it .nm{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:23px;line-height:1.2;text-wrap:balance}
-.it p{grid-area:p;align-self:start;margin:0;font-size:17px;line-height:1.5;text-wrap:pretty;max-width:520px}
-.it .v{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:24px;white-space:nowrap;text-align:right}
+.it .nm{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:20px;line-height:1.22;text-wrap:balance}
+.it p{grid-area:p;align-self:start;margin:0;font-size:16px;line-height:1.5;text-wrap:pretty;max-width:560px}
+.it .inc{grid-area:inc;list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;font-size:15px;line-height:1.45;max-width:560px}
+.it .inc li{position:relative;padding-left:24px}.it .inc li::before{content:'';position:absolute;left:2px;top:.36em;width:11px;height:6px;border-left:2px solid #006C4C;border-bottom:2px solid #006C4C;transform:rotate(-45deg)}
+.it .inc b{font-family:'Libre Baskerville',Georgia,serif}
+.it .v{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:21px;white-space:nowrap;text-align:right}
 .it .v small{display:block;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#B03A0B;margin-bottom:2px}
 .it .v.inc{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#006C4C}
 .it.found{background:#FFB413;border-bottom:0;padding-top:14px;padding-bottom:22px}
 .it.found .tag{color:#022822}
-.ocard{padding:26px 30px 30px;display:flex;flex-direction:column;gap:14px;border-top:2px solid #022822}
+.ocard{padding:26px 28px 30px;display:flex;flex-direction:column;gap:14px;border-top:2px solid #022822}
+@media (min-width:981px){.stk1{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start}.slist{border-right:1px solid rgba(2,40,34,.16)}.slist .it:last-child{border-bottom:0}.ocard{position:sticky;top:16px;border-top:0;padding:26px 24px 28px}.stk1 .ocard .go{white-space:normal;text-wrap:balance;font-size:14px;line-height:1.5;padding-left:14px;padding-right:14px}.stot b{font-size:34px}.stot s{font-size:21px}}
 .otop{display:none}
 .oname{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:21px}
 .oprice{font-family:'Libre Baskerville',Georgia,serif;font-size:30px}
@@ -145,13 +154,15 @@ h2 em,h3 em{font-style:italic;color:#006C4C}.pine h2 em,.pine h1 em,.pine h3 em{
 .pl{grid-template-columns:1fr;gap:32px}
 .stk{grid-template-columns:1fr}.stk img{min-height:0;aspect-ratio:16/9}
 }
-@media (min-width:761px) and (max-width:980px){.it{grid-template-columns:170px minmax(0,1fr) auto;column-gap:22px;padding:14px 24px}.it .nm{font-size:21px}.it p{font-size:16px}.grp{padding:20px 24px 8px}}
+@media (min-width:761px) and (max-width:980px){.it{padding:16px 24px}.grp{padding:18px 24px 4px}}
+@media (min-width:981px) and (max-width:1180px){.it{grid-template-columns:108px minmax(0,1fr) auto;column-gap:16px;padding:14px 20px}.grp{padding:16px 20px 4px}.it .nm{font-size:18px}.it p,.it .inc{font-size:15px}}
 @media (max-width:760px){
 .grp{padding:20px 18px 8px}
 .it{display:block;padding:16px 18px}.it::after{content:'';display:block;clear:both}
 .it img{float:left;width:96px;margin:10px 14px 0 0}.it p{margin-top:10px;overflow:hidden}.it .v{display:block;overflow:hidden;margin-top:6px}
 .it .nm{font-size:19px}.it p{font-size:15.5px}
 .it .v{text-align:left;font-size:17px}.it .v small{display:inline;margin-right:8px}
+.it .inc{clear:both;padding-top:12px;margin-top:0;font-size:15px}
 }
 @media (min-width:761px){.btn,.ocard .go{white-space:nowrap}.stk .btn{white-space:normal}}
 @media (max-width:760px){
@@ -162,7 +173,7 @@ h2{font-size:clamp(24px,7vw,30px)}
 .hero .btns .btn{flex:1 1 100%}
 .pill{font-size:10px;letter-spacing:.14em;padding:8px 10px}
 .when b{font-size:52px}
-.st-t>div{padding:24px 22px}.st-t p{font-size:17px}
+.st-t>div{padding:22px 20px 10px}.st-t p{font-size:16px}.tl li{grid-template-columns:84px minmax(0,1fr);column-gap:12px}.tl .tm{font-size:11px;letter-spacing:.1em}
 .mgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-right:calc(-1 * clamp(16px,8.75vw,112px));padding-right:clamp(16px,8.75vw,112px);scrollbar-width:none}.mgrid::-webkit-scrollbar{display:none}.mc{flex:0 0 82%;scroll-snap-align:start}.mc h3{font-size:16px}
 .sheet-g{grid-template-columns:1fr;grid-template-areas:'t' 'f' 'b';row-gap:28px}.sheet-b{max-width:62%}
 .ocard{padding:22px 18px 24px}
@@ -207,8 +218,18 @@ h2{font-size:clamp(24px,7vw,30px)}
 <div class="when"><b>7:10<small>am</small></b><span class="eb">A Saturday at your house</span></div>
 <div class="st">
 <div class="st-t">
-<div><h3>Without a plan</h3><p>It&rsquo;s 7:10am on a Saturday. They&rsquo;ve been up since 6, and they&rsquo;ve already asked you twice. &ldquo;Dad, what are we doing today?&rdquo; You say, &ldquo;Give me a minute,&rdquo; and pick up your phone. They wait next to the couch. Then they turn on the TV. When you look up it&rsquo;s almost noon, and they&rsquo;re still in their pajamas.</p></div>
-<div class="yes"><h3>With a plan</h3><p>You printed the sheet on Wednesday. The saw and the thermos are by the door. At 7:10am you tell them, &ldquo;Get your boots on. We&rsquo;re going to cut down our Christmas tree.&rdquo; By 9am they&rsquo;re picking the tree and doing the sawing. You carry the heavy end.</p></div>
+<div class="tl"><h3>Without a plan</h3><ol>
+<li><span class="tm">6:00am</span><p>They wake up.</p></li>
+<li><span class="tm">7:10am</span><p>They&rsquo;ve already asked you twice. <span class="q">&ldquo;Dad, what are we doing today?&rdquo;</span> You say, <span class="q">&ldquo;Give me a minute,&rdquo;</span> and pick up your phone.</p></li>
+<li><span class="tm">7:20am</span><p>They wait next to the couch. Then they turn on the TV.</p></li>
+<li><span class="tm">Noon</span><p>You look up. They&rsquo;re still in their pajamas.</p></li>
+</ol></div>
+<div class="tl yes"><h3>With a plan</h3><ol>
+<li><span class="tm">Wednesday</span><p>You print the sheet.</p></li>
+<li><span class="tm">Friday night</span><p>You set the saw and the thermos by the door.</p></li>
+<li><span class="tm">7:10am</span><p>You tell them, <span class="q">&ldquo;Get your boots on. We&rsquo;re going to cut down our Christmas tree.&rdquo;</span></p></li>
+<li><span class="tm">9:00am</span><p>They pick the tree and do the sawing. You carry the heavy end.</p></li>
+</ol></div>
 </div>
 <img src="/images/sat/m03.webp" width="1000" height="1096" loading="lazy" decoding="async" alt="A dad and his daughter smile over an open book at the kitchen table.">
 </div>
@@ -251,7 +272,9 @@ h2{font-size:clamp(24px,7vw,30px)}
 <section class="sec pine" id="offer"><div class="in">
 <div class="offer-h"><div class="eb">The Saturday System</div><h2>Get your whole year planned <em class="nw">for $29.</em></h2></div>
 <div class="stk1">
-<div class="grp">The plan</div><div class="it"><div class="hd"><div class="nm">52 Saturday Mornings That Will <span class="nw">Live Forever</span></div></div><img src="/images/sys/playbook.webp" width="600" height="450" loading="lazy" decoding="async" alt="The 52 Saturday Mornings playbook cover and two week sheets"><p>It&rsquo;s a playbook you print. One sheet for every Saturday of the year.</p><span class="v"><small>Value</small>$29</span></div><div class="it"><div class="hd"><div class="nm">Pick <span class="nw">Your Saturdays</span></div></div><img src="/images/sys/pick.webp" width="600" height="450" loading="lazy" decoding="async" alt="The Pick Your Saturdays index page"><p>Find the mornings that fit what you love, your time and your budget.</p><span class="v inc">Included</span></div><div class="it"><div class="hd"><div class="nm">The <span class="nw">Short Saturdays</span></div></div><img src="/images/sys/short.webp" width="600" height="450" loading="lazy" decoding="async" alt="The Short Saturdays cover"><p>Twelve mornings of about 20 minutes each, for game days, travel weeks and weekends they&rsquo;re not with you.</p><span class="v"><small>Value</small>$12</span></div><div class="it"><div class="hd"><div class="nm">The <span class="nw">Traditions Planner</span></div></div><img src="/images/sys/traditions.webp" width="600" height="450" loading="lazy" decoding="async" alt="The Traditions Planner page with lines to fill in"><p>Pick one family trip or ritual and put it on the calendar every year.</p><span class="v"><small>Value</small>$9</span></div><div class="it"><div class="hd"><div class="nm"><span class="nw">The Record</span></div></div><img src="/images/sys/record.webp" width="600" height="450" loading="lazy" decoding="async" alt="A photo of a dad and his kid above a valley, labeled Memories made"><p>Put that Saturday&rsquo;s photo on the back of its sheet.</p><span class="v inc">Included</span></div><div class="grp">We remind you</div><div class="it"><div class="hd"><div class="nm">Set <span class="nw">for Saturday</span></div></div><img src="/images/sys/set.webp" width="600" height="450" loading="lazy" decoding="async" alt="A Set for Saturday email for week one, cut your own Christmas tree"><p>We email you Saturday&rsquo;s sheet every Wednesday.</p><span class="v"><small>Value</small>$12</span></div><div class="it"><div class="hd"><div class="nm">All 52 on your <span class="nw">phone calendar</span></div></div><img src="/images/sys/calendar.webp" width="600" height="450" loading="lazy" decoding="async" alt="A December calendar with every Saturday marked"><p>Open the file on your phone and every Saturday goes on your calendar.</p><span class="v inc">Included</span></div><div class="grp">For the hard moments</div><div class="it"><div class="hd"><div class="tag">Dad Shift</div><div class="nm">Stay cool when <span class="nw">it counts</span></div></div><img src="/images/sys/dadshift.webp" width="600" height="450" loading="lazy" decoding="async" alt="Dad Shift on a phone"><p>Thirteen audio cards for the toughest moments with your kids.</p><span class="v"><small>Value</small>$29</span></div><div class="it"><div class="hd"><div class="tag">The Phone Talk</div><div class="nm">Don&rsquo;t let a phone raise <span class="nw">your kids</span></div></div><img src="/images/sys/phonetalk.webp" width="600" height="450" loading="lazy" decoding="async" alt="The Phone Talk on a phone"><p>Six audio cards for the day before they get their first phone. What to say and the rules that keep the peace.</p><span class="v"><small>Value</small>$19</span></div><div class="grp fd"><span class="nw">Founding bonus</span><span class="dot"> &middot; </span><span class="nw"><span id="f100">first 100 dads</span></span></div><div class="it found"><div class="hd"><div class="tag">The Dad of the Year app</div><div class="nm">12 months of the app, <span class="nw">top level</span></div></div><img src="/images/sys/app.webp" width="600" height="450" loading="lazy" decoding="async" alt="The Dad of the Year app, opens early 2027"><p>The concierge will plan your weekend for you, and the app will keep your Saturday record. It opens in early 2027 and your 12 months start that day. After that it&rsquo;s $14.99 a month if you want to keep it.</p><span class="v"><small>Value</small>$179.88</span></div>
+<div class="slist">
+<div class="grp">The plan</div><div class="it"><div class="hd"><div class="nm">52 Saturday Mornings That Will <span class="nw">Live Forever</span></div></div><img src="/images/sys/playbook.webp" width="600" height="450" loading="lazy" decoding="async" alt="The 52 Saturday Mornings playbook cover and two week sheets"><p>It&rsquo;s a playbook you print. One sheet for every Saturday of the year.</p><span class="v"><small>Value</small>$29</span><ul class="inc"><li><b>Pick Your Saturdays.</b> Find the mornings that fit what you love, your time and your budget.</li><li><b>The Record.</b> Put that Saturday&rsquo;s photo on the back of its sheet.</li><li><b>All 52 on your phone calendar.</b> Open the file on your phone and every Saturday goes on your calendar.</li></ul></div><div class="it"><div class="hd"><div class="nm">The <span class="nw">Short Saturdays</span></div></div><img src="/images/sys/short.webp" width="600" height="450" loading="lazy" decoding="async" alt="The Short Saturdays cover"><p>Twelve mornings of about 20 minutes each, for game days, travel weeks and weekends they&rsquo;re not with you.</p><span class="v"><small>Value</small>$12</span></div><div class="it"><div class="hd"><div class="nm">The <span class="nw">Traditions Planner</span></div></div><img src="/images/sys/traditions.webp" width="600" height="450" loading="lazy" decoding="async" alt="The Traditions Planner page with lines to fill in"><p>Pick one family trip or ritual and put it on the calendar every year.</p><span class="v"><small>Value</small>$9</span></div><div class="grp">We remind you</div><div class="it"><div class="hd"><div class="nm">Set <span class="nw">for Saturday</span></div></div><img src="/images/sys/set.webp" width="600" height="450" loading="lazy" decoding="async" alt="A Set for Saturday email for week one, cut your own Christmas tree"><p>We email you Saturday&rsquo;s sheet every Wednesday.</p><span class="v"><small>Value</small>$12</span></div><div class="grp">For the hard moments</div><div class="it"><div class="hd"><div class="tag">Dad Shift</div><div class="nm">Stay cool when <span class="nw">it counts</span></div></div><img src="/images/sys/dadshift.webp" width="600" height="450" loading="lazy" decoding="async" alt="Dad Shift on a phone"><p>Thirteen audio cards for the toughest moments with your kids.</p><span class="v"><small>Value</small>$29</span></div><div class="it"><div class="hd"><div class="tag">The Phone Talk</div><div class="nm">Don&rsquo;t let a phone raise <span class="nw">your kids</span></div></div><img src="/images/sys/phonetalk.webp" width="600" height="450" loading="lazy" decoding="async" alt="The Phone Talk on a phone"><p>Six audio cards for the day before they get their first phone. What to say and the rules that keep the peace.</p><span class="v"><small>Value</small>$19</span></div><div class="grp fd"><span class="nw">Founding bonus</span><span class="dot"> &middot; </span><span class="nw"><span id="f100">first 100 dads</span></span></div><div class="it found"><div class="hd"><div class="tag">The Dad of the Year app</div><div class="nm">12 months of the app, <span class="nw">top level</span></div></div><img src="/images/sys/app.webp" width="600" height="450" loading="lazy" decoding="async" alt="The Dad of the Year app, opens early 2027"><p>The concierge will plan your weekend for you, and the app will keep your Saturday record. It opens in early 2027 and your 12 months start that day. After that it&rsquo;s $14.99 a month if you want to keep it.</p><span class="v"><small>Value</small>$179.88</span></div>
+</div>
 <div class="ocard" id="buy">
 <div class="otop"><span class="oname" id="oname">52 Saturday Mornings</span><span class="oprice" id="oprice">$29</span></div><div class="stot"><span>Total value</span><s>$289.88</s></div><div class="stot snow"><span>Yours today</span><b>$29</b></div><p class="swhen"><b>What arrives when.</b> You get the playbook, the calendar file, Dad Shift and The Phone Talk as soon as you order. Set for Saturday, Pick Your Saturdays, The Short Saturdays and The Traditions Planner arrive by email within a week.</p><label class="bump" id="bump2l"><input type="checkbox" id="bump2"><span><span class="bump-top"><b>Add The Rainy Day.</b> <span class="bump-tag">$12</span></span><span class="bump-l">26 indoor mornings for bad weather and sick days.</span><span class="bump-l">We email it with the rest.</span></span></label><div class="paybox" id="paybox" hidden><div id="pay"></div></div><a class="go" id="go" href="https://buy.stripe.com/cNi14pfJIbWN0l56o1es00e">Get 52 Saturday Mornings for $29</a><span class="badge">30 day guarantee</span><p class="refund">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re happy.</p>
 </div>
