@@ -202,6 +202,16 @@ h2{font-size:clamp(24px,7vw,30px)}
 .sub p{margin:0;font-size:15px;line-height:1.45}
 @media (min-width:981px) and (max-width:1180px){.subs{margin-left:144px;margin-right:20px}}
 @media (max-width:760px){.subs{margin:0 18px 16px 18px}.sub{grid-template-columns:72px minmax(0,1fr)}.sub img{width:72px}}
+
+.cv{display:flex;flex-direction:column;gap:8px;padding-bottom:24px!important}
+.cv h3{margin-bottom:6px!important}
+.cv-t{align-self:center;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#B03A0B;margin-top:8px}
+.cv.yes .cv-t{color:#006C4C}
+.cv-a{align-self:center;text-align:center;font-size:15px;line-height:1.45;font-style:italic;color:rgba(2,40,34,.78);max-width:88%;text-wrap:balance}
+.cv-b{max-width:80%;padding:10px 14px 11px;font-size:16px;line-height:1.4;border-radius:18px}
+.cv-b .who{display:block;font-family:'DM Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-bottom:3px}
+.cv-b.k{align-self:flex-start;background:#fff;color:#022822;border-bottom-left-radius:4px;box-shadow:0 1px 0 rgba(2,40,34,.1)}
+.cv-b.d{align-self:flex-end;background:#022822;color:#F5F6E1;border-bottom-right-radius:4px}
 </style>
 <script>window.DOTY_OFFER='b';window.DOTY_PAGE='saturdays';</script>
 <script src="/ph.js" defer></script>
@@ -228,18 +238,8 @@ h2{font-size:clamp(24px,7vw,30px)}
 <div class="when"><b>7:10<small>am</small></b><span class="eb">A Saturday at your house</span></div>
 <div class="st">
 <div class="st-t">
-<div class="tl"><h3>Without a plan</h3><ol>
-<li><span class="tm">6:00am</span><p>They wake up.</p></li>
-<li><span class="tm">7:10am</span><p>They&rsquo;ve already asked you twice. <span class="q">&ldquo;Dad, what are we doing today?&rdquo;</span> You say, <span class="q">&ldquo;Give me a minute,&rdquo;</span> and pick up your phone.</p></li>
-<li><span class="tm">7:20am</span><p>They wait next to the couch. Then they turn on the TV.</p></li>
-<li><span class="tm">Noon</span><p>You look up. They&rsquo;re still in their pajamas.</p></li>
-</ol></div>
-<div class="tl yes"><h3>With a plan</h3><ol>
-<li><span class="tm">Wednesday</span><p>You print the sheet.</p></li>
-<li><span class="tm">Friday night</span><p>You set the saw and the thermos by the door.</p></li>
-<li><span class="tm">7:10am</span><p>You tell them, <span class="q">&ldquo;Get your boots on. We&rsquo;re going to cut down our Christmas tree.&rdquo;</span></p></li>
-<li><span class="tm">9:00am</span><p>They pick the tree and do the sawing. You carry the heavy end.</p></li>
-</ol></div>
+<div class="tl cv"><h3>Without a plan</h3><div class="cv-t">6:00am</div><div class="cv-a">They&rsquo;re up.</div><div class="cv-b k"><span class="who">Your kids</span>Dad, what are we doing today?</div><div class="cv-b d"><span class="who">You</span>Give me a minute.</div><div class="cv-t">7:10am</div><div class="cv-b k"><span class="who">Your kids</span>Dad. What are we doing today?</div><div class="cv-a">You pick up your phone.</div><div class="cv-t">7:20am</div><div class="cv-a">They wait next to the couch. Then they turn on the TV.</div><div class="cv-t">Noon</div><div class="cv-a">You look up. They&rsquo;re still in their pajamas.</div></div>
+<div class="tl cv yes"><h3>With a plan</h3><div class="cv-t">Wednesday</div><div class="cv-a">Saturday&rsquo;s sheet is in your email.</div><div class="cv-t">Friday night</div><div class="cv-a">You set the saw and the thermos by the door.</div><div class="cv-t">7:10am</div><div class="cv-b d"><span class="who">You</span>Get your boots on. We&rsquo;re going to cut down our Christmas tree.</div><div class="cv-b k"><span class="who">Your kids</span>Can I do the sawing?</div><div class="cv-b d"><span class="who">You</span>That&rsquo;s your job. I&rsquo;ll carry the heavy end.</div><div class="cv-t">9:00am</div><div class="cv-a">They pick the tree and saw it down.</div></div>
 </div>
 <img src="/images/sat/m03.webp" width="1000" height="1096" loading="lazy" decoding="async" alt="A dad and his daughter smile over an open book at the kitchen table.">
 </div>
