@@ -117,7 +117,7 @@ h2 em,h3 em{font-style:italic;color:#006C4C}.pine h2 em,.pine h1 em,.pine h3 em{
 .it.found{background:#FFB413;border-bottom:0;padding-top:14px;padding-bottom:22px}
 .it.found .tag{color:#022822}
 .ocard{padding:26px 28px 30px;display:flex;flex-direction:column;gap:14px;border-top:2px solid #022822}
-@media (min-width:981px){.stk1{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start}.slist{border-right:1px solid rgba(2,40,34,.16)}.slist .it:last-child{border-bottom:0}.ocard{position:sticky;top:16px;border-top:0;padding:26px 24px 28px}.stk1 .ocard .go{white-space:normal;text-wrap:balance;font-size:14px;line-height:1.5;padding-left:14px;padding-right:14px}.stot b{font-size:34px}.stot s{font-size:21px}}
+@media (min-width:981px){.stk1{display:grid;grid-template-columns:minmax(0,1fr) 380px;align-items:start}.slist{border-right:1px solid rgba(2,40,34,.16)}.slist .it:last-child{border-bottom:0}.ocard{position:sticky;top:16px;border-top:0;padding:26px 24px 28px}.stk1 .ocard .go{white-space:normal;text-wrap:balance;font-size:14px;line-height:1.5;padding-left:14px;padding-right:14px}.stot b{font-size:34px}.stot s{font-size:21px}}
 .otop{display:none}
 .oname{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:21px}
 .oprice{font-family:'Libre Baskerville',Georgia,serif;font-size:30px}
@@ -218,14 +218,14 @@ h2{font-size:clamp(24px,7vw,30px)}
 /* founding bonus as a selling point */
 .it.found{grid-template-columns:200px minmax(0,1fr) auto;grid-template-areas:'img hd v' 'img p p' 'img cnt cnt';padding:22px 28px 26px;column-gap:24px}
 .it.found.tall img{width:200px}
-.it.found .nm{font-size:27px;line-height:1.18}
+
 .it.found p{font-size:17px}
 .it.found .v{font-size:26px}
 .cnt{grid-area:cnt;margin-top:12px;display:grid;gap:8px;max-width:420px}
 .cnt .bar{height:10px;background:rgba(2,40,34,.18)}.cnt .bar i{display:block;height:100%;background:#022822}
 .cnt span{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase}.cnt b{font-family:'Libre Baskerville',Georgia,serif;font-size:20px;letter-spacing:0;margin-right:4px}
-@media (min-width:981px) and (max-width:1280px){.it.found{grid-template-columns:132px minmax(0,1fr) auto;padding:20px 22px 24px;column-gap:20px}.it.found.tall img{width:132px}.it.found .nm{font-size:23px}.it.found .v{font-size:22px}}
-@media (max-width:760px){.it.found .nm{font-size:22px}.it.found.tall img{width:120px}.cnt{clear:both;padding-top:12px}}
+@media (min-width:981px) and (max-width:1280px){.it.found{grid-template-columns:132px minmax(0,1fr) auto;padding:20px 22px 24px;column-gap:20px}.it.found.tall img{width:132px}.it.found .v{font-size:22px}}
+@media (max-width:760px){.it.found.tall img{width:120px}.cnt{clear:both;padding-top:12px}}
 /* the page: front and back side by side, upright */
 .sheet-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'t t' 'f b' 'l l';column-gap:36px;row-gap:34px;align-items:start}
 .sheet-t{max-width:720px}h2.two .ln1,h2.two .ln2{display:block}h2.two .ln2{margin-top:.28em}@media (min-width:561px){h2.one.wide{font-size:clamp(20px,3.3vw,44px)}.offer-h:has(h2.wide){max-width:none}}@media (min-width:761px){h2.two{font-size:clamp(30px,3.4vw,50px)}}h2.three .nw{white-space:nowrap}.snm,.oname2{text-wrap:balance}@media (max-width:400px){.oname2{font-size:22px}}@media (max-width:420px){h2.three{font-size:25px}}@media (min-width:981px){h2.three{font-size:min(2.7vw,34px)}}.hd:has(h2.one){max-width:none}@media (min-width:561px){h2.one{white-space:nowrap;font-size:clamp(26px,4.3vw,48px)}}.sheet-l{grid-area:l;margin:0;text-align:center}.sheet-l a{color:#022822;text-underline-offset:4px}
@@ -241,7 +241,13 @@ h2{font-size:clamp(24px,7vw,30px)}
 .tl .ln{font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.5}
 .tl .ln .who{font-family:Inter,system-ui,sans-serif;font-size:17px;letter-spacing:0;text-transform:none;font-weight:700;opacity:1;margin-right:4px}
 @media (max-width:760px){.st{grid-template-columns:1fr}.st>img{aspect-ratio:16/10}.tl li{grid-template-columns:1fr;row-gap:6px}}
-.it.found img[src*="app-phone"]{background:none;box-shadow:none;object-fit:contain;height:auto;filter:drop-shadow(0 6px 10px rgba(2,40,34,.22))}.it.found{grid-template-columns:180px minmax(0,1fr) auto}.it.found img[src*="app-phone"]{width:172px!important;justify-self:center}@media (max-width:760px){.it.found{grid-template-columns:minmax(0,1fr);grid-template-areas:'hd' 'img' 'p' 'v' 'cnt'}.it.found img[src*="app-phone"]{float:none;display:block;width:180px!important;margin:14px auto 4px}.it.found p{overflow:visible}}</style>
+.it.found img[src*="app-phone"]{background:none;box-shadow:none;object-fit:contain;height:auto;filter:drop-shadow(0 6px 10px rgba(2,40,34,.22))}.it.found{grid-template-columns:180px minmax(0,1fr) auto}.it.found img[src*="app-phone"]{width:172px!important;justify-self:center}@media (max-width:760px){.it.found{grid-template-columns:minmax(0,1fr);grid-template-areas:'hd' 'img' 'p' 'v' 'cnt'}.it.found img[src*="app-phone"]{float:none;display:block;width:180px!important;margin:14px auto 4px}.it.found p{overflow:visible}}
+/* 8 Dec: bonus row matches the other rows; offer column wide enough for the Stripe form */
+@media (min-width:761px){.it.found{grid-template-columns:132px minmax(0,1fr) auto}.it.found img[src*="app-phone"]{width:104px!important}}
+@media (min-width:981px){.ocard{padding-left:18px;padding-right:18px}}
+@media (max-width:760px){.it.found img[src*="app-phone"]{width:120px!important}}
+@media (min-width:981px) and (max-width:1180px){.it.found{grid-template-columns:104px minmax(0,1fr);grid-template-areas:'img hd' 'img v' 'img p' 'img cnt'}.it.found .v{justify-self:start;text-align:left}}
+</style>
 <script>window.DOTY_OFFER='b';window.DOTY_PAGE='saturdays';</script>
 <script src="/ph.js" defer></script>
 <script src="/px.js" defer></script>
