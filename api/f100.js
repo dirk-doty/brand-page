@@ -5,6 +5,8 @@
 const SINCE = 1796706000;
 const LINKS = ['plink_1UkAq5RSkOmNEmoxycJm4GvB', 'plink_1UkApwRSkOmNEmox8rzHTgqP', 'plink_1UiMyDRSkOmNEmoxH9VLHjvi', 'plink_1UhvhARSkOmNEmoxaERX3Plp'];
 const TOTAL = 100;
+// Our own test orders don't take a founding spot.
+const OURS = (e) => /@doty\.media$/i.test(e || '') || /^dirk\.watters@gmail\.com$/i.test(e || '');
 
 export default async function handler(req, res) {
   const key = process.env.STRIPE_KEY;
@@ -19,6 +21,7 @@ export default async function handler(req, res) {
       if (!r.ok || !j.data) return res.status(502).json({ error: 'stripe' });
       for (const s of j.data) {
         if (s.payment_status !== 'paid' || !(s.amount_total > 0)) continue;
+        if (OURS(s.customer_details && s.customer_details.email)) continue;
         const ru = s.return_url || '';
         if (/[?&]p=all(&|$)/.test(ru) || LINKS.includes(s.payment_link)) n++;
       }
