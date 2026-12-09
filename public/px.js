@@ -32,7 +32,12 @@
     var key = 'doty_fb_purchase_' + (p === 'council' ? 'council_' : '') + (sid || p || 'deck');
     try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
     /* Same id as the server event from /api/stripe-webhook, so Meta counts the order once. */
-    if (sid && /^cs_[A-Za-z0-9_]+$/.test(sid)) fbq('track', 'Purchase', order, { eventID: (p === 'council' ? 'purchase_council_' : 'purchase_') + sid });
+    /* Our own test orders are not sent to Meta (9 Dec 2026): /api/ours checks the order's email. */
+    if (sid && /^cs_[A-Za-z0-9_]+$/.test(sid)) {
+      var send = function () { fbq('track', 'Purchase', order, { eventID: (p === 'council' ? 'purchase_council_' : 'purchase_') + sid }); };
+      fetch('/api/ours?session_id=' + encodeURIComponent(sid)).then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.ours) { try { localStorage.setItem('doty-internal', '1'); } catch (e) {} return; } send(); }, send);
+    }
     else fbq('track', 'Purchase', order);
   }
 })();

@@ -94,7 +94,9 @@ export default async function handler(req, res) {
   }
   // Server side Purchase for Meta. Free test orders (100 percent off code) are not sent.
   const metaToken = process.env.META_CAPI_TOKEN;
-  if (metaToken && session.payment_status === 'paid') {
+  // Our own test orders (any @doty.media address or dirk.watters@gmail.com) are not sent either (9 Dec 2026).
+  const ours = /@doty\.media$/i.test(email) || /^dirk\.watters@gmail\.com$/i.test(email);
+  if (metaToken && session.payment_status === 'paid' && !ours) {
     const h = (v) => createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex');
     const user = { em: [h(email)] };
     if (name) user.fn = [h(name)];
