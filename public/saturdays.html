@@ -248,6 +248,19 @@ h2{font-size:clamp(24px,7vw,30px)}
 @media (max-width:760px){#paybox{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-left:0;border-right:0}}
 @media (max-width:760px){.it.found img[src*="app-phone"]{width:150px!important}.it.found .nm{white-space:nowrap;font-size:min(19px,4.35vw)}}
 @media (min-width:981px) and (max-width:1180px){.it.found .nm{font-size:min(18px,1.62vw)}.it.found{grid-template-columns:124px minmax(0,1fr);grid-template-areas:'img hd' 'img v' 'img p' 'img cnt'}.it.found .v{justify-self:start;text-align:left}}
+
+/* 8 Dec: phones only. Desktop is untouched. */
+.mbar{display:none}
+@media (max-width:760px){
+.tl li.mh{display:none}
+.ocard .swhen{order:5}.ocard .badge,.ocard .refund{order:6}
+.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;gap:14px;background:#022822;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .25s ease}
+.mbar.on{transform:none}
+.mbar .mp{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:22px;color:#FDB813;line-height:1;flex:none}
+.mbar .mp small{display:block;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:10px;letter-spacing:.12em;color:#F4F4E0;text-transform:uppercase;margin-top:5px}
+.mbar a{flex:1;display:block;background:#FF6B01;color:#fff;text-decoration:none;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:14px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:15px 8px;white-space:nowrap}
+}
+@media (max-width:374px){.mbar{gap:10px;padding-left:10px;padding-right:10px}.mbar a{font-size:12px;letter-spacing:.07em;padding:14px 4px}.mbar .mp{font-size:20px}}
 </style>
 <script>window.DOTY_OFFER='b';window.DOTY_PAGE='saturdays';</script>
 <script src="/ph.js" defer></script>
@@ -274,8 +287,8 @@ h2{font-size:clamp(24px,7vw,30px)}
 <div class="when"><b>7:10<small>am</small></b><span class="eb">A Saturday at your house</span></div>
 <div class="st">
 <div class="st-t">
-<div class="tl"><h3>Without a plan</h3><ol><li><span class="tm">6:00am</span><div><p>They&rsquo;re up.</p><p class="ln"><b class="who">Your kids:</b> &ldquo;Dad, what are we doing today?&rdquo;</p><p class="ln"><b class="who">You:</b> &ldquo;Give me a minute.&rdquo;</p></div></li><li><span class="tm">7:10am</span><div><p class="ln"><b class="who">Your kids:</b> &ldquo;Dad. What are we doing today?&rdquo;</p><p>You pick up your phone.</p></div></li><li><span class="tm">7:20am</span><div><p>They wait next to the couch. Then they turn on the TV.</p></div></li><li><span class="tm">9:30am</span><div><p class="ln"><b class="who">Your kids:</b> &ldquo;Can we go outside?&rdquo;</p><p class="ln"><b class="who">You:</b> &ldquo;Maybe later, bud.&rdquo;</p></div></li><li><span class="tm">Noon</span><div><p>You look up. They&rsquo;re still in their pajamas.</p></div></li></ol></div>
-<div class="tl yes"><h3>With a plan</h3><ol><li><span class="tm">Monday</span><div><p>Saturday&rsquo;s page is in your email.</p></div></li><li><span class="tm">Friday night</span><div><p>You set the saw and the thermos by the door.</p></div></li><li><span class="tm">7:10am</span><div><p class="ln"><b class="who">You:</b> &ldquo;Get your boots on. We&rsquo;re going to cut down our Christmas tree.&rdquo;</p><p class="ln"><b class="who">Your kids:</b> &ldquo;Can I do the sawing?&rdquo;</p><p class="ln"><b class="who">You:</b> &ldquo;That&rsquo;s your job. I&rsquo;ll carry the heavy end.&rdquo;</p></div></li><li><span class="tm">9:00am</span><div><p>They pick the tree and saw it down.</p></div></li><li><span class="tm">10:30am</span><div><p>You drink hot chocolate on the tailgate.</p><p class="ln"><b class="who">Your kids:</b> &ldquo;Can we do this every year?&rdquo;</p></div></li><li><span class="tm">Noon</span><div><p>The tree is up in the living room. They tell Mom how they cut it down.</p></div></li></ol></div>
+<div class="tl"><h3>Without a plan</h3><ol><li class="mh"><span class="tm">6:00am</span><div><p>They&rsquo;re up.</p><p class="ln"><b class="who">Your kids:</b> &ldquo;Dad, what are we doing today?&rdquo;</p><p class="ln"><b class="who">You:</b> &ldquo;Give me a minute.&rdquo;</p></div></li><li><span class="tm">7:10am</span><div><p class="ln"><b class="who">Your kids:</b> &ldquo;Dad. What are we doing today?&rdquo;</p><p>You pick up your phone.</p></div></li><li><span class="tm">7:20am</span><div><p>They wait next to the couch. Then they turn on the TV.</p></div></li><li><span class="tm">9:30am</span><div><p class="ln"><b class="who">Your kids:</b> &ldquo;Can we go outside?&rdquo;</p><p class="ln"><b class="who">You:</b> &ldquo;Maybe later, bud.&rdquo;</p></div></li><li><span class="tm">Noon</span><div><p>You look up. They&rsquo;re still in their pajamas.</p></div></li></ol></div>
+<div class="tl yes"><h3>With a plan</h3><ol><li><span class="tm">Monday</span><div><p>Saturday&rsquo;s page is in your email.</p></div></li><li><span class="tm">Friday night</span><div><p>You set the saw and the thermos by the door.</p></div></li><li><span class="tm">7:10am</span><div><p class="ln"><b class="who">You:</b> &ldquo;Get your boots on. We&rsquo;re going to cut down our Christmas tree.&rdquo;</p><p class="ln"><b class="who">Your kids:</b> &ldquo;Can I do the sawing?&rdquo;</p><p class="ln"><b class="who">You:</b> &ldquo;That&rsquo;s your job. I&rsquo;ll carry the heavy end.&rdquo;</p></div></li><li class="mh"><span class="tm">9:00am</span><div><p>They pick the tree and saw it down.</p></div></li><li><span class="tm">10:30am</span><div><p>You drink hot chocolate on the tailgate.</p><p class="ln"><b class="who">Your kids:</b> &ldquo;Can we do this every year?&rdquo;</p></div></li><li><span class="tm">Noon</span><div><p>The tree is up in the living room. They tell Mom how they cut it down.</p></div></li></ol></div>
 </div>
 <img src="/images/sat/m03.webp" width="1000" height="1096" loading="lazy" decoding="async" alt="A dad and his daughter smile over an open book at the kitchen table.">
 </div>
@@ -331,6 +344,7 @@ h2{font-size:clamp(24px,7vw,30px)}
 <img src="/images/sat/stakes.webp" width="1280" height="1000" loading="lazy" decoding="async" alt="A boy rides on his dad&rsquo;s shoulders on a trail in the woods.">
 <div><div class="eb">What&rsquo;s at stake</div><h2><span class="nw">Your kids are watching.</span> <em><span class="nw">Be the one</span> <span class="nw">they count on.</span></em></h2><p>Put the phone down. They&rsquo;ve been wanting to play since 6am.</p><a class="btn dark" href="#buy">Get 52 Saturday Mornings</a></div>
 </section>
+<div class="mbar" id="mbar" aria-hidden="true"><div class="mp">$29<small>Today</small></div><a href="#buy" tabindex="-1">Get 52 Saturday Mornings</a></div>
 <footer class="sf"><div class="sf-in"><div class="sf-row"> <div style="opacity:.4"><img src="/images/logo-dark.png" alt="Dad of the Year" width="140" style="display:block;max-width:100%;height:auto;filter:brightness(0) invert(1)"></div> <div class="sf-links"><span>&copy; 2026 Dad of the Year, LLC.</span><span>All Rights Reserved.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div> </div></div><div class="sf-bar"></div></footer>
 <script>
 (function () {
@@ -399,6 +413,16 @@ h2{font-size:clamp(24px,7vw,30px)}
   try { var seen = {}, so = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var n = e.target.getAttribute('data-sec'); if (seen[n]) return; seen[n] = 1; try { posthog.capture('saturdays section seen', { section: n }); } catch (x) {} }); }, { threshold: 0.25 });
     [['story', '#story'], ['mornings', '#inside'], ['sheet', '#sheet'], ['planning', '#plan'], ['proof', '#proof'], ['offer', '#buy'], ['stakes', '#stakes']].forEach(function (p) { var el = document.querySelector(p[1]); if (el) { el.setAttribute('data-sec', p[0]); so.observe(el); } }); } catch (e) {}
 })();
+</script>
+<script>
+/* Phones only: the buy bar shows after the first screen and hides near the offer, the order form and the closing button. */
+(function(){var bar=document.getElementById('mbar');if(!bar||!('IntersectionObserver' in window))return;var mq=matchMedia('(max-width:760px)');
+var hero=document.querySelector('.hero'),near={hero:true,buy:false,stakes:false};
+function set(){var on=mq.matches&&!near.hero&&!near.buy&&!near.stakes;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.querySelector('a').tabIndex=on?0:-1}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){near[e.target.getAttribute('data-mb')]=e.isIntersecting});set()},{rootMargin:'0px 0px -10% 0px'});
+[[hero,'hero'],[document.getElementById('buy'),'buy'],[document.getElementById('stakes'),'stakes']].forEach(function(x){if(x[0]){x[0].setAttribute('data-mb',x[1]);io.observe(x[0])}});
+var b2=document.getElementById('bump2');function pr(){bar.querySelector('.mp').firstChild.nodeValue=b2&&b2.checked?'$41':'$29'}if(b2){b2.addEventListener('change',pr)}
+if(mq.addEventListener)mq.addEventListener('change',set);set()})();
 </script>
 </body>
 </html>
