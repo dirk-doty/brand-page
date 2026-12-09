@@ -37,12 +37,13 @@ export default async function handler(req, res) {
   const s = await stripe(`/checkout/sessions/${sid}?expand[]=payment_intent`, key);
   if (!s.ok || !s.j) return res.status(502).json({ error: 'session-lookup' });
   const cs = s.j;
-  if (cs.payment_status !== 'paid') return res.status(409).json({ error: 'not-paid' });
-  if (Date.now() / 1000 - cs.created > MAX_AGE_S) return res.status(410).json({ error: 'expired' });
+  const em0 = (cs.customer_details && cs.customer_details.email) || '';
+  if (cs.payment_status !== 'paid') return res.status(409).json({ error: 'not-paid', email: em0 });
+  if (Date.now() / 1000 - cs.created > MAX_AGE_S) return res.status(410).json({ error: 'expired', email: em0 });
   const pi = cs.payment_intent || {};
   const customer = cs.customer || pi.customer;
   const pm = pi.payment_method;
-  if (!customer || !pm) return res.status(409).json({ error: 'no-saved-card' });
+  if (!customer || !pm) return res.status(409).json({ error: 'no-saved-card', email: em0 });
 
   const p = new URLSearchParams();
   p.set('amount', String(PRICE_CENTS));
@@ -60,7 +61,8 @@ export default async function handler(req, res) {
   const c = await stripe('/payment_intents', key, { method: 'POST', body: p.toString(), headers: { 'Idempotency-Key': 'oto-council-' + sid } });
   if (!c.ok || !c.j || c.j.status !== 'succeeded') {
     const e = c.j && c.j.error ? c.j.error : {};
-    return res.status(402).json({ error: 'charge', code: e.code || null, decline: e.decline_code || null });
+    console.error('oto charge failed', c.status, e.type || null, e.code || null);
+    return res.status(402).json({ error: 'charge', code: e.code || null, decline: e.decline_code || null, email: em0 });
   }
 
   // Tag the buyer in Kit so the Dad Council emails reach him.

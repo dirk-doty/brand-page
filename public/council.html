@@ -301,6 +301,8 @@ h2{font-size:clamp(24px,7vw,30px)}
 var u=new URLSearchParams(location.search), sid=u.get('session_id')||'';
 var n=document.getElementById('no'); var t=new URLSearchParams(location.search); t.set('p','all'); n.href='/start?'+t.toString();
 var m=document.getElementById('msg');
+/* If the one click can't charge (no saved card), go straight to a Dad Council card checkout with his email filled in. No error shown. */
+function card(em){var link=u.get('r')==='1'?'https://buy.stripe.com/6oUdRb2WW5ypgk3fYBes00j':'https://buy.stripe.com/5kQ6oJ8hgf8Zc3N13Hes00f';location.href=link+(em?'?prefilled_email='+encodeURIComponent(em):'');}
 document.querySelectorAll('.yes').forEach(function(y){y.addEventListener('click',function(){
   if(u.get('review')==='1'){y.textContent='Review link: no charge';return;}
   if(!sid){location.href=n.href;return;}
@@ -309,9 +311,8 @@ document.querySelectorAll('.yes').forEach(function(y){y.addEventListener('click'
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
    .then(function(x){
      if(x.ok&&x.j.ok){var q=new URLSearchParams(location.search);q.set('p','council');location.href='/start?'+q.toString();return;}
-     y.disabled=false; y.textContent='Yes, add The Dad Council for $39';
-     m.innerHTML='That didn’t go through. <a href="https://buy.stripe.com/5kQ6oJ8hgf8Zc3N13Hes00f" style="color:#FFB413">Add it with your card here</a>.';
-   }).catch(function(){y.disabled=false;y.textContent='Yes, add The Dad Council for $39';m.innerHTML='That didn’t go through. <a href="https://buy.stripe.com/5kQ6oJ8hgf8Zc3N13Hes00f" style="color:#FFB413">Add it with your card here</a>.';});
+     card(x.j&&x.j.email);
+   }).catch(function(){card('');});
 });});
 })();</script>
 </body>
