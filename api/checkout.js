@@ -34,7 +34,14 @@ export default async function handler(req, res) {
   p.set('line_items[0][quantity]', '1');
   if (rainy) { p.set('line_items[1][price]', PRICE.rainy); p.set('line_items[1][quantity]', '1'); }
   p.set('allow_promotion_codes', 'true'); // the test orders use a 100 percent off code
-  p.set('return_url', 'https://doty.media/thanks?' + (cart === 'both' ? 'p=both&' : cart === 'council' ? 'p=council&' : cart === 'all' ? (rainy ? 'p=all&r=1&' : 'p=all&') : '') + 'session_id={CHECKOUT_SESSION_ID}');
+  if (cart === 'all') {
+    // The Saturday System: save the card so The Dad Council can be added in one click on /council, then /start (8 Dec 2026).
+    p.set('customer_creation', 'always');
+    p.set('payment_intent_data[setup_future_usage]', 'off_session');
+    p.set('return_url', 'https://doty.media/council?p=all&' + (rainy ? 'r=1&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
+  } else {
+    p.set('return_url', 'https://doty.media/thanks?' + (cart === 'both' ? 'p=both&' : cart === 'council' ? 'p=council&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
+  }
 
   let r, j = null;
   try {
