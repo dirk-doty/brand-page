@@ -36,7 +36,14 @@
     if (sid && /^cs_[A-Za-z0-9_]+$/.test(sid)) {
       var send = function () { fbq('track', 'Purchase', order, { eventID: (p === 'council' ? 'purchase_council_' : 'purchase_') + sid }); };
       fetch('/api/ours?session_id=' + encodeURIComponent(sid)).then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.ours) { try { localStorage.setItem('doty-internal', '1'); } catch (e) {} return; } send(); }, send);
+        .then(function (j) {
+          if (j && j.ours) { try { localStorage.setItem('doty-internal', '1'); } catch (e) {} return; }
+          /* A free order (100 percent off code) is not a Purchase (9 Dec 2026). */
+          if (j && j.free) return;
+          /* The Dad Council upsell is its own charge, so its value stays 39; otherwise use what Stripe charged. */
+          if (j && p !== 'council' && typeof j.value === 'number' && j.value > 0) order.value = j.value;
+          send();
+        }, send);
     }
     else fbq('track', 'Purchase', order);
   }
