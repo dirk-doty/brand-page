@@ -170,7 +170,7 @@ footer a{white-space:nowrap}</style>
     var ey2 = document.querySelector('.gift-copy .eyebrow'); if (ey2) ey2.textContent = 'Your playbook';
     if (/[?&]r=1(&|$)/.test(location.search)) set('p1', '52 Saturday Mornings, Dad Shift and The Phone Talk are on their way to your inbox. The rest, The Rainy Day included, arrives by email within a week.');
     var dc = document.getElementById('council'); /* The Dad Council now sells on its own page, /council, before this one. */ // The Dad Council stays hidden until its delivery exists; ?council=1 shows it for review
-    var st = document.querySelector('.ty .steps'); if (st) st.insertAdjacentHTML('afterend', '<p style="margin:16px 0 0"><a class="btn primary" href="/downloads/DOTY_52-Saturday-Mornings_Playbook.pdf" target="_blank" rel="noopener" data-cta="playbook">Open 52 Saturday Mornings</a></p><p style="margin:16px 0 0"><a class="btn primary" href="/downloads/DOTY_52-Saturday-Mornings.ics" data-cta="calendar">Put all 52 on your phone calendar</a></p>');
+    var st = document.querySelector('.ty .steps'); if (st) st.insertAdjacentHTML('afterend', '<p style="margin:16px 0 0"><a class="btn primary" href="/downloads/DOTY_52-Saturday-Mornings_Playbook.pdf" target="_blank" rel="noopener" data-cta="playbook">Open 52 Saturday Mornings</a></p><p style="margin:16px 0 0"><a class="btn primary" href="/calendar" data-cta="calendar">Put all 52 on your phone calendar</a></p>');
   } else if (p === 'council') {
     set('tag', 'The Dad Council'); set('eyebrow', 'Dad of the Year \u00b7 The Dad Council');
     set('p1', 'Your four copies of 52 Saturday Mornings, the playbook and your first Tuesday plan arrive by email within a week.');
