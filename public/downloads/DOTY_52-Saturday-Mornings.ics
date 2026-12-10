@@ -7,8 +7,8 @@ X-WR-CALNAME:52 Saturday Mornings
 BEGIN:VEVENT
 UID:doty-52-week-01@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
 SUMMARY:Saturday 1: Cut your own Christmas tree
 DESCRIPTION:They pick the tree and do the sawing. You carry the heavy end. 
  Your sheet is in the 52 Saturday Mornings playbook\, week 1.
@@ -22,8 +22,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-02@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
 SUMMARY:Saturday 2: Sunrise summit
 DESCRIPTION:Hike up in the dark with headlamps. Drink hot chocolate at the 
  top while the sun comes up. Your sheet is in the 52 Saturday Mornings play
@@ -38,8 +38,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-03@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20261219
-DTEND;VALUE=DATE:20261220
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
 SUMMARY:Saturday 3: The Christmas record
 DESCRIPTION:Buy a cheap or old record player and let them pick a Christmas 
  album. Play it for the family all through the holidays. Your sheet is in t
@@ -54,8 +54,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-04@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
 SUMMARY:Saturday 4: First pocketknife
 DESCRIPTION:Give them their first knife and teach them the rules. Then they
   whittle a marshmallow stick with it. Your sheet is in the 52 Saturday Mor
@@ -70,8 +70,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-05@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
 SUMMARY:Saturday 5: New Year's: the polar plunge
 DESCRIPTION:Walk into cold water together on the first Saturday of the year
  . You go first. Turn around and walk right back out to dry towels and hot 
@@ -86,8 +86,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-06@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
 SUMMARY:Saturday 6: Build a sled run
 DESCRIPTION:Pack a sled track with banked turns. Time every run and race it
   until lunch. Your sheet is in the 52 Saturday Mornings playbook\, week 6.
@@ -101,8 +101,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-07@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
 SUMMARY:Saturday 7: Breakfast in an igloo
 DESCRIPTION:Build a snow shelter big enough for everybody. Eat breakfast in
  side it. Your sheet is in the 52 Saturday Mornings playbook\, week 7.
@@ -116,8 +116,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-08@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
 SUMMARY:Saturday 8: Ice fishing
 DESCRIPTION:Measure the ice first. If it's four inches thick or more\, dril
  l a hole and drop a line. Fry what you catch. Your sheet is in the 52 Satu
@@ -132,8 +132,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-09@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
 SUMMARY:Saturday 9: Build their workbench
 DESCRIPTION:Build a workbench at their height. Hang their own hammer on it.
   Your sheet is in the 52 Saturday Mornings playbook\, week 9.
@@ -147,8 +147,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-10@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
 SUMMARY:Saturday 10: The teardown
 DESCRIPTION:Buy an old radio or an old appliance. Take it apart together\, 
  down to the last screw. Your sheet is in the 52 Saturday Mornings playbook
@@ -163,8 +163,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-11@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270213
-DTEND;VALUE=DATE:20270214
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
 SUMMARY:Saturday 11: Follow the tracks
 DESCRIPTION:After fresh snow\, find a set of animal tracks. Follow them as 
  far as they go. Your sheet is in the 52 Saturday Mornings playbook\, week 
@@ -179,8 +179,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-12@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270220
-DTEND;VALUE=DATE:20270221
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
 SUMMARY:Saturday 12: Beginners together
 DESCRIPTION:Pick something none of you has ever done. Be bad at it together
  . Your sheet is in the 52 Saturday Mornings playbook\, week 12.
@@ -194,8 +194,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-13@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
 SUMMARY:Saturday 13: Build a Lego set
 DESCRIPTION:Take them to pick out a big Lego set. Build the whole thing wit
  h them on the floor. Your sheet is in the 52 Saturday Mornings playbook\, 
@@ -210,8 +210,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-14@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270306
-DTEND;VALUE=DATE:20270307
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
 SUMMARY:Saturday 14: Build an owl box
 DESCRIPTION:Build a nest box for owls and mount it up high. Check it togeth
  er every season. Your sheet is in the 52 Saturday Mornings playbook\, week
@@ -226,8 +226,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-15@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
 SUMMARY:Saturday 15: Plant their tree
 DESCRIPTION:Plant a tree for each kid. Take a photo of them next to it ever
  y year. Your sheet is in the 52 Saturday Mornings playbook\, week 15.
@@ -241,8 +241,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-16@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
 SUMMARY:Saturday 16: The rain hike
 DESCRIPTION:Wait for a downpour and go hiking anyway. Stomp in every puddle
  . Your sheet is in the 52 Saturday Mornings playbook\, week 16.
@@ -256,8 +256,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-17@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270327
-DTEND;VALUE=DATE:20270328
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
 SUMMARY:Saturday 17: The big ride
 DESCRIPTION:Ride bikes farther than they've ever gone. Eat breakfast in the
   next town. Your sheet is in the 52 Saturday Mornings playbook\, week 17.
@@ -271,8 +271,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-18@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270403
-DTEND;VALUE=DATE:20270404
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
 SUMMARY:Saturday 18: Change a tire
 DESCRIPTION:They jack up the car and change the tire. You hand them the too
  ls. Your sheet is in the 52 Saturday Mornings playbook\, week 18.
@@ -286,8 +286,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-19@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
 SUMMARY:Saturday 19: Fossil hunt
 DESCRIPTION:Hunt for fossils in a creek bed. The best find goes on their sh
  elf. Your sheet is in the 52 Saturday Mornings playbook\, week 19.
@@ -301,8 +301,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-20@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270417
-DTEND;VALUE=DATE:20270418
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
 SUMMARY:Saturday 20: Climb the tree
 DESCRIPTION:Pick a big tree with thick limbs. Agree on how high before they
   start. They climb it and tie a ribbon there. Your sheet is in the 52 Satu
@@ -317,8 +317,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-21@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270424
-DTEND;VALUE=DATE:20270425
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
 SUMMARY:Saturday 21: Bury a time capsule
 DESCRIPTION:Each of you writes a letter. Bury the letters and pick the day 
  you'll dig them up. Your sheet is in the 52 Saturday Mornings playbook\, w
@@ -333,8 +333,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-22@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270501
-DTEND;VALUE=DATE:20270502
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
 SUMMARY:Saturday 22: Record the old stories
 DESCRIPTION:Take them to breakfast with the oldest person in your family. A
  sk about the old days and record it on your phone. Your sheet is in the 52
@@ -349,8 +349,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-23@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270509
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
 SUMMARY:Saturday 23: When you were their age
 DESCRIPTION:Show them a photo of you at their age. Do what you did for fun 
  back then\, and tell them the stories. Your sheet is in the 52 Saturday Mo
@@ -365,8 +365,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-24@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270515
-DTEND;VALUE=DATE:20270516
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
 SUMMARY:Saturday 24: The one match fire
 DESCRIPTION:They gather the wood and build the fire. They get one match to 
  light it. Your sheet is in the 52 Saturday Mornings playbook\, week 24.
@@ -380,8 +380,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-25@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270522
-DTEND;VALUE=DATE:20270523
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
 SUMMARY:Saturday 25: The navigator
 DESCRIPTION:Hand them a paper map and follow where they lead. Don't correct
   them. Your sheet is in the 52 Saturday Mornings playbook\, week 25.
@@ -395,8 +395,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-26@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270529
-DTEND;VALUE=DATE:20270530
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
 SUMMARY:Saturday 26: Fish a new spot
 DESCRIPTION:Find a pond or a creek you've never fished. They bait the hook 
  and cast the line. You take the picture. Your sheet is in the 52 Saturday 
@@ -411,8 +411,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-27@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270605
-DTEND;VALUE=DATE:20270606
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
 SUMMARY:Saturday 27: Creek expedition
 DESCRIPTION:Follow a creek upstream as far as you can go. Build a dam where
   you stop. Your sheet is in the 52 Saturday Mornings playbook\, week 27.
@@ -426,8 +426,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-28@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270612
-DTEND;VALUE=DATE:20270613
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
 SUMMARY:Saturday 28: Night under the stars
 DESCRIPTION:Sleep outside with no tent on Friday night. Wake up with the su
  n on Saturday. Your sheet is in the 52 Saturday Mornings playbook\, week 2
@@ -442,8 +442,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-29@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270619
-DTEND;VALUE=DATE:20270620
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270627
 SUMMARY:Saturday 29: Rope swing
 DESCRIPTION:Hang a rope swing from a thick\, live branch over soft ground. 
  You test it first. Your sheet is in the 52 Saturday Mornings playbook\, we
@@ -458,8 +458,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-30@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270626
-DTEND;VALUE=DATE:20270627
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
 SUMMARY:Saturday 30: Dawn paddle
 DESCRIPTION:Put a canoe on the water before sunrise. Paddle until the sun i
  s all the way up. Your sheet is in the 52 Saturday Mornings playbook\, wee
@@ -474,8 +474,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-31@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270703
-DTEND;VALUE=DATE:20270704
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270711
 SUMMARY:Saturday 31: Fourth of July: rocket launch
 DESCRIPTION:Build model rockets together. Launch them and chase them down. 
  Your sheet is in the 52 Saturday Mornings playbook\, week 31.
@@ -489,8 +489,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-32@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270710
-DTEND;VALUE=DATE:20270711
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
 SUMMARY:Saturday 32: Start the tree fort
 DESCRIPTION:Pick the tree and build the platform. Add to it all summer. You
  r sheet is in the 52 Saturday Mornings playbook\, week 32.
@@ -504,8 +504,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-33@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270717
-DTEND;VALUE=DATE:20270718
+DTSTART;VALUE=DATE:20270724
+DTEND;VALUE=DATE:20270725
 SUMMARY:Saturday 33: Jump off the rock
 DESCRIPTION:Find a swimming hole with a low rock over deep water. You swim 
  out first and check the depth where you'll land. Then jump in feet first t
@@ -521,8 +521,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-34@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270724
-DTEND;VALUE=DATE:20270725
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
 SUMMARY:Saturday 34: Build a raft
 DESCRIPTION:Lash a raft together from logs and rope. Put a life jacket on e
  verybody and float the raft in shallow water. Your sheet is in the 52 Satu
@@ -537,8 +537,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-35@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270731
-DTEND;VALUE=DATE:20270801
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
 SUMMARY:Saturday 35: Make slingshots
 DESCRIPTION:Cut a forked branch for each of them and make slingshots. Line 
  up a row of cans and take turns shooting. Your sheet is in the 52 Saturday
@@ -553,8 +553,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-36@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270807
-DTEND;VALUE=DATE:20270808
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
 SUMMARY:Saturday 36: The 100 foot slip and slide
 DESCRIPTION:Roll 100 feet of plastic down a gentle hill and soap it up. You
   run the hose. They slide down feet first. Your sheet is in the 52 Saturda
@@ -569,8 +569,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-37@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270814
-DTEND;VALUE=DATE:20270815
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
 SUMMARY:Saturday 37: Meteor shower
 DESCRIPTION:Wake them at 4:00am in August. Lie on a blanket and count shoot
  ing stars. Your sheet is in the 52 Saturday Mornings playbook\, week 37.
@@ -584,8 +584,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-38@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270821
-DTEND;VALUE=DATE:20270822
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270829
 SUMMARY:Saturday 38: Build a go-kart
 DESCRIPTION:Build a go-kart or a soapbox racer with a brake. Put helmets on
   and race it down a quiet hill with no cars. Your sheet is in the 52 Satur
@@ -600,8 +600,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-39@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270828
-DTEND;VALUE=DATE:20270829
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270905
 SUMMARY:Saturday 39: Two dads\, one fire
 DESCRIPTION:Call another dad. Bring all the kids and cook breakfast over on
  e fire. Your sheet is in the 52 Saturday Mornings playbook\, week 39.
@@ -615,8 +615,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-40@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270904
-DTEND;VALUE=DATE:20270905
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
 SUMMARY:Saturday 40: Build a catapult
 DESCRIPTION:Build a catapult that can throw a water balloon across the yard
  . Take turns trying to catch one. Your sheet is in the 52 Saturday Morning
@@ -631,8 +631,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-41@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270911
-DTEND;VALUE=DATE:20270912
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20270919
 SUMMARY:Saturday 41: Forage and eat it
 DESCRIPTION:Pick a bucket of blackberries or apples. Only pick what you kno
  w for sure. Make pancakes with them when you get home. Your sheet is in th
@@ -647,8 +647,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-42@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270918
-DTEND;VALUE=DATE:20270919
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
 SUMMARY:Saturday 42: First shot
 DESCRIPTION:Set up a target with a backstop behind it. Teach them to shoot 
  a bow. Kids ten and up can learn on a BB gun\, with safety glasses on ever
@@ -663,8 +663,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-43@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270925
-DTEND;VALUE=DATE:20270926
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
 SUMMARY:Saturday 43: Parking lot bike race
 DESCRIPTION:They chalk a race course in an empty parking lot and race it on
   bikes. You race too. Your sheet is in the 52 Saturday Mornings playbook\,
@@ -679,8 +679,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-44@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20271002
-DTEND;VALUE=DATE:20271003
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
 SUMMARY:Saturday 44: Build the fire pit
 DESCRIPTION:Dig the pit and ring it with stone. Light the first fire that n
  ight. Your sheet is in the 52 Saturday Mornings playbook\, week 44.
@@ -694,8 +694,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-45@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20271009
-DTEND;VALUE=DATE:20271010
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271017
 SUMMARY:Saturday 45: They cook breakfast
 DESCRIPTION:They cook the whole breakfast over a fire. You eat whatever the
  y make. Your sheet is in the 52 Saturday Mornings playbook\, week 45.
@@ -709,8 +709,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-46@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20271016
-DTEND;VALUE=DATE:20271017
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
 SUMMARY:Saturday 46: The $20 morning
 DESCRIPTION:Hand them $20. They plan the whole morning and you go along wit
  h it. Your sheet is in the 52 Saturday Mornings playbook\, week 46.
@@ -724,8 +724,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-47@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20271023
-DTEND;VALUE=DATE:20271024
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271031
 SUMMARY:Saturday 47: Set a trail camera
 DESCRIPTION:Strap a trail camera to a tree in the woods. Come back next Sat
  urday and see what walked by. Your sheet is in the 52 Saturday Mornings pl
@@ -740,8 +740,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-48@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20271030
-DTEND;VALUE=DATE:20271031
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271107
 SUMMARY:Saturday 48: Halloween: power tool pumpkins
 DESCRIPTION:Carve pumpkins with a drill and a jigsaw. They draw the faces a
  nd scoop the seeds. You run the tools. Your sheet is in the 52 Saturday Mo
@@ -756,8 +756,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-49@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20271106
-DTEND;VALUE=DATE:20271107
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
 SUMMARY:Saturday 49: Teach your thing
 DESCRIPTION:Pick the one thing you do best. Spend the morning teaching it t
  o your kids. Your sheet is in the 52 Saturday Mornings playbook\, week 49.
@@ -771,8 +771,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-50@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20271113
-DTEND;VALUE=DATE:20271114
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
 SUMMARY:Saturday 50: Their first business
 DESCRIPTION:They make something and sell it at the end of the driveway. The
  y keep the money. Your sheet is in the 52 Saturday Mornings playbook\, wee
@@ -787,8 +787,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-51@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20271120
-DTEND;VALUE=DATE:20271121
+DTSTART;VALUE=DATE:20271127
+DTEND;VALUE=DATE:20271128
 SUMMARY:Saturday 51: Dads against kids
 DESCRIPTION:Get a few dads together and play all the kids in a full game of
   soccer or kickball. The winners keep the trophy for a year. Your sheet is
@@ -803,8 +803,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-52@doty.media
 DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20271127
-DTEND;VALUE=DATE:20271128
+DTSTART;VALUE=DATE:20271204
+DTEND;VALUE=DATE:20271205
 SUMMARY:Saturday 52: Thanksgiving: the Turkey Bowl
 DESCRIPTION:Start a family football game on Thanksgiving weekend. Play it e
  very year from now on. Your sheet is in the 52 Saturday Mornings playbook\
