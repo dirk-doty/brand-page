@@ -20,6 +20,7 @@ const PRICES = {
 const TAGS = { deck: 25434786, phone: 25434787, reset: 25434788, b52: 26601154, rainy: 26905652, council: 26905653 };
 const WELCOME_SEQUENCE = 2958112; // Dad Shift welcome
 const PHONE_TALK_SEQUENCE = 2974405; // The Phone Talk welcome, for a dad who bought only The Phone Talk
+const RAINY_SEQUENCE = 3007737; // The Rainy Day delivery email (9 Dec 2026)
 const SYSTEM_SEQUENCE = 3000512; // The Saturday System welcome, for the 52 offer with Dad Shift and The Phone Talk (4 Dec 2026). Its email must be published in Kit before this goes live.
 const PLAYBOOK_SEQUENCE = 2991521; // 52 Saturday Mornings welcome, for a dad who bought only the playbook
 
@@ -82,6 +83,10 @@ export default async function handler(req, res) {
   if (system) {
     const q = await kit(`/sequences/${SYSTEM_SEQUENCE}/subscribers`, kitKey, { email_address: email });
     out.sequence = q.status;
+    if (bought.has('rainy')) {
+      const r = await kit(`/sequences/${RAINY_SEQUENCE}/subscribers`, kitKey, { email_address: email });
+      out.rainy = r.status;
+    }
   } else if (bought.has('deck')) {
     const q = await kit(`/sequences/${WELCOME_SEQUENCE}/subscribers`, kitKey, { email_address: email });
     out.sequence = q.status;
