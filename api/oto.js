@@ -5,6 +5,8 @@
 // The Saturday System checkout must save the card (setup_future_usage off_session) and always create a customer.
 // One charge per order: Stripe's idempotency key is tied to the first session id.
 
+import { OURS, userData, sendEvent } from './_meta.js';
+
 const PRICE_CENTS = 3900;
 const COUNCIL_TAG = 26905653;
 const SITES = ['https://doty.media', 'https://www.doty.media'];
@@ -76,5 +78,16 @@ export default async function handler(req, res) {
       });
     } catch (e) {}
   }
+  // Server Purchase for Meta, same id as the Pixel event on /start?p=council (purchase_council_<session id>), so it counts once (11 Dec 2026).
+  // The original session carries the buyer's details and the browser ids saved when the checkout opened.
+  await sendEvent({
+    event_name: 'Purchase',
+    event_time: Math.floor(Date.now() / 1000),
+    event_id: 'purchase_council_' + sid,
+    action_source: 'website',
+    event_source_url: 'https://doty.media/council',
+    user_data: userData(cs),
+    custom_data: { currency: 'USD', value: PRICE_CENTS / 100, content_name: 'The Dad Council', order_id: c.j.id },
+  }, { test: OURS(email) });
   return res.status(200).json({ ok: true, payment_intent: c.j.id });
 }

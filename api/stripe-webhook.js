@@ -5,7 +5,8 @@
 // Needs in Vercel env: STRIPE_KEY (restricted key, read Checkout Sessions) and KIT_API_KEY.
 // Optional: META_CAPI_TOKEN (Events Manager > dataset > Conversions API token). When set, each paid order
 // is also sent to Meta as a server Purchase with event_id purchase_<session id>, matching the browser Pixel.
-import { createHash } from 'crypto';
+// Optional: META_TEST_CODE (Events Manager > Test events). While set, our own orders show up there as test events.
+import { OURS, userData, sendEvent } from './_meta.js';
 
 const PRICES = {
   price_1UUtpoRSkOmNEmoxmnO1G44Z: 'deck',   // Dad Shift $29
@@ -97,32 +98,27 @@ export default async function handler(req, res) {
     const q = await kit(`/sequences/${PLAYBOOK_SEQUENCE}/subscribers`, kitKey, { email_address: email });
     out.sequence = q.status;
   }
-  // Server side Purchase for Meta. Free test orders (100 percent off code) are not sent.
-  const metaToken = process.env.META_CAPI_TOKEN;
-  // Our own test orders (any @doty.media address or dirk.watters@gmail.com) are not sent either (9 Dec 2026).
-  const ours = /@doty\.media$/i.test(email) || /^dirk\.watters@gmail\.com$/i.test(email);
-  // Stripe marks a 100 percent off order 'paid' with amount_total 0, so check the amount too (9 Dec 2026).
-  if (metaToken && session.payment_status === 'paid' && (session.amount_total || 0) > 0 && !ours) {
-    const h = (v) => createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex');
-    const user = { em: [h(email)] };
-    if (name) user.fn = [h(name)];
+  // Server side Purchase for Meta, with every customer detail Stripe has, hashed (11 Dec 2026: Meta flagged Purchases without email).
+  // Free test orders (100 percent off code, amount 0) and our own orders (any @doty.media address or dirk.watters@gmail.com) are not
+  // sent as real events (9 Dec 2026). Our own orders go to Meta's Test Events only, and only while META_TEST_CODE is set.
+  const ours = OURS(email);
+  const paid = session.payment_status === 'paid' && (session.amount_total || 0) > 0;
+  if (paid || ours) {
     const names = { deck: 'Dad Shift', phone: 'The Phone Talk', reset: 'The Reset', b52: '52 Saturday Mornings', rainy: 'The Rainy Day', council: 'The Dad Council' };
-    try {
-      const m = await fetch(`https://graph.facebook.com/v21.0/3008122299534568/events?access_token=${encodeURIComponent(metaToken)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ data: [{
-          event_name: 'Purchase',
-          event_time: Math.floor(Date.now() / 1000),
-          event_id: 'purchase_' + id,
-          action_source: 'website',
-          event_source_url: 'https://doty.media/thanks',
-          user_data: user,
-          custom_data: { currency: 'USD', value: (session.amount_total || 0) / 100, content_name: system ? (bought.has('rainy') ? '52 Saturday Mornings with bonuses and The Rainy Day' : '52 Saturday Mornings with bonuses') : [...bought].map((k) => names[k]).join(' and ') },
-        }] }),
-      });
-      out.meta = m.status;
-    } catch (e) { out.meta = 'error'; }
+    // A Dad Council card checkout lands on /thanks?p=council, whose Pixel event id is purchase_council_<session id>. Same id here, so Meta counts it once.
+    const councilOnly = bought.size === 1 && bought.has('council');
+    const sent = await sendEvent({
+      event_name: 'Purchase',
+      event_time: Math.floor(Date.now() / 1000),
+      event_id: (councilOnly ? 'purchase_council_' : 'purchase_') + id,
+      action_source: 'website',
+      event_source_url: (system ? 'https://doty.media/council' : 'https://doty.media/thanks'),
+      user_data: userData(session),
+      custom_data: { currency: 'USD', value: (session.amount_total || 0) / 100, content_name: system ? (bought.has('rainy') ? '52 Saturday Mornings with bonuses and The Rainy Day' : '52 Saturday Mornings with bonuses') : [...bought].map((k) => names[k]).join(' and '), order_id: id },
+    }, { test: ours || !paid });
+    out.meta = sent.status;
+    out.meta_keys = sent.keys;
+    if (sent.error) out.meta_error = sent.error;
   }
   return res.status(200).json(out);
 }

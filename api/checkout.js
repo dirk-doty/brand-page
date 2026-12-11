@@ -33,6 +33,16 @@ export default async function handler(req, res) {
   p.set('line_items[0][price]', PRICE[cart]);
   p.set('line_items[0][quantity]', '1');
   if (rainy) { p.set('line_items[1][price]', PRICE.rainy); p.set('line_items[1][quantity]', '1'); }
+  // The buyer's Meta browser details ride on the session, so the server Purchase from api/stripe-webhook.js
+  // can carry the same browser id, click id, IP and browser as the Pixel event (11 Dec 2026).
+  const ck = {};
+  String(req.headers.cookie || '').split(';').forEach((c) => { const i = c.indexOf('='); if (i > 0) ck[c.slice(0, i).trim()] = c.slice(i + 1).trim(); });
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ua = String(req.headers['user-agent'] || '');
+  if (/^fb\.\d\.\d+\.[\w.-]+$/.test(ck._fbp || '')) p.set('metadata[fbp]', ck._fbp.slice(0, 200));
+  if (/^fb\.\d\.\d+\.[\w.-]+$/.test(ck._fbc || '')) p.set('metadata[fbc]', ck._fbc.slice(0, 500));
+  if (ip) p.set('metadata[ip]', ip.slice(0, 64));
+  if (ua) p.set('metadata[ua]', ua.slice(0, 500));
   p.set('allow_promotion_codes', 'true'); // the test orders use a 100 percent off code
   if (cart === 'all') {
     // The Saturday System: save the card so The Dad Council can be added in one click on /council, then /start (8 Dec 2026).
