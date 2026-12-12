@@ -42,6 +42,10 @@
       "destination": "/council.html"
     },
     {
+      "source": "/d/council",
+      "destination": "/d-council.html"
+    },
+    {
       "source": "/d/deck",
       "destination": "/d-deck.html"
     },
