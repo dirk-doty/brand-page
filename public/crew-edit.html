@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>You’re in the crew · edit view</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#022822">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dad of the Year">
+<meta property="og:title" content="You’re in the crew">
+<meta property="og:description" content="Your copy of 52 Saturday Mornings That Will Live Forever.">
+<meta property="og:url" content="https://doty.media/crew">
+<meta property="og:image" content="https://doty.media/images/og-crew.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
+<link rel="icon" type="image/svg+xml" href="/images/mono-pine.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<!--
+  doty.media/crew. For the dads a Dad Council buyer invites. The buyer texts this link when a dad says yes (playbook page 5, "His copy").
+  Built by doty/offer52/products/dad-council/crew/build_crew.py from crew_copy.py. Don't edit this file by hand: change the copy and rebuild.
+-->
+<style>
+:root{--pine:#022822;--cream:#F5F6E1;--sun:#FFB413;--green:#006C4C;--rust:#B03A0B;--ink2:rgba(2,40,34,.78);--rule:rgba(2,40,34,.15);--rule2:rgba(2,40,34,.34);
+  --pad:clamp(18px,4.6vw,40px);--serif:'Libre Baskerville',Georgia,serif;--mono:'DM Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--pine);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 var(--pad)}
+.nw{white-space:nowrap}
+
+/* The top is the playbook's cover: the words on pine, the crew below them. On wide screens the crew sits beside the words. Nothing is laid over the men. */
+.hero{background:var(--pine);color:var(--cream)}
+.hero-in{padding:calc(env(safe-area-inset-top) + 22px) var(--pad) 30px}
+.logo{display:inline-block}.logo img{height:30px;display:block}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--sun);margin:34px 0 12px}
+h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(40px,13.4vw,64px);line-height:1.06}
+h1 em{color:var(--sun);font-style:italic}
+.line{margin:16px 0 0;font-size:17px;line-height:1.55;color:rgba(245,246,225,.94)}
+.btn{display:block;text-align:center;background:#FF6B01;color:#fff;text-decoration:none;font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;
+  padding:21px 18px;white-space:nowrap;transition:background .15s}
+.btn:hover{background:var(--rust)}
+.btn:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.hero .btn{margin-top:26px}
+.hero-photo{position:relative;height:clamp(190px,54vw,330px);overflow:hidden}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#022822 0%,rgba(2,40,34,.42) 30%,rgba(2,40,34,.04) 64%,rgba(2,40,34,.16) 100%)}
+@media (max-width:359px){.btn{font-size:14px;letter-spacing:.08em;padding-left:8px;padding-right:8px}.deck{padding-left:10px;padding-right:10px}}
+@media (min-width:520px){.btn{display:inline-block;padding:21px 30px}}
+@media (min-width:760px) and (max-width:899px){.btn{padding:21px 16px;letter-spacing:.1em}}
+@media (min-width:760px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:500px}
+  .hero-in{display:flex;flex-direction:column;padding:28px 36px 30px max(var(--pad),calc(100% - 480px))}
+  .ht{margin:auto 0;padding:34px 0 40px}
+  .eyebrow{margin-top:0}
+  h1{font-size:clamp(44px,5.4vw,68px)}
+  .line{font-size:18px;max-width:430px}
+  .hero .btn{margin-top:30px;align-self:flex-start}
+  .hero-photo{height:auto}
+  .hero-photo img{object-position:60% 50%}
+  .hero-photo::after{background:linear-gradient(90deg,#022822 0%,rgba(2,40,34,.5) 14%,rgba(2,40,34,.06) 40%,rgba(2,40,34,0) 100%)}
+}
+
+/* A section opens the way a playbook page does: the label, the headline with one accent word, then the heavy rule. */
+.sec{padding:44px 0 0}
+.sec.last{padding-bottom:56px}
+.shd{border-bottom:3px solid var(--pine);padding-bottom:16px}
+.eb{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin:0 0 10px}
+h2{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(26px,8.2vw,44px);line-height:1.12}
+h2 em{color:var(--green);font-style:italic}
+.n{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.08em;color:var(--rust);line-height:1.5}
+
+/* The plan: four rows, as the playbook's rules list is set. The Tuesday thread sits with row 01. */
+.plan{display:flex;flex-direction:column}
+.step{display:flex;align-items:center;padding:22px 0 23px;border-bottom:1px solid var(--rule);min-width:0}
+.si{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;width:100%;min-width:0}
+.step h3{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(19px,5.6vw,22px);line-height:1.25}
+.step p{margin:7px 0 0;font-size:17px;line-height:1.5;color:var(--ink2)}
+.step .n{position:relative;top:-2px}
+
+/* "Like this": yellow behind the phone, a white message screen, the top stays pine. His text in yellow, the crew in grey. */
+.deck{margin:0;background:var(--sun);padding:14px 16px 26px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.lab{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--pine)}
+.ph{align-self:center;width:100%;max-width:340px;background:#0b0b0b;border-radius:44px;padding:10px}
+.scr{background:#fff;border-radius:35px;overflow:hidden;padding:0 0 24px;display:flex;flex-direction:column;gap:10px}
+.gh{background:var(--pine);text-align:center;padding:20px 12px 14px;margin-bottom:2px}
+.avs{display:flex;justify-content:center;margin-bottom:8px}
+.avs img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--pine);margin-left:-11px;display:block}.avs img:first-child{margin-left:0}
+.gh b{display:block;font-weight:600;font-size:16px;line-height:1.3;color:var(--cream)}
+.gh span{display:block;font-size:12px;line-height:1.4;color:rgba(245,246,225,.6)}
+.ts{text-align:center;font-size:12px;line-height:1.3;color:#8E8E93}
+.m{display:flex;flex-direction:column;align-items:flex-start;gap:3px;max-width:82%;margin:0 12px;min-width:0}
+.m.me{align-self:flex-end;align-items:flex-end;max-width:84%}
+.m span{background:#E9E9EB;color:#000;font-size:16px;line-height:1.36;padding:8px 13px 9px;border-radius:18px;overflow-wrap:anywhere}
+.m.me span{background:var(--sun);color:var(--pine)}
+.m i{font-style:normal;font-size:12px;line-height:1.3;color:#8E8E93;margin:0 0 1px 12px}
+.m .pic{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%;border-radius:16px}
+.mrow{display:flex;align-items:flex-end;gap:8px;margin:0 12px;min-width:0}.mrow .m{margin:0;max-width:78%}
+.mrow .av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;margin-bottom:1px}
+
+/* The three rules, set as the playbook sets them. */
+.rules{list-style:none;margin:0;padding:0}
+.rules li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;padding:20px 0 21px;border-bottom:1px solid var(--rule)}
+.rules p{margin:0;font-size:18px;line-height:1.5;color:var(--pine)}
+
+/* His copy: the product on yellow, then what it is and the button. */
+#copy h2{font-size:clamp(22px,7.1vw,44px)}
+.gift{display:flex;flex-direction:column}
+.gpic{background:var(--sun);padding:22px 18px 18px;display:flex;justify-content:center;margin-top:22px}
+.gpic img{display:block;width:100%;max-width:440px;height:auto}
+.gtx{padding:24px 0 0}
+.gtx p{margin:0;font-size:17px;line-height:1.55;color:var(--ink2)}
+.gtx .do{margin-top:12px;color:var(--pine);font-weight:600}
+.gtx .btn{margin-top:24px}
+
+@media (min-width:760px){
+  .sec{padding-top:60px}.sec.last{padding-bottom:84px}
+  .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rules li{display:block;padding:26px 28px 6px;border-bottom:0;border-left:1px solid var(--rule)}
+  .rules li:first-child{padding-left:0;border-left:0}.rules li:last-child{padding-right:0}
+  .rules .n{display:block;margin-bottom:10px}
+  .gift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:center}
+  .gpic{grid-column:2;grid-row:1;padding:30px 24px 26px;margin-top:28px}
+  .gtx{grid-column:1;grid-row:1;padding:28px 0 0}
+  .gtx p{font-size:18px;max-width:440px}
+}
+@media (min-width:860px){
+  .plan{display:grid;grid-template-columns:minmax(0,1fr) 372px;grid-auto-rows:1fr;column-gap:40px}
+  .step{grid-column:1;padding:20px 0}
+  .step h3{font-size:22px}
+  .deck{grid-column:2;grid-row:1 / span 4;margin-top:28px;padding:16px 20px 30px}
+  .m span{font-size:15px}
+  .gift{grid-template-columns:minmax(0,1fr) 372px;column-gap:40px}
+}
+@media (min-width:1000px){
+  .plan,.gift{grid-template-columns:minmax(0,1fr) 400px;column-gap:56px}
+  .si{grid-template-columns:52px minmax(0,1fr)}
+  .step h3{font-size:27px}
+  .step p{font-size:18px;margin-top:9px}
+  .rules p{font-size:19px}
+}
+
+.sf{background:#0D3B2E}.sf-in{max-width:1280px;margin:0 auto;padding:36px 24px 32px}
+.sf-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px}
+.sf-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.sf-links span,.sf-links a{font-family:'Inter',sans-serif;font-size:12px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;transition:color .15s;white-space:nowrap}
+.sf-links a:hover{color:#fff}.sf-bar{height:6px;background:#E07820}
+@media (min-width:768px){.sf-in{padding:40px 64px 40px}.sf-row{flex-direction:row;align-items:center}.sf-links{flex-direction:row;align-items:center;gap:32px}}
+</style>
+<style>
+body{padding-top:44px !important}
+#dcbar{position:fixed;z-index:9999;left:0;right:0;top:0;height:44px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#022822;border-bottom:1px solid rgba(245,246,225,.22);
+ font-family:'DM Mono',Menlo,monospace;font-weight:500;font-size:12px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:#F5F6E1;white-space:nowrap;box-sizing:border-box}
+#dcbar .r{display:flex;gap:22px;align-items:center}
+#dcbar #dcn{color:rgba(245,246,225,.6)}
+#dcbar #dcn.on{color:#022822;background:#FFB413;padding:7px 10px}
+@media (max-width:620px){#dcbar .l{display:none}#dcbar{justify-content:flex-end}}
+[data-k]{cursor:text;outline:0}
+[data-k]:hover{outline:1px dashed rgba(127,127,127,.75);outline-offset:3px}
+[data-k]:focus{outline:2px solid #FFB413;outline-offset:3px}
+[data-k].dc-ch{box-shadow:-5px 0 0 #FF6B01;background-color:rgba(255,107,1,.12)}
+</style></head>
+<body><div id="dcbar"><span class="l">The invited dads page · Edit&nbsp;view</span><span class="r"><span id="dcn">0&nbsp;edits</span></span></div>
+<header class="hero">
+  <div class="hero-in">
+    <a class="logo" href="https://doty.media" aria-label="Dad of the Year"><img src="/images/logo-canvas.svg" alt="Dad of the Year"></a>
+    <div class="ht">
+      <p class="eyebrow">The Dad Council</p>
+      <h1><span class="nw">You’re in</span> <span class="nw">the <em>crew</em></span></h1>
+      <p class="line">A Dad Council is a crew of five dads in one group text. You trade stories and show up when it counts. Every dad gets a playbook too. Here’s&nbsp;yours.</p>
+      <a class="btn" href="/downloads/DOTY_52-Saturday-Mornings_Playbook.pdf" target="_blank" rel="noopener" data-cta="crew-playbook-top">Open 52 Saturday&nbsp;Mornings</a>
+    </div>
+  </div>
+  <div class="hero-photo"><img src="/images/sat/council-crew.webp" alt="" width="1440" height="807"></div>
+</header>
+<main><section class="sec" id="plan"><div class="wrap"><div class="shd"><p class="eb">The&nbsp;plan</p><h2><span class="nw">What does</span> <span class="nw">the crew <em>do?</em></span></h2></div><div class="plan"><div class="step"><div class="si"><span class="n">01</span><div><h3><span class="nw">One text every Tuesday</span></h3><p>The dad who invited you sends it to the group&nbsp;text.</p></div></div></div><figure class="deck"><figcaption class="lab">Like&nbsp;this</figcaption><div class="ph"><div class="scr"><div class="gh"><div class="avs"><img src="/images/sat/av/d4.webp" alt="" width="38" height="38" decoding="async"><img src="/images/sat/av/d2.webp" alt="" width="38" height="38" decoding="async"><img src="/images/sat/av/d1.webp" alt="" width="38" height="38" decoding="async"><img src="/images/sat/av/d3.webp" alt="" width="38" height="38" decoding="async"></div><b>The Dad Council</b><span>5&nbsp;people</span></div><div class="ts">Tue 8:02 PM</div><div class="mrow"><img class="av" src="/images/sat/av/d4.webp" alt="" width="28" height="28" decoding="async"><div class="m"><i>Smitty</i><img class="pic" src="/images/sat/av/creek.webp" alt="" width="600" height="500" decoding="async"><span>My girl is all about the creek right now. She caught a crawdad Saturday and named it&nbsp;Pinchy.</span><span>What are your kids into right&nbsp;now?</span></div></div><div class="mrow"><img class="av" src="/images/sat/av/d2.webp" alt="" width="28" height="28" decoding="async"><div class="m"><i>Moose</i><span>Dinosaurs. I said one wrong and he corrected&nbsp;me.</span></div></div><div class="m me"><span>My boy found my old baseball cards. I’m not&nbsp;mad.</span></div></div></div></figure><div class="step"><div class="si"><span class="n">02</span><div><h3><span class="nw">One meet a month</span></h3><p>Meet for a workout, a project in somebody’s garage or a fire in the backyard. If you live too far to drive, join on a video&nbsp;call.</p></div></div></div><div class="step"><div class="si"><span class="n">03</span><div><h3><span class="nw">One weekend a year</span></h3><p>The five of you get out of town. Camp, fish, catch a ballgame or rent a cabin for two&nbsp;nights.</p></div></div></div><div class="step"><div class="si"><span class="n">04</span><div><h3><span class="nw">A text on every birthday</span></h3><p>That goes for wives and kids&nbsp;too.</p></div></div></div></div></div></section><section class="sec" id="rules"><div class="wrap"><div class="shd"><p class="eb">The&nbsp;rules</p><h2><span class="nw">Rules of <em>engagement</em></span></h2></div><ol class="rules"><li><span class="n">01</span><p>What’s said in the thread stays in the&nbsp;thread.</p></li><li><span class="n">02</span><p>Answer the Tuesday text. One line&nbsp;counts.</p></li><li><span class="n">03</span><p>When a dad shares something hard, one of us calls him that&nbsp;day.</p></li></ol></div></section><section class="sec last" id="copy"><div class="wrap"><div class="shd"><p class="eb">Your&nbsp;copy</p><h2><span class="nw">52 Saturday Mornings</span> <span class="nw">That Will Live <em>Forever</em></span></h2></div><div class="gift"><div class="gpic"><img src="/images/b52-product.webp" alt="The 52 Saturday Mornings playbook: the cover and two week pages." width="1000" height="800"></div><div class="gtx"><p>It plans every Saturday morning with the kids for a year. Every week tells you what to do and how to&nbsp;prep.</p><p class="do">Pick a morning to do this Saturday. Send the crew a pic when you’re out&nbsp;there.</p><a class="btn" href="/downloads/DOTY_52-Saturday-Mornings_Playbook.pdf" target="_blank" rel="noopener" data-cta="crew-playbook-bottom">Open 52 Saturday&nbsp;Mornings</a></div></div></div></section></main>
+<footer class="sf"><div class="sf-in"><div class="sf-row">
+  <div style="opacity:.4"><img src="/images/logo-dark.png" alt="Dad of the Year" width="140" style="display:block;max-width:100%;height:auto;filter:brightness(0) invert(1)"></div>
+  <div class="sf-links"><span>&copy; 2026 Dad of the Year, LLC.</span><span>All Rights Reserved.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div>
+</div></div><div class="sf-bar"></div></footer>
+<script>
+(function(){
+var KEY='crew-edit-1212';
+var saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+var orig={}, els={}, secOf={};
+function norm(t){return (t||'').replace(/ /g,' ').replace(/[ \t]+/g,' ').replace(/\s*\n\s*/g,'\n').trim()}
+function hasText(el){for(var n=el.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.nodeValue.trim())return true}return false}
+var BLOCK='h1,h2,h3,h4,h5,h6,p,a,figcaption,button,blockquote,label';
+var i=0;
+[].slice.call(document.body.querySelectorAll('*')).forEach(function(el){
+  if(/^(SCRIPT|STYLE|IMG|SVG|BR|NOSCRIPT)$/.test(el.tagName)||el.closest('svg')||el.closest('#dcbar')||el.closest('footer'))return;
+  if(!hasText(el))return;
+  var t=el.closest(BLOCK)||el;
+  if(t.closest('footer')||t.hasAttribute('data-k')||(t.parentElement&&t.parentElement.closest('[data-k]')))return;
+  var k='e'+(('00'+(++i)).slice(-3)); t.setAttribute('data-k',k); t.setAttribute('contenteditable','plaintext-only'); t.setAttribute('spellcheck','false');
+  orig[k]=norm(t.innerText); els[k]=t;
+  var s=t.closest('section[id],header,main'); secOf[k]=s?(s.id||s.tagName.toLowerCase()):'';
+  if(typeof saved[k]==='string'&&norm(saved[k])!==orig[k]){t.innerText=saved[k]}
+});
+var nEl=document.getElementById('dcn');
+function list(){var out=[];Object.keys(els).forEach(function(k){var now=norm(els[k].innerText);var ch=now!==orig[k];els[k].classList.toggle('dc-ch',ch);if(ch)out.push({k:k,sec:secOf[k],was:orig[k],now:now})});return out}
+function refresh(){var l=list();nEl.innerHTML=l.length+'&nbsp;'+(l.length===1?'edit':'edits');nEl.classList.toggle('on',l.length>0);return l}
+function save(){var l=refresh(),o={};l.forEach(function(x){o[x.k]=els[x.k].innerText});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+document.addEventListener('input',save);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&e.target.blur)e.target.blur()});
+// a link is text to edit here, never a way off the page
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a){e.preventDefault()}},true);
+window.__dcEdits=function(){return refresh()};
+window.__dcReset=function(){Object.keys(els).forEach(function(k){if(norm(els[k].innerText)!==orig[k])els[k].innerText=orig[k]});save()};
+refresh();
+})();
+</script></body>
+</html>
