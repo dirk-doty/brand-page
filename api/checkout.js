@@ -48,8 +48,6 @@ export default async function handler(req, res) {
     // The Saturday System: save the card so The Dad Council can be added in one click on /council, then /start (8 Dec 2026).
     p.set('customer_creation', 'always');
     p.set('payment_intent_data[setup_future_usage]', 'off_session');
-    // Our own line above Pay, so the Stripe line about future payments reads right (12 Dec 2026).
-    p.set('custom_text[submit][message]', 'We only charge your card again if you add The Dad Council on the next page.');
     p.set('return_url', 'https://doty.media/council?p=all&' + (rainy ? 'r=1&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
   } else {
     p.set('return_url', 'https://doty.media/thanks?' + (cart === 'both' ? 'p=both&' : cart === 'council' ? 'p=council&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
