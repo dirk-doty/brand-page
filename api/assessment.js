@@ -4,7 +4,7 @@
 // and Kit never emails an unconfirmed subscriber. The API cannot confirm him afterwards. So that
 // integration stays off and this function does the whole job.)
 //
-//   LEAD_SIGNED_UP -> he exists in Kit as an active subscriber
+//   LEAD_SIGNED_UP -> he exists in Kit as an active subscriber, tagged assessment-started
 //   QUIZ_FINISHED  -> score, band, lowest section, results link and date on his record,
 //                     the assessment-taken tag, then the scorecard follow-up sequence (email 1 reads the fields)
 //
@@ -12,6 +12,7 @@
 
 const SEQUENCE = 2958113; // scorecard follow-up
 const TAG = 25434785;     // assessment-taken
+const STARTED_TAG = 27468417; // assessment-started (gave his email, may not finish)
 
 // The three band lines, word for word as locked on 12 Nov 2026.
 function bandFor(pct) {
@@ -93,8 +94,10 @@ export default async function handler(req, res) {
   const finished = event === 'QUIZ_FINISHED' || !!d.total_score;
 
   if (!finished) {
-    // He gave his name and email. Put him on the list as active. No tag, no emails yet.
+    // He gave his name and email. Put him on the list as active and tag him assessment-started,
+    // so a dad who quits before the end is still in the Dad Score group. No emails yet.
     out.subscriber = (await kit('POST', '/subscribers', key, { email_address: email, first_name, state: 'active' })).status;
+    out.tag = (await kit('POST', `/tags/${STARTED_TAG}/subscribers`, key, { email_address: email })).status;
   } else {
     const pct = Math.round(Number(d.total_score && d.total_score.percent));
     const fields = { assessment_date: new Date().toISOString().slice(0, 10) };
