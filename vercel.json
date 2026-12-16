@@ -58,6 +58,10 @@
       "destination": "/d-phone-talk.html"
     },
     {
+      "source": "/dadscore",
+      "destination": "/dadscore.html"
+    },
+    {
       "source": "/your-score",
       "destination": "/your-score.html"
     },

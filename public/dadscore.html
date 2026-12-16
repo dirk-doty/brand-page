@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What&rsquo;s your Dad Score?</title>
+<meta name="description" content="How short is your fuse, how much of you do your kids get, and who&rsquo;s in your corner? Find out in under three minutes.">
+<link rel="icon" type="image/svg+xml" href="/images/mono-pine.svg">
+<meta property="og:title" content="What&rsquo;s your Dad Score?">
+<meta property="og:description" content="How short is your fuse, how much of you do your kids get, and who&rsquo;s in your corner? Find out in under three minutes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doty.media/whatsyourdadscore">
+<meta property="og:image" content="https://doty.media/images/hero-mid.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<!--
+  The Dad Score scorecard (16 Dec 2026), our own in place of ScoreApp.
+  Same questions, same answers, same points, same order (copied from the ScoreApp editor 16 Dec). The list lives in api/_dadscore.js too.
+  Step 1: first name and email -> /api/dadscore step start (Kit assessment-started, Attio Lead). Meta Lead once per browser.
+  Step 2: 12 questions, one at a time, with Back. Progress is kept for a reload.
+  Step 3: /api/dadscore step finish scores it, writes Kit and Attio, and sends him to /your-score with his scores, name and answers.
+-->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#022822;color:#F5F6E1;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.16em}
+[hidden]{display:none!important}
+
+/* Step 1: the way in. Photo on one side, words and form on the other. Nothing over the people. */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh;min-height:100svh}
+.photo{position:relative;overflow:hidden;background:#022822}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 50%}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,40,34,0) 70%,rgba(2,40,34,.55) 100%)}
+.side{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,88px) clamp(24px,5.5vw,88px)}
+.logo{display:block;height:34px;width:auto;margin-bottom:clamp(36px,6vh,64px);align-self:flex-start}
+h1{margin:0;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(38px,4.4vw,64px);line-height:1.08}
+h1 em{display:block;color:#FFB413;font-style:italic;white-space:nowrap}
+.sub{margin:22px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:rgba(245,246,225,.9);max-width:520px}
+.time{margin:12px 0 0;font-size:17px;line-height:1.5;color:#F5F6E1;font-weight:600}
+.card{margin-top:clamp(28px,4vh,40px);background:#F5F6E1;color:#022822;padding:clamp(22px,2.4vw,32px);max-width:520px;box-shadow:12px 12px 0 #FFB413}
+.card h2{margin:0 0 16px;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:19px;line-height:1.35}
+.field{display:block;margin:0 0 12px}
+.field input{width:100%;height:56px;padding:0 16px;border:2px solid #022822;border-radius:0;background:#fff;color:#022822;font:500 16px 'DM Mono',ui-monospace,monospace;-webkit-appearance:none;appearance:none}
+.field input::placeholder{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(2,40,34,.62);opacity:1}
+.field input:focus{outline:3px solid #FFB413;outline-offset:0}
+.field.bad input{border-color:#B03A0B}
+.go{display:block;width:100%;min-height:58px;margin-top:4px;border:0;border-radius:0;background:#FF6B01;color:#fff;font:500 15px/1.3 'DM Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:16px 18px;transition:background .15s}
+.go:hover{background:#B03A0B}
+.go[disabled]{opacity:.7;cursor:default}
+.err{min-height:0;margin:10px 0 0;font-size:15px;line-height:1.45;color:#B03A0B}
+.err:empty{display:none}
+.fine{margin:14px 0 0;text-align:center}
+.fine a{font:500 12px 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#022822}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Step 2: the questions */
+.quiz{min-height:100vh;min-height:100svh;background:#F5F6E1;color:#022822;display:flex;flex-direction:column}
+.qtop{background:#022822;padding:16px clamp(16px,5vw,48px)}
+.qtop img{display:block;height:30px;width:auto}
+.bar{height:6px;background:rgba(2,40,34,.14)}
+.bar i{display:block;height:100%;width:0;background:#FFB413;transition:width .35s ease}
+.qwrap{flex:1;width:100%;max-width:760px;margin:0 auto;padding:clamp(22px,4vh,44px) clamp(16px,5vw,40px) 48px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(18px,3vh,30px)}
+.back{background:none;border:0;padding:8px 0;color:#022822;font:500 13px 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.back[disabled]{visibility:hidden}
+.count{font:500 12px 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(2,40,34,.7);white-space:nowrap}
+.sec{font:500 12px 'DM Mono',ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:#006C4C;margin:0 0 10px}
+.q{margin:0 0 clamp(20px,3vh,30px);font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(25px,3.4vw,34px);line-height:1.25;text-wrap:balance}
+.ans{display:grid;gap:12px}
+.a{display:block;width:100%;text-align:left;background:#fff;border:2px solid #022822;border-radius:0;color:#022822;font:500 17px/1.45 Inter,system-ui,sans-serif;padding:18px 20px;cursor:pointer;transition:background .12s,border-color .12s}
+.a:hover{background:#FFF1CF}
+.a.on{background:#BFF3D3;border-color:#006C4C}
+.a:focus-visible{outline:3px solid #FFB413;outline-offset:2px}
+.busy{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:48px 24px;text-align:center}
+.busy p{margin:0;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(24px,3vw,30px)}
+.dots{display:flex;gap:8px}.dots i{width:10px;height:10px;background:#FFB413;animation:d 1s infinite ease-in-out}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes d{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+/* footer, as on the home page */
+.sf{background:#0D3B2E}.sf-in{max-width:1280px;margin:0 auto;padding:36px 24px 32px}
+.sf-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px}
+.sf-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.sf-links span,.sf-links a{font-size:12px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;transition:color .15s}
+.sf-links a:hover{color:#fff}.sf-bar{height:6px;background:#E07820}
+@media (min-width:768px){.sf-in{padding:40px 64px 40px}.sf-row{flex-direction:row;align-items:center}.sf-links{flex-direction:row;align-items:center;gap:32px}}
+
+@media (max-width:899px){
+  .intro{grid-template-columns:1fr;min-height:0}
+  .photo{height:clamp(240px,46vw,380px)}
+  .photo img{object-position:34% 46%}
+  .photo::after{background:linear-gradient(180deg,rgba(2,40,34,0) 62%,#022822 100%)}
+  .side{padding:6px 20px 44px}
+  .logo{position:absolute;top:18px;left:20px;margin:0;height:30px}
+  .intro{position:relative}
+  .card{box-shadow:8px 8px 0 #FFB413;margin-right:8px}
+}
+@media (max-width:380px){h1{font-size:34px}}
+</style>
+<script src="/ph.js" defer></script>
+<script src="/px.js" defer></script>
+</head>
+<body>
+
+<section class="intro" id="intro">
+  <div class="photo"><img src="/images/hero-mid.webp" width="1600" height="897" alt="A dad walks along a creek with his two kids"></div>
+  <div class="side">
+    <img class="logo" src="/images/logo-canvas.svg" alt="Dad of the Year" width="150" height="34">
+    <h1>What&rsquo;s your <em>Dad Score?</em></h1>
+    <p class="sub">How short is your fuse, how much of you do your kids get, and who&rsquo;s in your corner?</p>
+    <p class="time">Find out in under three minutes.</p>
+    <form class="card" id="form" novalidate>
+      <h2>Where should we send your Dad Score?</h2>
+      <label class="field" id="fName"><input id="name" name="first_name" type="text" autocomplete="given-name" autocapitalize="words" placeholder="First name" aria-label="First name" required maxlength="40"></label>
+      <label class="field" id="fEmail"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Email" aria-label="Email" required maxlength="190"></label>
+      <div class="hp" aria-hidden="true"><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="go" id="start" type="submit">Take the free scorecard</button>
+      <p class="err" id="err" role="alert"></p>
+      <p class="fine"><a href="/privacy">Privacy policy</a></p>
+    </form>
+  </div>
+</section>
+
+<section class="quiz" id="quiz" hidden>
+  <div class="qtop"><img src="/images/logo-canvas.svg" alt="Dad of the Year" width="132" height="30"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="qwrap" id="qwrap">
+    <div class="qhead"><button class="back" id="back" type="button">&larr; Back</button><span class="count" id="count"></span></div>
+    <p class="sec" id="sec"></p>
+    <h1 class="q" id="q" tabindex="-1"></h1>
+    <div class="ans" id="ans"></div>
+  </div>
+  <div class="busy" id="busy" hidden><div class="dots"><i></i><i></i><i></i></div><p>Adding up your score</p></div>
+</section>
+
+<footer class="sf" id="foot"><div class="sf-in"><div class="sf-row">
+  <div style="opacity:.4"><img src="/images/logo-dark.png" alt="Dad of the Year" width="140" style="display:block;max-width:100%;height:auto;filter:brightness(0) invert(1)"></div>
+  <div class="sf-links"><span>&copy; 2026 Dad of the Year, LLC.</span><span>All Rights Reserved.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div>
+</div></div><div class="sf-bar"></div></footer>
+
+<script>
+(function () {
+  /* Same list as api/_dadscore.js. Each answer scores its place: 0, 1, 2, 3. */
+  var S = { f: 'Your fuse', m: 'Your time', c: 'Your corner' };
+  var Q = [
+    ['f', "You tell them the tablet’s done for the day. What usually happens?", ["It turns into a fight, I end up yelling, and we’re both upset.", "They melt down, I give in within five minutes.", "They’re initially upset, but I hold the line and stay calm.", "We stop at the end of the show, same time every night. Most nights it goes fine."]],
+    ['f', "You’re running late and nobody’s ready. What usually happens?", ["I get overwhelmed and yell. We’re late anyway.", "I give up and do it all myself, and we leave frustrated.", "I stay calm and give clear steps.", "We set up the night before and I allow extra time. Leaving late is rare."]],
+    ['f', "You’ve had a rough day and you walk through the door. What usually happens?", ["I’m very tense, and I snap at the first noise.", "I’m drained. I check out on my phone and miss the first hour.", "I take a few minutes in the car to shake it off, then I walk in.", "I leave work at the door. I walk in happy to see them with a big smile."]],
+    ['f', "When you do lose it, what happens next?", ["I stay mad. The house is tense all night.", "I cool off and we move on, but we never talk about it.", "I feel bad about it and say sorry later.", "I go back once things are calm, own it, and give them a hug."]],
+    ['m', "Who plans the things you do with your kids?", ["Nobody. We wing it, and most weekends slip by.", "Mostly their mom.", "Mom and I both contribute. We have fun.", "I block off a dedicated time every week for a special adventure. They can’t wait!"]],
+    ['m', "On a normal weekend, how much of it is outside with the kids?", ["Not much. We’re mostly inside, and the screens are on.", "An hour or two, if the weather’s good.", "A good outing. A park, a trail, the yard.", "Most of both days. They come home dirty and worn out. They love it!"]],
+    ['m', "When did you last take the kids on a trip, even a weekend away?", ["I can’t remember. We keep saying we will.", "Once a year, if work allows.", "A few times a year. A weekend at the lake counts.", "We’ve got two on the calendar now. They ask about them every day!"]],
+    ['m', "At dinner time, where are the screens?", ["Everyone’s glued to a screen, including me.", "My phone is out for work. I tell them to put theirs away.", "Put away most nights, and we talk.", "Phones stay in the other room and the TV is off. Dinner is our family time, and we laugh and connect."]],
+    ['c', "Do you have hobbies you share with your kids?", ["No. I don’t have time for hobbies.", "A little. I sit with them and watch their favorite show.", "Yes. We have our favorite hiking trail we do often.", "We build Legos, we barbecue, and go fishing every Saturday morning. I love passing on my interests!"]],
+    ['c', "Is there another dad you’d text on a bad night?", ["No. I wish there was.", "There’s one, but we rarely talk.", "Yes. We’re close. It helps us not feel alone as dads.", "We have a group chat. We check on each other three or four times a week. We get the kids together too."]],
+    ['c', "When your partner is stressed, do you step in before she asks?", ["Rarely. It causes tension.", "Sometimes, if I notice.", "Most of the time. I take the kids. She gets a break.", "I’m three steps ahead. She knows I’ve got her back."]],
+    ['c', "When another dad is struggling, do you offer to help?", ["I miss it. I’m so slammed.", "I notice, but I don’t say anything.", "I check in. A text or a call.", "I show up. We talk it out, or I take his kids for an afternoon."]]
+  ];
+
+  var KEY = 'doty-dadscore';
+  var st = { name: '', email: '', i: 0, a: [] };
+  try { var saved = JSON.parse(sessionStorage.getItem(KEY)); if (saved && saved.email) st = saved; } catch (e) {}
+  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function ph(ev, props) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(ev, props || {}); } catch (e) {} }
+  function fb(ev, key) {
+    try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
+    var n = 0; (function go() { if (window.fbq) window.fbq('track', ev); else if (n++ < 25) setTimeout(go, 200); })();
+  }
+  function post(body) {
+    return fetch('/api/dadscore', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); });
+  }
+
+  var intro = document.getElementById('intro'), quiz = document.getElementById('quiz'), foot = document.getElementById('foot');
+  var form = document.getElementById('form'), nameEl = document.getElementById('name'), emailEl = document.getElementById('email');
+  var err = document.getElementById('err'), btn = document.getElementById('start');
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = nameEl.value.trim(), email = emailEl.value.trim();
+    var okName = name.length > 0, okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    document.getElementById('fName').classList.toggle('bad', !okName);
+    document.getElementById('fEmail').classList.toggle('bad', !okEmail);
+    if (!okName || !okEmail) { err.textContent = !okName ? 'Add your first name.' : 'Check your email. We send your score there.'; return; }
+    err.textContent = '';
+    st = { name: name, email: email, i: 0, a: [] }; save();
+    post({ step: 'start', first_name: name, email: email, website: document.getElementById('website').value }).catch(function () {});
+    fb('Lead', 'doty_fb_lead');
+    ph('scorecard started');
+    show();
+  });
+
+  var bar = document.getElementById('bar'), count = document.getElementById('count'), sec = document.getElementById('sec');
+  var qEl = document.getElementById('q'), ans = document.getElementById('ans'), back = document.getElementById('back');
+
+  function show() {
+    intro.hidden = true; foot.hidden = true; quiz.hidden = false;
+    var i = st.i, item = Q[i];
+    bar.style.width = (i / Q.length * 100) + '%';
+    count.textContent = 'Question ' + (i + 1) + ' of ' + Q.length;
+    sec.textContent = S[item[0]];
+    qEl.textContent = item[1];
+    back.disabled = i === 0;
+    ans.innerHTML = '';
+    item[2].forEach(function (t, k) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'a' + (st.a[i] === k ? ' on' : ''); b.textContent = t;
+      b.addEventListener('click', function () { pick(k, b); });
+      ans.appendChild(b);
+    });
+    window.scrollTo(0, 0);
+    try { qEl.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  var locked = false;
+  function pick(k, b) {
+    if (locked) return; locked = true;
+    var all = ans.querySelectorAll('.a'); for (var j = 0; j < all.length; j++) all[j].classList.remove('on');
+    b.classList.add('on');
+    st.a[st.i] = k; save();
+    setTimeout(function () {
+      locked = false;
+      if (st.i < Q.length - 1) { st.i++; save(); show(); }
+      else finish();
+    }, 260);
+  }
+  back.addEventListener('click', function () { if (st.i > 0) { st.i--; save(); show(); } });
+
+  function local() {
+    var sum = { f: 0, m: 0, c: 0 };
+    Q.forEach(function (q, i) { sum[q[0]] += st.a[i]; });
+    var p = function (x, m) { return Math.round(x / m * 100); };
+    var u = new URLSearchParams({ t: p(sum.f + sum.m + sum.c, 36), f: p(sum.f, 12), m: p(sum.m, 12), c: p(sum.c, 12), a: st.a.join(''), n: st.name });
+    return '/your-score?' + u.toString();
+  }
+  function finish() {
+    bar.style.width = '100%';
+    document.getElementById('qwrap').hidden = true; document.getElementById('busy').hidden = false;
+    ph('scorecard answered');
+    var body = { step: 'finish', first_name: st.name, email: st.email, answers: st.a };
+    var go = function (url) { try { sessionStorage.removeItem(KEY); } catch (e) {} location.href = url; };
+    post(body).then(function (r) { go(r && r.url ? r.url.replace('https://doty.media', '') : local()); })
+      .catch(function () { setTimeout(function () { post(body).then(function (r) { go(r && r.url ? r.url.replace('https://doty.media', '') : local()); }).catch(function () { go(local()); }); }, 1200); });
+  }
+
+  /* A reload keeps his place. */
+  if (st.email && st.a.length < Q.length) show();
+})();
+</script>
+</body>
+</html>

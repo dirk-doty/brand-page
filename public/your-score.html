@@ -205,6 +205,11 @@ body{margin:0;background:#F5F6E1;color:#022822;font-family:Inter,system-ui,sans-
 .no-score .ring,.no-score .secs,.no-score .rec,.no-score .has{display:none}
 .no-score .hero-in{grid-template-columns:1fr}
 
+.told{margin:14px 0 0;max-width:600px;display:flex;flex-direction:column;gap:6px}
+.told-l{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#FFB413}
+.told-q{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;color:#F5F6E1}
+@media (max-width:820px){.told-q{font-size:17px}}
+.no-score .told{display:none!important}
 /* footer, as on the home page */
 .sf{background:#0D3B2E}.sf-in{max-width:1280px;margin:0 auto;padding:36px 24px 32px}
 .sf-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px}
@@ -352,7 +357,7 @@ html:not(.offer-b) .ob{display:none!important}
 <div id="pg">
 
 <section class="hero" id="hero"><img class="hero-bg" id="heroBg" alt="" aria-hidden="true"><div class="wrap">
-  <div class="hero-top"><img src="/images/logo-canvas.svg" alt="Dad of the Year"><span class="chip">Your Dad Score</span></div>
+  <div class="hero-top"><img src="/images/logo-canvas.svg" alt="Dad of the Year"><span class="chip" id="chip">Your Dad Score</span></div>
   <div class="hero-in fold">
   <div class="fl">
     <div class="srow"><div class="ring" aria-hidden="true">
@@ -377,6 +382,7 @@ html:not(.offer-b) .ob{display:none!important}
   </div>
     </div>
     <p class="first">Work on this first: <em id="low"></em></p>
+    <p class="told" id="told" hidden><span class="told-l">You told us</span><span class="told-q" id="toldq"></span></p>
     <p class="bridge" id="bridge"></p>
     <p class="first rec2 oa">We recommend: <em>Dad Shift</em></p><p class="first rec2 ob">We recommend: <em>52 Saturday Mornings</em></p><img class="oshot2 ob" src="/images/b52-product.webp" width="1000" height="800" decoding="async" alt="The 52 Saturday Mornings playbook: the cover and two week sheets">
   </div>
@@ -479,7 +485,7 @@ html:not(.offer-b) .ob{display:none!important}
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   /* His scores arrive in the address. Keep them for a reload, then clear them from the address bar. */
-  var q = new URLSearchParams(location.search), sc = { t: num(q.get('t')), f: num(q.get('f')), m: num(q.get('m')), c: num(q.get('c')) };
+  var q = new URLSearchParams(location.search), sc = { t: num(q.get('t')), f: num(q.get('f')), m: num(q.get('m')), c: num(q.get('c')), n: (q.get('n') || '').replace(/[<>]/g, '').trim().slice(0, 40), a: /^[0-3]{12}$/.test(q.get('a') || '') ? q.get('a') : '' };
   var fresh = sc.t != null || sc.f != null;
   if (fresh) { try { sessionStorage.setItem('doty-score', JSON.stringify(sc)); history.replaceState(null, '', location.pathname); } catch (e) {} }
   else { try { sc = JSON.parse(sessionStorage.getItem('doty-score')) || sc; } catch (e) {} }
@@ -532,6 +538,28 @@ html:not(.offer-b) .ob{display:none!important}
     if (low) lowEl.textContent = names[low] + '.'; else lowEl.parentNode.textContent = 'Work on this first';
     var BR = {"f": "Your kids test your fuse in the same moments every week: screens off, sibling fights, the fifth time you\u2019ve asked. Dad Shift tells you what to do in those moments, before you yell.", "m": "Start with the time you already have. One blowup at dinner can ruin the whole evening. Dad Shift tells you what to do in that moment, before you yell. Every order also comes with 52 Saturday Mornings That Will Live Forever, a plan for one morning a week with them.", "c": "A bad day is harder without a dad to text. Dad Shift tells you what to do when you bring a bad day home, before you yell. Built by dads. Dad Shift comes from thousands of real life experiences in the home and guidance from top experts."};
     if (low && BR[low]) document.getElementById('bridge').textContent = BR[low];
+    /* Our own scorecard (16 Dec 2026) passes his first name (n) and his 12 answers (a, each 0 to 3).
+       His name goes on the chip. Under "Work on this first" we show his own answer to the weakest question in that section. */
+    if (sc.n) document.getElementById('chip').textContent = sc.n + '\u2019s Dad Score';
+    var ANS = [
+      ["It turns into a fight, I end up yelling, and we\u2019re both upset.", "They melt down, I give in within five minutes."],
+      ["I get overwhelmed and yell. We\u2019re late anyway.", "I give up and do it all myself, and we leave frustrated."],
+      ["I\u2019m very tense, and I snap at the first noise.", "I\u2019m drained. I check out on my phone and miss the first hour."],
+      ["I stay mad. The house is tense all night.", "I cool off and we move on, but we never talk about it."],
+      ["Nobody. We wing it, and most weekends slip by.", "Mostly their mom."],
+      ["Not much. We\u2019re mostly inside, and the screens are on.", "An hour or two, if the weather\u2019s good."],
+      ["I can\u2019t remember. We keep saying we will.", "Once a year, if work allows."],
+      ["Everyone\u2019s glued to a screen, including me.", "My phone is out for work. I tell them to put theirs away."],
+      ["No. I don\u2019t have time for hobbies.", "A little. I sit with them and watch their favorite show."],
+      ["No. I wish there was.", "There\u2019s one, but we rarely talk."],
+      ["Rarely. It causes tension.", "Sometimes, if I notice."],
+      ["I miss it. I\u2019m so slammed.", "I notice, but I don\u2019t say anything."]
+    ];
+    if (sc.a && low) {
+      var start = { f: 0, m: 4, c: 8 }[low], best = -1;
+      for (var qi = start; qi < start + 4; qi++) { var pv = +sc.a.charAt(qi); if (pv <= 1 && (best < 0 || pv < +sc.a.charAt(best))) best = qi; }
+      if (best >= 0) { document.getElementById('toldq').textContent = '\u201C' + ANS[best][+sc.a.charAt(best)] + '\u201D'; document.getElementById('told').hidden = false; }
+    }
     /* The offer headline follows the section he should work on first (Dirk, 30 Nov). */
     var OH = {"f": ["Catch yourself ", "before you yell", "."], "m": ["Keep one blowup from costing you ", "the whole evening", "."], "c": ["Leave the bad day ", "at the door", "."]};
     var oh = document.getElementById('oh');
