@@ -49,6 +49,14 @@ export default async function handler(req, res) {
     p.set('customer_creation', 'always');
     p.set('payment_intent_data[setup_future_usage]', 'off_session');
     p.set('return_url', 'https://doty.media/council?p=all&' + (rainy ? 'r=1&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
+    // Checkout recovery (15 Dec 2026, Max Sturtevant's four email flow). Stripe shows US buyers a box to opt in to our emails.
+    // If he types his email, ticks the box and doesn't pay, the session expires after an hour and Stripe sends
+    // checkout.session.expired with a recovery link that reopens his order. api/stripe-webhook.js hands it to Kit.
+    // An hour, not the 30 minute minimum: the form opens when he scrolls near the offer, so the clock starts before he types.
+    p.set('consent_collection[promotions]', 'auto');
+    p.set('after_expiration[recovery][enabled]', 'true');
+    p.set('after_expiration[recovery][allow_promotion_codes]', 'false');
+    p.set('expires_at', String(Math.floor(Date.now() / 1000) + 60 * 60));
   } else {
     p.set('return_url', 'https://doty.media/thanks?' + (cart === 'both' ? 'p=both&' : cart === 'council' ? 'p=council&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
   }

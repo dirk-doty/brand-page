@@ -352,7 +352,7 @@ h2{font-size:clamp(24px,7vw,30px)}
   var oname = document.getElementById('oname'), oprice = document.getElementById('oprice');
   var paybox = document.getElementById('paybox'), ocard = document.getElementById('buy');
   var PK = 'pk_live_51QbpzxRSkOmNEmox1rTmAqyBXmlkitOB95mKoYkFklYOS7EmQCvVQpTShwI9wlU6jiPQNBGrKZu6hPtSkpgwlAct003qsPQO4q';
-  var payOn = false, busy = false, co = null, stripeObj = null, icSent = false;
+  var payOn = false, busy = false, co = null, stripeObj = null, icSent = false, mountedAt = 0;
   function cname() { return bump2.checked ? '52 Saturday Mornings with bonuses and The Rainy Day' : '52 Saturday Mornings with bonuses'; }
   function offer() {
     var rainy = bump2.checked;
@@ -381,7 +381,7 @@ h2{font-size:clamp(24px,7vw,30px)}
       } });
     }).then(function (c) {
       co = c; paybox.hidden = false; go.classList.add('is-off');
-      c.mount('#pay'); payOn = true; busy = false;
+      c.mount('#pay'); payOn = true; busy = false; mountedAt = Date.now();
       if (bump2.checked !== want) mountPay();
     }).catch(function () { busy = false; payOn = false; paybox.hidden = true; go.classList.remove('is-off'); });
   }
@@ -399,6 +399,8 @@ h2{font-size:clamp(24px,7vw,30px)}
   window.addEventListener('blur', function () { setTimeout(icCheck, 0); });
   icT = setInterval(function () { if (icSent || ++icN > 1300) { clearInterval(icT); return; } icCheck(); }, 700);
   bump2.addEventListener('change', offer); offer();
+  /* Each card form lasts an hour (checkout recovery, 15 Dec 2026). If he comes back to this tab after 50 minutes, open a fresh one. */
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && payOn && mountedAt && Date.now() - mountedAt > 50 * 60 * 1000) mountPay(); });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); mountPay(); } }, { rootMargin: '900px 0px' });
     io.observe(ocard);

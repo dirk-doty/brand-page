@@ -1,5 +1,5 @@
 // Vercel serverless function: POST /api/stripe-webhook
-// Stripe sends checkout.session.completed here. We treat the event as a hint only:
+// Stripe sends checkout.session.completed (and, for checkout recovery, checkout.session.expired) here. We treat the event as a hint only:
 // we re-fetch the session from Stripe with our own key, so a forged post can't do anything.
 // Then: create or find the buyer in Kit, tag by product, and start the Dad Shift welcome sequence.
 // Needs in Vercel env: STRIPE_KEY (restricted key, read Checkout Sessions) and KIT_API_KEY.
@@ -25,6 +25,49 @@ const RAINY_SEQUENCE = 3007737; // The Rainy Day delivery email (9 Dec 2026)
 const SYSTEM_SEQUENCE = 3000512; // The Saturday System welcome, for the 52 offer with Dad Shift and The Phone Talk (4 Dec 2026). Its email must be published in Kit before this goes live.
 const PLAYBOOK_SEQUENCE = 2991521; // 52 Saturday Mornings welcome, for a dad who bought only the playbook
 
+// Checkout recovery (15 Dec 2026). An expired Saturday System checkout with an email, a US opt in and a recovery link
+// gets the Recovery link field, then the checkout-abandoned tag. The tag starts the Kit automation that sends the four
+// recovery emails and stops as soon as he has the 52-saturdays-buyer tag.
+const ABANDON_TAG = 27430876; // checkout-abandoned
+const BUYER_TAG = 26601154; // 52-saturdays-buyer
+
+async function kitGet(path, key) {
+  const r = await fetch(`https://api.kit.com/v4${path}`, { headers: { 'X-Kit-Api-Key': key } });
+  let j = null;
+  try { j = await r.json(); } catch (e) {}
+  return { ok: r.ok, status: r.status, json: j };
+}
+
+async function recover(id, stripeKey, kitKey, res) {
+  const sr = await fetch(`https://api.stripe.com/v1/checkout/sessions/${id}?expand[]=line_items`, {
+    headers: { Authorization: `Bearer ${stripeKey}` },
+  });
+  if (!sr.ok) return res.status(200).json({ skipped: 'stripe', status: sr.status });
+  const s = await sr.json();
+  if (s.status !== 'expired') return res.status(200).json({ skipped: 'not-expired' });
+  const url = s.after_expiration?.recovery?.url;
+  const email = s.customer_details?.email || s.customer_email;
+  if (!url || !email) return res.status(200).json({ skipped: 'no-email-or-link' });
+  if (s.consent?.promotions !== 'opt_in') return res.status(200).json({ skipped: 'no-consent' });
+  const items = (s.line_items?.data || []).map((li) => PRICES[li.price?.id]);
+  if (!items.includes('all')) return res.status(200).json({ skipped: 'not-saturday-system' });
+
+  // Already a buyer, or already in the recovery emails: only refresh his link, never start the emails again.
+  const found = await kitGet(`/subscribers?email_address=${encodeURIComponent(email)}`, kitKey);
+  const existing = found.json?.subscribers?.[0];
+  let tags = [];
+  if (existing) {
+    const t = await kitGet(`/subscribers/${existing.id}/tags?per_page=100`, kitKey);
+    tags = (t.json?.tags || []).map((x) => x.id);
+    if (tags.includes(BUYER_TAG)) return res.status(200).json({ skipped: 'already-bought' });
+  }
+  const name = (s.customer_details?.name || '').split(' ')[0] || undefined;
+  const sub = await kit('/subscribers', kitKey, { email_address: email, first_name: name, state: 'active', fields: { recovery_link: url } });
+  if (tags.includes(ABANDON_TAG)) return res.status(200).json({ recovery: 'link-updated', subscriber: sub.status });
+  const tg = await kit(`/tags/${ABANDON_TAG}/subscribers`, kitKey, { email_address: email });
+  return res.status(200).json({ recovery: 'started', subscriber: sub.status, tag: tg.status });
+}
+
 async function kit(path, key, body) {
   const r = await fetch(`https://api.kit.com/v4${path}`, {
     method: 'POST',
@@ -45,9 +88,10 @@ export default async function handler(req, res) {
 
   let event = req.body;
   if (typeof event === 'string') { try { event = JSON.parse(event); } catch (e) { return res.status(400).end(); } }
-  if (!event || event.type !== 'checkout.session.completed') return res.status(200).json({ ignored: true });
+  if (!event || (event.type !== 'checkout.session.completed' && event.type !== 'checkout.session.expired')) return res.status(200).json({ ignored: true });
   const id = String(event.data?.object?.id || '');
   if (!/^cs_[A-Za-z0-9_]+$/.test(id)) return res.status(400).end();
+  if (event.type === 'checkout.session.expired') return recover(id, stripeKey, kitKey, res);
 
   // Truth comes from Stripe, not from the post.
   const sr = await fetch(`https://api.stripe.com/v1/checkout/sessions/${id}?expand[]=line_items`, {
