@@ -53,7 +53,7 @@ async function readBody(req) {
 async function toAttio(key, { email, first_name, values }) {
   const out = {};
   const name = first_name ? [{ first_name, last_name: '', full_name: first_name }] : undefined;
-  const person = await attio(key, 'PUT', '/objects/people/records?matching_attribute=email_addresses', {
+  const person = await attio(key, 'PUT', '/objects/people/records?matching_attribute=email_addresses&multiselect_values=add', {
     data: { values: name ? { email_addresses: [email], name } : { email_addresses: [email] } },
   });
   out.person = person.status;
