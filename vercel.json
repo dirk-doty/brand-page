@@ -1,16 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/assessment",
-      "destination": "https://dirk-fvqi8bgi.scoreapp.com",
-      "permanent": false
-    },
-    {
-      "source": "/whatsyourdadscore",
-      "destination": "https://dirk-fvqi8bgi.scoreapp.com",
-      "permanent": false
-    },
-    {
       "source": "/share",
       "destination": "/your-score?go=share",
       "permanent": false
@@ -59,6 +49,14 @@
     },
     {
       "source": "/dadscore",
+      "destination": "/dadscore.html"
+    },
+    {
+      "source": "/whatsyourdadscore",
+      "destination": "/dadscore.html"
+    },
+    {
+      "source": "/assessment",
       "destination": "/dadscore.html"
     },
     {
