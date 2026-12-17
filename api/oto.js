@@ -7,8 +7,11 @@
 
 import { OURS, userData, sendEvent } from './_meta.js';
 
-const PRICE_CENTS = 3900;
-const COUNCIL_TAG = 26905653;
+// Two one click offers after checkout (17 Dec 2026): The Dad Council, then the DOTY Summit founding year.
+const OFFERS = {
+  council: { cents: 3900, tag: 26905653, sku: 'dad-council', name: 'The Dad Council', key: 'oto-council-', event: 'purchase_council_', url: 'https://doty.media/council' },
+  summit: { cents: 19700, tag: 27516288, sku: 'summit-founding-2027', name: 'DOTY Summit founding year', key: 'oto-summit-', event: 'purchase_summit_', url: 'https://doty.media/summit' },
+};
 const SITES = ['https://doty.media', 'https://www.doty.media'];
 const MAX_AGE_S = 2 * 60 * 60; // the offer only works within two hours of the order
 
@@ -34,6 +37,9 @@ export default async function handler(req, res) {
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   const sid = body && body.session_id;
+  const which = (body && body.offer) || 'council';
+  const O = Object.prototype.hasOwnProperty.call(OFFERS, which) ? OFFERS[which] : null;
+  if (!O) return res.status(400).json({ error: 'bad-offer' });
   if (!sid || !/^cs_[A-Za-z0-9_]+$/.test(sid)) return res.status(400).json({ error: 'bad-session' });
 
   const s = await stripe(`/checkout/sessions/${sid}?expand[]=payment_intent`, key);
@@ -48,30 +54,30 @@ export default async function handler(req, res) {
   if (!customer || !pm) return res.status(409).json({ error: 'no-saved-card', email: em0 });
 
   const p = new URLSearchParams();
-  p.set('amount', String(PRICE_CENTS));
+  p.set('amount', String(O.cents));
   p.set('currency', 'usd');
   p.set('customer', typeof customer === 'string' ? customer : customer.id);
   p.set('payment_method', typeof pm === 'string' ? pm : pm.id);
   p.set('off_session', 'true');
   p.set('confirm', 'true');
-  p.set('description', 'The Dad Council');
-  p.set('metadata[doty_sku]', 'dad-council');
+  p.set('description', O.name);
+  p.set('metadata[doty_sku]', O.sku);
   p.set('metadata[from_session]', sid);
   const email = (cs.customer_details && cs.customer_details.email) || '';
   if (email) p.set('receipt_email', email);
 
-  const c = await stripe('/payment_intents', key, { method: 'POST', body: p.toString(), headers: { 'Idempotency-Key': 'oto-council-' + sid } });
+  const c = await stripe('/payment_intents', key, { method: 'POST', body: p.toString(), headers: { 'Idempotency-Key': O.key + sid } });
   if (!c.ok || !c.j || c.j.status !== 'succeeded') {
     const e = c.j && c.j.error ? c.j.error : {};
     console.error('oto charge failed', c.status, e.type || null, e.code || null);
     return res.status(402).json({ error: 'charge', code: e.code || null, decline: e.decline_code || null, email: em0 });
   }
 
-  // Tag the buyer in Kit so the Dad Council emails reach him.
+  // Tag the buyer in Kit so that offer's emails reach him.
   const kitKey = process.env.KIT_API_KEY;
   if (kitKey && email) {
     try {
-      await fetch(`https://api.kit.com/v4/tags/${COUNCIL_TAG}/subscribers`, {
+      await fetch(`https://api.kit.com/v4/tags/${O.tag}/subscribers`, {
         method: 'POST',
         headers: { 'X-Kit-Api-Key': kitKey, 'Content-Type': 'application/json' },
         body: JSON.stringify({ email_address: email }),
@@ -83,11 +89,11 @@ export default async function handler(req, res) {
   await sendEvent({
     event_name: 'Purchase',
     event_time: Math.floor(Date.now() / 1000),
-    event_id: 'purchase_council_' + sid,
+    event_id: O.event + sid,
     action_source: 'website',
-    event_source_url: 'https://doty.media/council',
+    event_source_url: O.url,
     user_data: userData(cs),
-    custom_data: { currency: 'USD', value: PRICE_CENTS / 100, content_name: 'The Dad Council', order_id: c.j.id },
+    custom_data: { currency: 'USD', value: O.cents / 100, content_name: O.name, order_id: c.j.id },
   }, { test: OURS(email) });
   return res.status(200).json({ ok: true, payment_intent: c.j.id });
 }
