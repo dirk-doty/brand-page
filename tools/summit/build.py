@@ -4,22 +4,31 @@ REPO = sys.argv[1]
 CH = [
  ("2027-01-09","Ten Minutes Each","Every day you spend ten minutes alone with each kid, and they pick what you do."),
  ("2027-02-06","Phone Down","From dinner to bedtime your phone stays in a drawer."),
- ("2027-03-06","Teach Them Tools","Every day you show them one real job with a real tool, a hammer one day and a tire gauge the next."),
- ("2027-04-03","Out the Door","Every day you get them outside for twenty minutes before dinner, rain or sun."),
- ("2027-05-01","Move Together","Every day you and the kids do one hard thing with your bodies. Push ups, a race to the corner or a hill."),
- ("2027-05-29","Build One Thing","You pick one thing to build with them and work on it a little every day until it's done."),
- ("2027-06-26","Call the Guys","Every day you call or text one man who matters to you, and the kids help you pick who."),
- ("2027-07-24","Fire and Stars","Every day ends outside with them, at a fire, on a flashlight walk or looking up at the stars."),
- ("2027-08-21","Walk and Talk","Every day you take one kid on a short walk, just the two of you. You ask one question and listen."),
- ("2027-09-18","Feed the Family","Every day you and the kids make one part of a meal together, and they do the real work."),
- ("2027-10-16","Lend a Hand","Every day you and the kids do one job for someone outside your house. Rake a yard, carry groceries or fix a gate."),
- ("2027-11-13","Say Thanks","Every day you and the kids thank one person, out loud or with a note they write."),
+ ("2027-03-06","Teach Them Tools","Every day you show them one real job with a real tool, and they do it."),
+ ("2027-04-03","Outside Before Dinner","Every day you get them outside for twenty minutes before dinner, rain or sun."),
+ ("2027-05-01","Move Together","Every day you and the kids do one hard physical thing together."),
+ ("2027-05-29","Build One Thing","You build one thing with them, a little every day, until it's done."),
+ ("2027-06-26","Call the Guys","Every day you and the kids pick one man who matters to you and call him."),
+ ("2027-07-24","Fire and Stars","Every day ends outside with them, at sunset, around a fire or under the stars."),
+ ("2027-08-21","Walk and Talk","Every day you take one of your kids on a walk, ask one question and listen."),
+ ("2027-09-18","Feed the Family","Every day you make part of a meal with them, and they do the real work."),
+ ("2027-10-16","Lend a Hand","Every day you and the kids do one job for someone outside your house."),
+ ("2027-11-13","Say Thanks","Every day you and the kids thank one person, out loud or with a note."),
  ("2027-12-11","Start a Tradition","Every day you do one small Christmas thing with them that you'll do again next year."),
+]
+SEASONS = [
+ ("Winter","Show up at home.","The first challenge is the easiest of the year.","s-winter","A dad takes a selfie with his daughter and son beside their snowman.",0,3),
+ ("Spring","Get outside and work.","Your build starts on Memorial Day weekend.","s-spring","A dad and his son plant seeds in the garden.",3,6),
+ ("Summer","Slow down and talk.","You end the warmest nights of the year outside.","s-summer","A dad and his son stand by their tent at sunset.",6,9),
+ ("Fall","Give to other people.","The year ends with a tradition your family keeps.","s-fall","A dad and his daughter laugh at a farmers market stand.",9,13),
 ]
 D = lambda s: datetime.date.fromisoformat(s)
 def md(d): return d.strftime('%b ') + str(d.day)
 e = html.escape
-rows = ''.join(f'<li><span class="dt"><b>{i+1}</b>{md(D(d))}</span><div><h3>12 Days, {e(n)}</h3><p>{e(t)}</p></div></li>' for i,(d,n,t) in enumerate(CH))
+def row(i):
+    d,n,t=CH[i]
+    return f'<li><span class="dt"><b>{i+1}</b>{md(D(d))}</span><div><h4>{e(n)}</h4><p>{e(t).replace("&#x27;","&rsquo;")}</p></div></li>'
+rows = ''.join(f'<div class="season"><img src="/images/summit/{img}.webp" width="800" height="600" alt="{e(alt)}" loading="lazy"><div class="sh"><span class="eb">{name} &middot; {"Challenges" if b-a>1 else "Challenge"} {a+1} to {b}</span><h3>{e(t1)}</h3><p>{e(t2)}</p></div><ol class="cal">{"".join(row(i) for i in range(a,b))}</ol></div>' for name,t1,t2,img,alt,a,b in SEASONS)
 
 # calendar: one all day event on each start day, reminder the night before
 ev=[]
