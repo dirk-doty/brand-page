@@ -45,4 +45,5 @@ open(os.path.join(REPO,'public/cal/summit.ics'),'w',newline='').write(ics)
 
 page=open(os.path.join(os.path.dirname(__file__),'summit.tpl.html')).read().replace('{{ROWS}}',rows)
 open(os.path.join(REPO,'public/summit.html'),'w').write(page)
+open(os.path.join(REPO,'public/summit-monthly.html'),'w').write(open(os.path.join(os.path.dirname(__file__),'monthly.tpl.html')).read())
 print('ok', len(CH))

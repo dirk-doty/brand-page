@@ -11,7 +11,13 @@ import { OURS, userData, sendEvent } from './_meta.js';
 const OFFERS = {
   council: { cents: 3900, tag: 26905653, sku: 'dad-council', name: 'The Dad Council', key: 'oto-council-', event: 'purchase_council_', url: 'https://doty.media/council' },
   summit: { cents: 19700, tag: 27516288, sku: 'summit-founding-2027', name: 'DOTY Summit founding year', key: 'oto-summit-', event: 'purchase_summit_', url: 'https://doty.media/summit' },
+  // Shown only after a no on the year (Dirk's card, 17 Dec 2026): $47 today, then $47 every four weeks on each challenge start date from Sat Feb 6 2027.
+  monthly: { cents: 4700, tag: 27528321, sku: 'summit-monthly-founding', name: 'DOTY Summit founding monthly', key: 'oto-monthly-', event: 'purchase_monthly_', url: 'https://doty.media/summit-monthly',
+    price: 'price_1UnpTiRSkOmNEmox5crU9X6O', first: 'price_1UnpTiRSkOmNEmoxit1VXPjq' },
 };
+// Challenge start dates: Sat Jan 9 2027, then every 28 days, at 10am MT (17:00 UTC). The next charge falls on the first one more than two days away.
+const C1 = Date.UTC(2027, 0, 9, 17, 0, 0) / 1000;
+function nextStart(nowS) { let t = C1; while (t < nowS + 2 * 86400) t += 28 * 86400; return t; }
 const SITES = ['https://doty.media', 'https://www.doty.media'];
 const MAX_AGE_S = 2 * 60 * 60; // the offer only works within two hours of the order
 
@@ -53,17 +59,44 @@ export default async function handler(req, res) {
   const pm = pi.payment_method;
   if (!customer || !pm) return res.status(409).json({ error: 'no-saved-card', email: em0 });
 
+  const email = (cs.customer_details && cs.customer_details.email) || '';
+  const cust = typeof customer === 'string' ? customer : customer.id;
+  const pmId = typeof pm === 'string' ? pm : pm.id;
+  let paidId = null;
+  if (O.price) {
+    // Subscription on the saved card: the first invoice carries only the one time $47 (Challenge 1, or the next one), then $47 on each start date.
+    const q = new URLSearchParams();
+    q.set('customer', cust);
+    q.set('default_payment_method', pmId);
+    q.set('items[0][price]', O.price);
+    q.set('add_invoice_items[0][price]', O.first);
+    q.set('billing_cycle_anchor', String(nextStart(Math.floor(Date.now() / 1000))));
+    q.set('proration_behavior', 'none');
+    q.set('off_session', 'true');
+    q.set('payment_behavior', 'error_if_incomplete');
+    q.set('description', O.name);
+    q.set('metadata[doty_sku]', O.sku);
+    q.set('metadata[from_session]', sid);
+    q.append('expand[]', 'latest_invoice');
+    const sub = await stripe('/subscriptions', key, { method: 'POST', body: q.toString(), headers: { 'Idempotency-Key': O.key + sid } });
+    const inv = sub.j && sub.j.latest_invoice;
+    if (!sub.ok || !sub.j || sub.j.status !== 'active' || !inv || inv.status !== 'paid') {
+      const e = sub.j && sub.j.error ? sub.j.error : {};
+      console.error('oto subscription failed', sub.status, e.type || null, e.code || null, sub.j && sub.j.status);
+      return res.status(402).json({ error: 'charge', code: e.code || null, decline: e.decline_code || null, email: em0 });
+    }
+    paidId = sub.j.id;
+  } else {
   const p = new URLSearchParams();
   p.set('amount', String(O.cents));
   p.set('currency', 'usd');
-  p.set('customer', typeof customer === 'string' ? customer : customer.id);
-  p.set('payment_method', typeof pm === 'string' ? pm : pm.id);
+  p.set('customer', cust);
+  p.set('payment_method', pmId);
   p.set('off_session', 'true');
   p.set('confirm', 'true');
   p.set('description', O.name);
   p.set('metadata[doty_sku]', O.sku);
   p.set('metadata[from_session]', sid);
-  const email = (cs.customer_details && cs.customer_details.email) || '';
   if (email) p.set('receipt_email', email);
 
   const c = await stripe('/payment_intents', key, { method: 'POST', body: p.toString(), headers: { 'Idempotency-Key': O.key + sid } });
@@ -72,10 +105,12 @@ export default async function handler(req, res) {
     console.error('oto charge failed', c.status, e.type || null, e.code || null);
     return res.status(402).json({ error: 'charge', code: e.code || null, decline: e.decline_code || null, email: em0 });
   }
+  paidId = c.j.id;
+  }
 
   // Tag the buyer in Kit so that offer's emails reach him.
   const kitKey = process.env.KIT_API_KEY;
-  if (kitKey && email) {
+  if (kitKey && email && O.tag) {
     try {
       await fetch(`https://api.kit.com/v4/tags/${O.tag}/subscribers`, {
         method: 'POST',
@@ -93,7 +128,7 @@ export default async function handler(req, res) {
     action_source: 'website',
     event_source_url: O.url,
     user_data: userData(cs),
-    custom_data: { currency: 'USD', value: O.cents / 100, content_name: O.name, order_id: c.j.id },
+    custom_data: { currency: 'USD', value: O.cents / 100, content_name: O.name, order_id: paidId },
   }, { test: OURS(email) });
-  return res.status(200).json({ ok: true, payment_intent: c.j.id });
+  return res.status(200).json({ ok: true, id: paidId });
 }

@@ -90,7 +90,7 @@ h1{font-size:clamp(32px,5vw,58px);line-height:1.08;margin:10px 0 14px}
 <div class="price"><s>$611</s><b>$197</b></div>
 <button class="yes" id="yes" type="button">Yes, add my founding year</button>
 <p class="fine" id="msg">One click. We charge the card you just used, one time. It doesn&rsquo;t renew.</p>
-<a class="no" id="no" href="/start?p=all">No thanks, take me to my order</a>
+<a class="no" id="no" href="/summit-monthly?p=all">No thanks, take me to my order</a>
 <p class="fine">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you.</p>
 </div>
 </div></section>
@@ -99,11 +99,12 @@ h1{font-size:clamp(32px,5vw,58px);line-height:1.08;margin:10px 0 14px}
 var u=new URLSearchParams(location.search), sid=u.get('session_id')||'';
 /* Where his order page is: keep everything the checkout and the Council step passed along (p, r, session_id). */
 var t=new URLSearchParams(location.search); if(!t.get('p'))t.set('p','all'); t.delete('review');
-var n=document.getElementById('no'); n.href='/start?'+t.toString();
+var n=document.getElementById('no'); n.href='/summit-monthly?'+t.toString();
+/* A no on the year goes to the monthly offer (Dirk's card, 17 Dec 2026). */
 function done(){var q=new URLSearchParams(t.toString());q.set('s','1');location.href='/start?'+q.toString();}
 document.querySelectorAll('.yes').forEach(function(y){y.addEventListener('click',function(){
   if(u.get('review')==='1'){y.textContent='Review link: no charge';return;}
-  if(!sid){location.href=n.href;return;}
+  if(!sid){location.href='/start?'+t.toString();return;}
   y.disabled=true; y.textContent='Adding it to your order';
   fetch('/api/oto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,offer:'summit'})})
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
