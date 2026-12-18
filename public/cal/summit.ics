@@ -44,9 +44,9 @@ DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270318
 SUMMARY:Dad Challenge 3: 12 Days\, Teach Them Tools
-DESCRIPTION:Every day you show them one real job with a real tool\, a hamm
- er one day and a tire gauge the next. 12 days\, one job a day\, with your
-  squad of five dads. Squad sign ups close Thu Mar 4.
+DESCRIPTION:Every day you show them one real job with a real tool\, and th
+ ey do it. 12 days\, one job a day\, with your squad of five dads. Squad s
+ ign ups close Thu Mar 4.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -59,14 +59,14 @@ UID:doty-summit-2027-04@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270415
-SUMMARY:Dad Challenge 4: 12 Days\, Out the Door
+SUMMARY:Dad Challenge 4: 12 Days\, Outside Before Dinner
 DESCRIPTION:Every day you get them outside for twenty minutes before dinne
  r\, rain or sun. 12 days\, one job a day\, with your squad of five dads. 
  Squad sign ups close Thu Apr 1.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Out the Door
+DESCRIPTION:Tomorrow: 12 Days\, Outside Before Dinner
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
@@ -76,9 +76,9 @@ DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270513
 SUMMARY:Dad Challenge 5: 12 Days\, Move Together
-DESCRIPTION:Every day you and the kids do one hard thing with your bodies.
-  Push ups\, a race to the corner or a hill. 12 days\, one job a day\, wit
- h your squad of five dads. Squad sign ups close Thu Apr 29.
+DESCRIPTION:Every day you and the kids do one hard physical thing together
+ . 12 days\, one job a day\, with your squad of five dads. Squad sign ups 
+ close Thu Apr 29.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -92,9 +92,9 @@ DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270610
 SUMMARY:Dad Challenge 6: 12 Days\, Build One Thing
-DESCRIPTION:You pick one thing to build with them and work on it a little 
- every day until it's done. 12 days\, one job a day\, with your squad of f
- ive dads. Squad sign ups close Thu May 27.
+DESCRIPTION:You build one thing with them\, a little every day\, until it'
+ s done. 12 days\, one job a day\, with your squad of five dads. Squad sig
+ n ups close Thu May 27.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -108,9 +108,9 @@ DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270626
 DTEND;VALUE=DATE:20270708
 SUMMARY:Dad Challenge 7: 12 Days\, Call the Guys
-DESCRIPTION:Every day you call or text one man who matters to you\, and th
- e kids help you pick who. 12 days\, one job a day\, with your squad of fi
- ve dads. Squad sign ups close Thu Jun 24.
+DESCRIPTION:Every day you and the kids pick one man who matters to you and
+  call him. 12 days\, one job a day\, with your squad of five dads. Squad 
+ sign ups close Thu Jun 24.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -124,9 +124,9 @@ DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270724
 DTEND;VALUE=DATE:20270805
 SUMMARY:Dad Challenge 8: 12 Days\, Fire and Stars
-DESCRIPTION:Every day ends outside with them\, at a fire\, on a flashlight
-  walk or looking up at the stars. 12 days\, one job a day\, with your squ
- ad of five dads. Squad sign ups close Thu Jul 22.
+DESCRIPTION:Every day ends outside with them\, at sunset\, around a fire o
+ r under the stars. 12 days\, one job a day\, with your squad of five dads
+ . Squad sign ups close Thu Jul 22.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -140,9 +140,9 @@ DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270821
 DTEND;VALUE=DATE:20270902
 SUMMARY:Dad Challenge 9: 12 Days\, Walk and Talk
-DESCRIPTION:Every day you take one kid on a short walk\, just the two of y
- ou. You ask one question and listen. 12 days\, one job a day\, with your 
- squad of five dads. Squad sign ups close Thu Aug 19.
+DESCRIPTION:Every day you take one of your kids on a walk\, ask one questi
+ on and listen. 12 days\, one job a day\, with your squad of five dads. Sq
+ uad sign ups close Thu Aug 19.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -156,9 +156,9 @@ DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270918
 DTEND;VALUE=DATE:20270930
 SUMMARY:Dad Challenge 10: 12 Days\, Feed the Family
-DESCRIPTION:Every day you and the kids make one part of a meal together\, 
- and they do the real work. 12 days\, one job a day\, with your squad of f
- ive dads. Squad sign ups close Thu Sep 16.
+DESCRIPTION:Every day you make part of a meal with them\, and they do the 
+ real work. 12 days\, one job a day\, with your squad of five dads. Squad 
+ sign ups close Thu Sep 16.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -173,8 +173,8 @@ DTSTART;VALUE=DATE:20271016
 DTEND;VALUE=DATE:20271028
 SUMMARY:Dad Challenge 11: 12 Days\, Lend a Hand
 DESCRIPTION:Every day you and the kids do one job for someone outside your
-  house. Rake a yard\, carry groceries or fix a gate. 12 days\, one job a 
- day\, with your squad of five dads. Squad sign ups close Thu Oct 14.
+  house. 12 days\, one job a day\, with your squad of five dads. Squad sig
+ n ups close Thu Oct 14.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -189,8 +189,8 @@ DTSTART;VALUE=DATE:20271113
 DTEND;VALUE=DATE:20271125
 SUMMARY:Dad Challenge 12: 12 Days\, Say Thanks
 DESCRIPTION:Every day you and the kids thank one person\, out loud or with
-  a note they write. 12 days\, one job a day\, with your squad of five dad
- s. Squad sign ups close Thu Nov 11.
+  a note. 12 days\, one job a day\, with your squad of five dads. Squad si
+ gn ups close Thu Nov 11.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
