@@ -14,7 +14,7 @@
   var path = location.pathname.replace(/\/$/, '').replace(/\.html$/, '');
   var q = new URLSearchParams(location.search);
   var sid = q.get('session_id');
-  var buy = (path === '/thanks' || path === '/council' || path === '/start') && !/[?&]review=1(&|$)/.test(location.search);
+  var buy = (path === '/thanks' || path === '/council' || path === '/summit' || path === '/start') && !/[?&]review=1(&|$)/.test(location.search);
   /* Plain pages: start the Pixel right away. */
   if (!(buy && sid && /^cs_[A-Za-z0-9_]+$/.test(sid))) {
     fbq('init', PIXEL);
@@ -51,8 +51,8 @@
   setTimeout(function () { go(null); }, 4000);
   fetch('/api/ours?session_id=' + encodeURIComponent(sid)).then(function (r) { return r.json(); }).then(go, function () { go(null); });
 
-  /* The Saturday System sends buyers to /council first (the offer after checkout), so its Purchase fires there. */
-  function p() { return path === '/council' ? 'all' : (q.get('p') || 'all'); }
+  /* The Saturday System sends buyers to the offer after checkout first (/summit since 17 Dec 2026, /council before), so its Purchase fires there. */
+  function p() { return (path === '/council' || path === '/summit') ? 'all' : (q.get('p') || 'all'); }
   function order() {
     var v = p();
     var o = v === 'phone-talk' ? { value: 19, content_name: 'The Phone Talk' }

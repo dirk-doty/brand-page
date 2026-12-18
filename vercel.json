@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/council",
+      "destination": "/summit",
+      "permanent": false
+    },
+    {
       "source": "/share",
       "destination": "/your-score?go=share",
       "permanent": false

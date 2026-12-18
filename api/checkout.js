@@ -45,10 +45,10 @@ export default async function handler(req, res) {
   if (ua) p.set('metadata[ua]', ua.slice(0, 500));
   p.set('allow_promotion_codes', 'true'); // the test orders use a 100 percent off code
   if (cart === 'all') {
-    // The Saturday System: save the card so The Dad Council can be added in one click on /council, then /start (8 Dec 2026).
+    // The Saturday System: save the card so the DOTY Summit founding year can be added in one click on /summit, then /start (8 Dec 2026; /summit replaced /council 17 Dec 2026).
     p.set('customer_creation', 'always');
     p.set('payment_intent_data[setup_future_usage]', 'off_session');
-    p.set('return_url', 'https://doty.media/council?p=all&' + (rainy ? 'r=1&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
+    p.set('return_url', 'https://doty.media/summit?p=all&' + (rainy ? 'r=1&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
   } else {
     p.set('return_url', 'https://doty.media/thanks?' + (cart === 'both' ? 'p=both&' : cart === 'council' ? 'p=council&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
   }
