@@ -18,6 +18,10 @@
   ],
   "rewrites": [
     {
+      "source": "/gear",
+      "destination": "/gear.html"
+    },
+    {
       "source": "/calendar",
       "destination": "/calendar.html"
     },
