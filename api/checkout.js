@@ -45,10 +45,13 @@ export default async function handler(req, res) {
   if (ua) p.set('metadata[ua]', ua.slice(0, 500));
   p.set('allow_promotion_codes', 'true'); // the test orders use a 100 percent off code
   if (cart === 'all') {
-    // The Saturday System: save the card so the DOTY Summit founding year can be added in one click on /summit, then /start (8 Dec 2026; /summit replaced /council 17 Dec 2026).
+    // The Saturday System: save the card so the offer after checkout can be added in one click, then /start (8 Dec 2026).
+    // HIDDEN BUILD for the paid test (18 Dec 2026): every buyer still returns to /council. Only a checkout opened from
+    // doty.media/saturdays?oto=summit returns to /summit. Go live reverts this commit, and /summit takes every buyer.
+    const summitTest = /[?&]oto=summit(&|#|$)/.test(String(req.headers.referer || ''));
     p.set('customer_creation', 'always');
     p.set('payment_intent_data[setup_future_usage]', 'off_session');
-    p.set('return_url', 'https://doty.media/summit?p=all&' + (rainy ? 'r=1&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
+    p.set('return_url', 'https://doty.media/' + (summitTest ? 'summit' : 'council') + '?p=all&' + (rainy ? 'r=1&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
   } else {
     p.set('return_url', 'https://doty.media/thanks?' + (cart === 'both' ? 'p=both&' : cart === 'council' ? 'p=council&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
   }

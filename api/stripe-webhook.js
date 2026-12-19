@@ -112,7 +112,7 @@ export default async function handler(req, res) {
       event_time: Math.floor(Date.now() / 1000),
       event_id: (councilOnly ? 'purchase_council_' : 'purchase_') + id,
       action_source: 'website',
-      event_source_url: (system ? 'https://doty.media/summit' : 'https://doty.media/thanks'),
+      event_source_url: (system ? 'https://doty.media/council' : 'https://doty.media/thanks'),
       user_data: userData(session),
       custom_data: { currency: 'USD', value: (session.amount_total || 0) / 100, content_name: system ? (bought.has('rainy') ? '52 Saturday Mornings with bonuses and The Rainy Day' : '52 Saturday Mornings with bonuses') : [...bought].map((k) => names[k]).join(' and '), order_id: id },
     }, { test: ours || !paid });

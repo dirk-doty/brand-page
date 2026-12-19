@@ -293,14 +293,13 @@ h2{font-size:clamp(24px,7vw,30px)}
 <div class="price"><s>$116</s><b>$39</b></div>
 <button class="btn yes" id="yes" type="button">Yes, add The Dad Council for $39</button>
 <p class="fine" id="msg">One click. We charge the card you just used.</p>
-<a class="no" id="no" href="/summit?p=all">No thanks, take me to my order</a>
+<a class="no" id="no" href="/start?p=all">No thanks, take me to my order</a>
 <p class="fine">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you.</p>
 </div>
 </div></section>
 <footer class="sf"><div class="sf-in"><div class="sf-row"> <div style="opacity:.4"><img src="/images/logo-dark.png" alt="Dad of the Year" width="140" style="display:block;max-width:100%;height:auto;filter:brightness(0) invert(1)"></div> <div class="sf-links"><span>&copy; 2026 Dad of the Year, LLC.</span><span>All Rights Reserved.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div> </div></div><div class="sf-bar"></div></footer><script>(function(){
 var u=new URLSearchParams(location.search), sid=u.get('session_id')||'';
-var n=document.getElementById('no'); var t=new URLSearchParams(location.search); t.set('p','all'); n.href='/summit?'+t.toString();
-/* 17 Dec 2026: both answers go on to the second offer, the DOTY Summit founding year (/summit), then the order page. */
+var n=document.getElementById('no'); var t=new URLSearchParams(location.search); t.set('p','all'); n.href='/start?'+t.toString();
 var m=document.getElementById('msg');
 /* If the one click can't charge (no saved card), go straight to a Dad Council card checkout with his email filled in. No error shown. */
 function card(em){var link=u.get('r')==='1'?'https://buy.stripe.com/6oUdRb2WW5ypgk3fYBes00j':'https://buy.stripe.com/5kQ6oJ8hgf8Zc3N13Hes00f';location.href=link+(em?'?prefilled_email='+encodeURIComponent(em):'');}
@@ -311,7 +310,7 @@ document.querySelectorAll('.yes').forEach(function(y){y.addEventListener('click'
   fetch('/api/oto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid})})
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
    .then(function(x){
-     if(x.ok&&x.j.ok){var q=new URLSearchParams(location.search);q.set('p','council');location.href='/summit?'+q.toString();return;}
+     if(x.ok&&x.j.ok){var q=new URLSearchParams(location.search);q.set('p','council');location.href='/start?'+q.toString();return;}
      card(x.j&&x.j.email);
    }).catch(function(){card('');});
 });});

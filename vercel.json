@@ -1,11 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/council",
-      "destination": "/summit",
-      "permanent": false
-    },
-    {
       "source": "/manage",
       "destination": "https://billing.stripe.com/p/login/9B614pbts5yp0l5dQtes000",
       "permanent": false
