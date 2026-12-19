@@ -79,8 +79,12 @@ export default async function handler(req, res) {
     q.set('metadata[from_session]', sid);
     q.append('expand[]', 'latest_invoice');
     const sub = await stripe('/subscriptions', key, { method: 'POST', body: q.toString(), headers: { 'Idempotency-Key': O.key + sid } });
+    // error_if_incomplete means Stripe only answers "active" once the first $47 is paid, so "active" is the proof of payment.
+    // The invoice check is a second look, used only when Stripe sends the invoice back in full (18 Dec 2026: a charged dad
+    // must never be told the charge failed because the invoice came back as a bare id).
     const inv = sub.j && sub.j.latest_invoice;
-    if (!sub.ok || !sub.j || sub.j.status !== 'active' || !inv || inv.status !== 'paid') {
+    const invUnpaid = inv && typeof inv === 'object' && inv.status !== 'paid';
+    if (!sub.ok || !sub.j || sub.j.status !== 'active' || invUnpaid) {
       const e = sub.j && sub.j.error ? sub.j.error : {};
       console.error('oto subscription failed', sub.status, e.type || null, e.code || null, sub.j && sub.j.status);
       return res.status(402).json({ error: 'charge', code: e.code || null, decline: e.decline_code || null, email: em0 });
