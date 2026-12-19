@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gear We Like | Dad of the Year</title>
+<meta name="description" content="The products we pack for Saturday mornings with the kids, grouped by the mornings in 52 Saturday Mornings That Will Live Forever. Picked by dads.">
+<link rel="icon" type="image/svg+xml" href="/images/mono-pine.svg">
+<meta property="og:title" content="Gear We Like | Dad of the Year">
+<meta property="og:description" content="The products we pack for Saturday mornings with the kids.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doty.media/gear">
+<meta property="og:image" content="https://doty.media/images/gear/hero-sled.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#022822;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+.sec{padding:80px clamp(16px,8.75vw,112px)}
+.in{max-width:1056px;margin:0 auto}
+.eb{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#B03A0B}
+.pine{background:#022822;color:#F5F6E1}.pine .eb{color:#FFB413}
+.canvas{background:#F5F6E1}
+h1,h2,h3{margin:0;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;text-wrap:balance}
+.nw{white-space:nowrap}
+h2{font-size:clamp(28px,3.7vw,40px);line-height:1.15}
+@media (max-width:600px){.pm h2{font-size:26px}}
+h1 em,h2 em,h3 em{font-style:italic;color:#006C4C}.pine h2 em,.pine h1 em,.pine h3 em{color:#FFB413}
+.lead{margin:0;font-size:18px;line-height:1.6;text-wrap:pretty}
+.btn{display:inline-block;background:#FF6B01;color:#fff;text-decoration:none;padding:17px 26px;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+/* hero: full bleed split */
+.hero{border:8px solid #FFB413;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(600px,84vh,860px)}
+.hero-t{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:26px 48px 56px clamp(16px,8.75vw,112px);min-width:0}
+.hero-t .logo img{height:30px;display:block}
+.hero-c{display:flex;flex-direction:column;gap:22px;max-width:680px}.hero-c p{max-width:540px}
+.hero h1{font-size:min(56px,calc((50vw - 172px)/11.6));line-height:1.1}
+.hero p{margin:0;font-size:18px;line-height:1.6;color:rgba(245,246,225,.88);text-wrap:pretty}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn.ghost{background:transparent;color:#F5F6E1;box-shadow:inset 0 0 0 1px rgba(245,246,225,.5)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px #F5F6E1}
+.btn.y{background:#FFB413;color:#022822}.btn.y:hover{background:#F5F6E1}
+.hero .note{font-size:15px;line-height:1.55;color:rgba(245,246,225,.7)}
+.hero-v{position:relative;min-width:0;min-height:100%;margin:0}
+.hero-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+@media (max-width:1099px){.hero{grid-template-columns:1fr;min-height:0;border-top:0}.hero-v{order:-1;aspect-ratio:5/4;min-height:0}.hero-t{padding:0 clamp(16px,8.75vw,112px) 48px;gap:0}.hero-t .logo,.hero-t>span{display:none}.hero-c{max-width:640px;padding-top:32px}.hero h1{font-size:clamp(30px,4.6vw,48px)}}
+.top-m{display:none;background:#022822;padding:18px clamp(16px,8.75vw,112px);border:8px solid #FFB413;border-bottom:0}.top-m img{height:28px;display:block}
+@media (max-width:1099px){.top-m{display:block}}
+@media (max-width:600px){.hero .btns .btn{flex:1 1 100%}.hero-c{gap:18px}.hero h1{font-size:clamp(26px,7.6vw,34px)}}
+@media (max-width:360px){.hero h1{font-size:24px}}
+/* index tiles */
+.idx{padding:28px clamp(16px,8.75vw,112px);border-bottom:1px solid rgba(2,40,34,.12)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#022822}
+.tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:opacity .15s}
+.tile:hover img{opacity:.85}
+.tile b{white-space:nowrap;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.tile b span{color:#B03A0B;white-space:nowrap}
+@media (max-width:480px){.tile b{font-size:11px;letter-spacing:.12em}}
+@media (max-width:1023px){.in.tiles{max-width:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:clamp(16px,8.75vw,112px);gap:12px;margin:0 calc(-1*clamp(16px,8.75vw,112px));padding:0 clamp(16px,8.75vw,112px)}.tile{flex:0 0 min(46vw,220px);scroll-snap-align:start}.tiles::-webkit-scrollbar{display:none}.tiles{scrollbar-width:none}}
+/* sections */
+.g2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.ph{margin:0;position:sticky;top:24px}
+.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.wks{display:flex;flex-wrap:wrap;gap:6px 8px}
+.wk{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#B03A0B;border:1px solid rgba(176,58,11,.35);padding:7px 10px;white-space:nowrap}
+.list{margin-top:14px;border-top:1px solid rgba(2,40,34,.16)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(2,40,34,.16)}
+.pr-t{display:flex;flex-direction:column;gap:6px;min-width:0}
+.br{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#006C4C}
+.pr h3{font-size:21px;line-height:1.25}
+.pr p{margin:2px 0 0;font-size:16px;line-height:1.55;text-wrap:pretty}
+.shop{display:inline-block;background:#022822;color:#F5F6E1;text-decoration:none;padding:13px 16px;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.shop:hover{background:#006C4C}
+@media (max-width:900px){.g2{grid-template-columns:1fr;gap:28px}.ph{position:static}}
+@media (max-width:1140px){.pr{grid-template-columns:1fr}.shop{justify-self:start}}
+.cards .pr{grid-template-columns:1fr}.cards .shop{justify-self:start}
+/* for dad */
+.dad .hd{display:flex;flex-direction:column;gap:14px;max-width:640px;margin-bottom:28px}
+.dad .lead{color:rgba(245,246,225,.88)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cards .pr{background:rgba(245,246,225,.06);border:1px solid rgba(245,246,225,.18);padding:24px;align-items:end}
+.dad .br{color:#FFB413}.dad .pr p{color:rgba(245,246,225,.88)}
+.dad .shop{background:#FFB413;color:#022822}.dad .shop:hover{background:#F5F6E1}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+/* promise */
+.pm{display:flex;flex-direction:column;gap:20px}.pm h2{max-width:880px}
+.pm p{margin:0;font-size:18px;line-height:1.6;text-wrap:pretty;max-width:640px}
+.pm h2{text-wrap:wrap}
+@media (min-width:760px){.l2{white-space:nowrap}.l2::before{content:"";display:block}}
+/* plan band */
+.plan{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.plan img{display:block;width:100%;height:auto}
+.plan .t{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.plan .lead b{font-style:italic}
+@media (max-width:860px){.plan{grid-template-columns:1fr;gap:28px}}
+.sf{background:#0D3B2E}.sf-in{max-width:1280px;margin:0 auto;padding:36px 24px 32px}.sf-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px}.sf-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.sf-links span,.sf-links a{font-family:'Inter',sans-serif;font-size:12px;line-height:16px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);text-decoration:none;transition:color .15s}.sf-links a:hover{color:#fff}.sf-bar{height:6px;background:#E07820}
+@media (min-width:768px){.sf-in{padding:40px 64px 40px}.sf-row{flex-direction:row;align-items:center}.sf-links{flex-direction:row;align-items:center;gap:32px}}
+.sf-links span,.sf-links a{white-space:nowrap}.sf-links{flex-wrap:wrap}
+@media (max-width:480px){.sec{padding-top:56px;padding-bottom:56px}.pill{display:none}}
+@media (max-width:360px){.wk{font-size:10px;letter-spacing:.1em;padding:7px 8px}}
+</style>
+<script src="/ph.js" defer></script>
+<script src="/px.js" defer></script>
+</head>
+<body>
+<div class="top-m"><a href="/"><img src="/images/logo-canvas.svg" alt="Dad of the Year"></a></div>
+<section class="hero pine">
+<div class="hero-t">
+<a class="logo" href="/"><img src="/images/logo-canvas.svg" alt="Dad of the Year"></a>
+<div class="hero-c">
+<div class="eb">Gear we like</div>
+<h1>The gear we pack&nbsp;<span class="l2">for Saturday&nbsp;<em>mornings</em></span></h1>
+<p>Every morning in 52 Saturday Mornings comes with a list of what to bring. Here’s what we bring.</p>
+<div class="btns"><a class="btn y" href="#snow">See the gear</a><a class="btn ghost" href="#promise">How we pick</a></div>
+<p class="note">Some links on this page pay us a commission. It costs you nothing extra.</p>
+</div>
+<span aria-hidden="true"></span>
+</div>
+<figure class="hero-v"><img src="/images/gear/hero-sled-xl.webp" srcset="/images/gear/hero-sled-m.webp 720w, /images/gear/hero-sled-xl.webp 1440w" sizes="(max-width:959px) 100vw, 50vw" width="1440" height="1800" fetchpriority="high" alt="A dad pulls a sled through the snow while his kids run beside him."></figure>
+</section>
+<nav class="idx" aria-label="The gear by morning"><div class="in tiles"><a class="tile" href="#snow"><img src="/images/gear/snow-xl.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><b>Snow<span>2 picks</span></b></a><a class="tile" href="#fire"><img src="/images/gear/fire-mj.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><b>Fire<span>3 picks</span></b></a><a class="tile" href="#table"><img src="/images/gear/table-xl.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><b>Table<span>4 picks</span></b></a><a class="tile" href="#sunrise"><img src="/images/gear/sunrise-mj.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><b>Sunrise<span>4 picks</span></b></a><a class="tile" href="#dad"><img src="/images/gear/dad.webp" width="400" height="300" loading="lazy" decoding="async" alt=""><b>For Dad<span>2 picks</span></b></a></div></nav>
+<section class="sec " id="snow"><div class="in g2">
+<figure class="ph"><img src="/images/gear/snow-xl.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="A dad in a red coat and two kids dig a snow fort in deep snow."></figure>
+<div class="col"><div class="wks"><span class="wk">Week 6 · Build a sled run</span><span class="wk">Week 7 · Breakfast in an igloo</span></div><h2>Out in the <em>snow</em></h2><p class="lead">Digging takes all morning, so everybody needs to stay warm.</p><div class="list"><article class="pr" id="p-rei"><div class="pr-t"><div class="br">Patagonia</div><h3>Kids’ Hi&#8209;Loft Down Sweater&nbsp;Hoody</h3><p>700 fill recycled down and a windproof shell keep them warm while they dig. The hood fits snug and both hand pockets zip.</p></div><a class="shop" href="https://www.rei.com/product/235008/patagonia-hi-loft-down-sweater-hoody-kids" target="_blank" rel="sponsored noopener" data-brand="rei" data-aff="pending"><span class="nw">Shop at REI</span></a></article><article class="pr" id="p-filson"><div class="pr-t"><div class="br">Filson</div><h3>Mackinaw Wool Cruiser&nbsp;Jacket</h3><p>You’ll be kneeling in snow all morning. The 24 oz Mackinaw wool blocks wind and keeps insulating when it’s wet.</p></div><a class="shop" href="https://www.filson.com/products/mackinaw-wool-cruiser-jacket-charcoal" target="_blank" rel="sponsored noopener" data-brand="filson" data-aff="pending"><span class="nw">Shop at Filson</span></a></article></div></div>
+</div></section>
+<section class="sec canvas" id="fire"><div class="in g2">
+<figure class="ph"><img src="/images/gear/fire-mj.webp" width="1280" height="960" loading="lazy" decoding="async" alt="A dad and his two kids light a fire in a backyard fire pit, with a cast iron skillet on the grate."></figure>
+<div class="col"><div class="wks"><span class="wk">Week 24 · The one match fire</span><span class="wk">Week 39 · Two dads, one fire</span><span class="wk">Week 45 · They cook breakfast</span></div><h2>Around the <em>fire</em></h2><p class="lead">You’ll whittle, cook breakfast and stand around with the other dads at the fire.</p><div class="list"><article class="pr" id="p-breeo"><div class="pr-t"><div class="br">Breeo</div><h3>X Series Smokeless Fire&nbsp;Pit</h3><p>The smokeless design puts far less smoke in their eyes, so they stay at the fire. Add Breeo’s Outpost grill and cook breakfast over it.</p></div><a class="shop" href="https://breeo.com/products/x-series-smokeless-fire-pit" target="_blank" rel="sponsored noopener" data-brand="breeo" data-aff="pending"><span class="nw">Shop at Breeo</span></a></article><article class="pr" id="p-smithey"><div class="pr-t"><div class="br">Smithey</div><h3>No. 10 Cast Iron&nbsp;Skillet</h3><p>Pour spouts, a helper handle and a polished surface that gets more nonstick the more you cook. It goes from the stove to the campfire.</p></div><a class="shop" href="https://smithey.com/products/no-10-cast-iron-skillet" target="_blank" rel="sponsored noopener" data-brand="smithey" data-aff="pending"><span class="nw">Shop at Smithey</span></a></article><article class="pr" id="p-buck"><div class="pr-t"><div class="br">Buck Knives</div><h3><span class="nw">110 Folding Hunter</span></h3><p>Your knife for the fire. The blade locks open, and it rides on your belt in a leather sheath.</p></div><a class="shop" href="https://www.buckknives.com/product/110-folding-hunter-knife-drop-point/" target="_blank" rel="sponsored noopener" data-brand="buck" data-aff="pending"><span class="nw">Shop at Buck</span></a></article></div></div>
+</div></section>
+<section class="sec " id="table"><div class="in g2">
+<figure class="ph"><img src="/images/gear/table-xl.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="A dad and two kids put a record on next to the Christmas tree."></figure>
+<div class="col"><div class="wks"><span class="wk">Week 3 · The Christmas record</span><span class="wk">Week 13 · Build a Lego set</span></div><h2>At the <em>table</em></h2><p class="lead">For the Saturdays you stay in, build something and put a record on.</p><div class="list"><article class="pr" id="p-lego"><div class="pr-t"><div class="br">LEGO</div><h3>A set to build&nbsp;together</h3><p>Week 13 is building one set together at the table. Pick one they’ve been asking for.</p></div><a class="shop" href="https://www.lego.com/en-us" target="_blank" rel="sponsored noopener" data-brand="lego" data-aff="pending"><span class="nw">Shop at LEGO</span></a></article><article class="pr" id="p-ravensburger"><div class="pr-t"><div class="br">Ravensburger</div><h3><span class="nw">GraviTrax Starter Set</span></h3><p>They build a marble run together, then change it and run the marble again. A starter set has what you need to begin.</p></div><a class="shop" href="https://www.ravensburger.us/en-US/products/gravitrax/gravitrax-starter-sets" target="_blank" rel="sponsored noopener" data-brand="ravensburger" data-aff="pending"><span class="nw">Shop at Ravensburger</span></a></article><article class="pr" id="p-liberty"><div class="pr-t"><div class="br">Liberty Puzzles</div><h3><span class="nw">Wooden jigsaw puzzles</span></h3><p>Made in Boulder, Colorado. Every puzzle has whimsy pieces cut in the shape of animals and other things, and they hunt for those first.</p></div><a class="shop" href="https://libertypuzzles.com/" target="_blank" rel="sponsored noopener" data-brand="liberty" data-aff="pending"><span class="nw">Shop at Liberty</span></a></article><article class="pr" id="p-roughtrade"><div class="pr-t"><div class="br">Rough Trade</div><h3><span class="nw">Records on vinyl</span></h3><p>An independent record store with new and classic records. Pick a Christmas record for week 3 and play it with them.</p></div><a class="shop" href="https://www.roughtrade.com/en-us" target="_blank" rel="sponsored noopener" data-brand="roughtrade" data-aff="pending"><span class="nw">Shop at Rough Trade</span></a></article></div></div>
+</div></section>
+<section class="sec canvas" id="sunrise"><div class="in g2">
+<figure class="ph"><img src="/images/gear/sunrise-mj.webp" width="1280" height="960" loading="lazy" decoding="async" alt="A dad and his two kids share hot chocolate by a tent on a hilltop at sunrise."></figure>
+<div class="col"><div class="wks"><span class="wk">Week 2 · Sunrise summit</span><span class="wk">Week 17 · The big ride</span><span class="wk">Week 28 · Night under the stars</span></div><h2>Up for the <em>sunrise</em></h2><p class="lead">These mornings start before sunrise, and some go all night, so pack for both.</p><div class="list"><article class="pr" id="p-veer"><div class="pr-t"><div class="br">Veer</div><h3><span class="nw">All Terrain Cruiser</span></h3><p>Push it or pull it over hills, fields and sand when their legs give out. It folds with one hand and you can hose it clean.</p></div><a class="shop" href="https://goveer.com/products/cruiser" target="_blank" rel="sponsored noopener" data-brand="veer" data-aff="pending"><span class="nw">Shop at Veer</span></a></article><article class="pr" id="p-anker"><div class="pr-t"><div class="br">Anker SOLIX</div><h3>C1000 Gen 2 Power&nbsp;Station</h3><p>About 1,000 watt hours at the campsite. It runs the lights and charges the phones overnight.</p></div><a class="shop" href="https://www.ankersolix.com/products/c1000-gen2" target="_blank" rel="sponsored noopener" data-brand="anker" data-aff="pending"><span class="nw">Shop at Anker</span></a></article><article class="pr" id="p-guardian"><div class="pr-t"><div class="br">Guardian Bikes</div><h3>20 inch kids’&nbsp;bike</h3><p>SureStop uses one brake lever, and it’s built so the bike won’t flip forward when they stop hard. The 20 inch small fits about ages 5 to 8.</p></div><a class="shop" href="https://guardianbikes.com/products/20-inch-small-bike" target="_blank" rel="sponsored noopener" data-brand="guardian" data-aff="pending"><span class="nw">Shop at Guardian</span></a></article><article class="pr" id="p-earlyrider"><div class="pr-t"><div class="br">Early Rider</div><h3>Charger 12 Balance&nbsp;Bike</h3><p>The little ones come on the big ride too. A low aluminum frame, wide tires and no pedals, for ages 2 to 4.</p></div><a class="shop" href="https://earlyrider.com/products/charger-12-incl-brake" target="_blank" rel="sponsored noopener" data-brand="earlyrider" data-aff="pending"><span class="nw">Shop at Early Rider</span></a></article></div></div>
+</div></section>
+<section class="sec pine dad" id="dad"><div class="in">
+<div class="hd"><div class="eb">For Dad</div><h2>Something&nbsp;for&nbsp;<em>you</em></h2><p class="lead">You’re out there every Saturday too.</p></div>
+<div class="cards"><article class="pr" id="p-oura"><div class="pr-t"><div class="br">Oura</div><h3><span class="nw">Oura Ring</span></h3><p>It tracks your sleep, which helps when Saturday starts before the sun.</p></div><a class="shop" href="https://ouraring.com/" target="_blank" rel="sponsored noopener" data-brand="oura" data-aff="pending"><span class="nw">Shop at Oura</span></a></article><article class="pr" id="p-rayban"><div class="pr-t"><div class="br">Ray&#8209;Ban</div><h3><span class="nw">Original Wayfarer</span></h3><p>The classic frame. Toss them in the pack for every trail and every lake day.</p></div><a class="shop" href="https://www.ray-ban.com/usa" target="_blank" rel="sponsored noopener" data-brand="rayban" data-aff="pending"><span class="nw">Shop at Ray&#8209;Ban</span></a></article></div>
+</div></section>
+<section class="sec" id="promise"><div class="in pm">
+<h2>We&nbsp;only&nbsp;recommend products we’d&nbsp;use <span class="l2">with our own&nbsp;<em>kids</em></span></h2>
+<p>Some links on this page pay us a commission when you buy. It costs you nothing extra. A brand can’t pay to be on this page.</p>
+</div></section>
+<section class="sec canvas" id="plan"><div class="in plan">
+<img src="/images/sys/playbook.webp" width="600" height="450" loading="lazy" decoding="async" alt="The 52 Saturday Mornings playbook cover and two week pages">
+<div class="t"><div class="eb">The playbook</div><h2>Now plan the <em>morning</em></h2><p class="lead"><b>52 Saturday Mornings That Will Live Forever</b> plans every Saturday of the year. Set for Saturday emails you Saturday’s page every Monday.</p><a class="btn" href="/saturdays">See the playbook</a></div>
+</div></section>
+<footer class="sf"><div class="sf-in"><div class="sf-row"> <div style="opacity:.4"><img src="/images/logo-dark.png" alt="Dad of the Year" width="140" style="display:block;max-width:100%;height:auto;filter:brightness(0) invert(1)"></div> <div class="sf-links"><span>&copy; 2026 Dad of the Year, LLC.</span><span>All Rights Reserved.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div> </div></div><div class="sf-bar"></div></footer>
+</body>
+</html>
