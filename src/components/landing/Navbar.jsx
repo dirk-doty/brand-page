@@ -22,14 +22,17 @@ export default function Navbar({ solid = false }) {
       {/* Orange top border */}
       <div className="h-1 bg-doty-orange w-full" />
       
-      <nav aria-label="Primary" className="flex items-center justify-between px-6 md:px-12 py-4">
+      <nav aria-label="Primary" className="flex items-center justify-between px-6 md:px-8 lg:px-12 py-4">
         {/* Left nav */}
-        <div className="flex-1 flex items-center gap-6 hidden md:flex">
+        <div className="flex-1 flex items-center gap-4 lg:gap-6 hidden md:flex">
           <a href={anchor('join')} className="font-body text-[11px] tracking-[0.15em] uppercase text-white/70 hover:text-doty-orange-light transition-colors">
             Join
           </a>
           <a href={anchor('mission')} className="font-body text-[11px] tracking-[0.15em] uppercase text-white/70 hover:text-doty-orange-light transition-colors">
             Mission
+          </a>
+          <a href="/saturdays" className="font-body text-[11px] tracking-[0.15em] uppercase text-white/70 hover:text-doty-orange-light transition-colors whitespace-nowrap hidden xl:inline">
+            52 Saturday Mornings
           </a>
         </div>
 
@@ -39,16 +42,20 @@ export default function Navbar({ solid = false }) {
             src="/images/logo-dark.png"
             alt=""
             width={120}
+            className="w-24 lg:w-[120px] h-auto"
             style={{ filter: 'brightness(0) invert(1)' }} />
         </a>
 
         {/* Right nav */}
-        <div className="flex-1 flex items-center justify-end gap-6 hidden md:flex">
+        <div className="flex-1 flex items-center justify-end gap-4 lg:gap-6 hidden md:flex">
+          <a href="/gear" className="font-body text-[11px] tracking-[0.15em] uppercase text-white/70 hover:text-doty-orange-light transition-colors whitespace-nowrap hidden xl:inline">
+            Gear We Like
+          </a>
           <a href={anchor('shows')} className="font-body text-[11px] tracking-[0.15em] uppercase text-white/70 hover:text-doty-orange-light transition-colors">DOTY SHOWS
 
           </a>
           <a
-            href={anchor('sponsorships')} className="bg-doty-orange-button text-doty-green font-body text-[11px] tracking-[0.15em] uppercase px-4 py-2 hover:bg-white transition-colors">BRAND SPONSORSHIPS
+            href={anchor('sponsorships')} className="bg-doty-orange-button text-doty-green font-body text-[11px] tracking-[0.15em] uppercase px-3 lg:px-4 py-2 hover:bg-white transition-colors whitespace-nowrap">BRAND SPONSORSHIPS
 
 
 
