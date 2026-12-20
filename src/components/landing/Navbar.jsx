@@ -25,14 +25,11 @@ export default function Navbar({ solid = false }) {
       <nav aria-label="Primary" className="flex items-center justify-between px-6 md:px-8 lg:px-12 py-4">
         {/* Left nav */}
         <div className="flex-1 flex items-center gap-4 lg:gap-6 hidden md:flex">
-          <a href={anchor('join')} className="font-body text-[11px] tracking-[0.15em] uppercase text-white/70 hover:text-doty-orange-light transition-colors">
-            Join
-          </a>
-          <a href={anchor('mission')} className="font-body text-[11px] tracking-[0.15em] uppercase text-white/70 hover:text-doty-orange-light transition-colors">
-            Mission
-          </a>
-          <a href="/saturdays" className="font-body text-[11px] tracking-[0.15em] uppercase text-white/70 hover:text-doty-orange-light transition-colors whitespace-nowrap hidden xl:inline">
+          <a href="/saturdays" className="font-body text-[11px] tracking-[0.15em] uppercase text-white/70 hover:text-doty-orange-light transition-colors whitespace-nowrap">
             52 Saturday Mornings
+          </a>
+          <a href="/gear" className="font-body text-[11px] tracking-[0.15em] uppercase text-white/70 hover:text-doty-orange-light transition-colors whitespace-nowrap">
+            Gear We Like
           </a>
         </div>
 
@@ -48,9 +45,6 @@ export default function Navbar({ solid = false }) {
 
         {/* Right nav */}
         <div className="flex-1 flex items-center justify-end gap-4 lg:gap-6 hidden md:flex">
-          <a href="/gear" className="font-body text-[11px] tracking-[0.15em] uppercase text-white/70 hover:text-doty-orange-light transition-colors whitespace-nowrap hidden xl:inline">
-            Gear We Like
-          </a>
           <a href={anchor('shows')} className="font-body text-[11px] tracking-[0.15em] uppercase text-white/70 hover:text-doty-orange-light transition-colors">DOTY SHOWS
 
           </a>
@@ -63,8 +57,8 @@ export default function Navbar({ solid = false }) {
         </div>
 
         {/* Mobile logo only right side */}
-        <a href={anchor('join')} className="md:hidden bg-doty-orange-button text-doty-green font-body text-[10px] tracking-[0.1em] uppercase px-3 py-1.5">
-          Join
+        <a href="/saturdays" className="md:hidden bg-doty-orange-button text-doty-green font-body text-[10px] tracking-[0.06em] min-[400px]:tracking-[0.1em] uppercase px-2.5 min-[400px]:px-3 py-1.5 whitespace-nowrap">
+          52 Saturday Mornings
         </a>
       </nav>
     </header>);
