@@ -308,7 +308,7 @@ document.querySelectorAll('.yes').forEach(function(y){y.addEventListener('click'
      failed(x);
      /* No saved card or a decline: say so plainly and let him go on to his order. */
      document.querySelectorAll('.yes').forEach(function(b){b.disabled=false;b.textContent='Yes, make me a founding member';});
-     document.getElementById('msg').textContent='That didn\u2019t go through, and you weren\u2019t charged. Your order is safe. Reply to your receipt and we\u2019ll make you a founding member.';
+     document.getElementById('msg').textContent='That didn\u2019t go through, and we didn\u2019t charge you. Your order is safe. Reply to your receipt and we\u2019ll make you a founding member.';
      document.getElementById('msg').scrollIntoView({block:'center'});
    }).catch(function(){
      /* No answer from our server (a dropped connection or a server error). Stripe's idempotency key makes a second tap safe. */
