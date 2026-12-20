@@ -81,12 +81,12 @@ h1{font-size:clamp(30px,3.4vw,44px);line-height:1.08;margin:12px 0 16px}
 <div class="one">
 <div class="eb">One more way to join</div>
 <h1><span class="nw">Pay for Summit</span> <span class="nw">one challenge at a <em>time</em></span></h1>
-<p class="big">It&rsquo;s the same 13 Dad Challenges in 2027, paid as you go. Each one runs 12 days, with one small job a day you do with your kids and a squad of five dads doing it too.</p>
+<p class="big">It&rsquo;s the same 13 Dad Challenges in 2027, paid as you go. Each one runs 12 days. Each day we give you one small thing to do with your kids, and a squad of five dads does it&nbsp;too.</p>
 <div class="price"><b>$47</b><span class="pn">every four weeks</span></div>
 <button class="yes" id="yes" type="button">Yes, add DOTY Summit</button>
 <p class="fine" id="msg">We charge the card you just used $47 today for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, when Challenge&nbsp;2 starts. After that it&rsquo;s $47 every four weeks, on the day each challenge starts. Cancel any time at doty.media/manage, and the next charge&nbsp;stops.</p>
 </div>
-<figure class="phones"><img src="/images/summit/c1.webp" width="540" height="1114" alt="Challenge 2 of 13 in the Dad of the Year app: 12 Days, Phone Down, with a squad of five dads."><img src="/images/summit/c2.webp" width="540" height="1114" alt="A challenge day in the Dad of the Year app: tonight's job, and three of five dads in the squad are done."></figure>
+<figure class="phones"><img src="/images/summit/c1.webp" width="540" height="1114" alt="Challenge 2 of 13 in the Dad of the Year app: 12 Days, Phone Down, with a squad of five dads."><img src="/images/summit/c2.webp" width="540" height="1114" alt="A challenge day in the Dad of the Year app: day 4 of 12, and three of five dads in the squad are done."></figure>
 <div class="after">
 <a class="no" id="no" href="/start?p=all">No thanks, take me to my order</a>
 <p class="fine">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re happy.</p>
@@ -100,18 +100,28 @@ var u=new URLSearchParams(location.search), sid=u.get('session_id')||'';
 var t=new URLSearchParams(location.search); if(!t.get('p'))t.set('p','all'); t.delete('review');
 var n=document.getElementById('no'); n.href='/start?'+t.toString();
 function done(){var q=new URLSearchParams(t.toString());q.set('m','1');location.href='/start?'+q.toString();}
+/* Funnel steps for PostHog (19 Dec 2026): a tap on Yes, a charge that went through, and a charge that failed with Stripe's reason. No name or email. */
+function cap(n,p){try{if(window.posthog&&posthog.capture)posthog.capture(n,p||{});}catch(e){}}
+function failed(x){var j=(x&&x.j)||{};cap('summit charge failed',{offer:'monthly',http:x&&x.st,error:j.error||null,code:j.code||null,decline:j.decline||null,type:j.type||null,stripe_http:j.http||null});}
 var y=document.getElementById('yes');
 y.addEventListener('click',function(){
   if(u.get('review')==='1'){y.textContent='Review link: no charge';return;}
   if(!sid){location.href=n.href;return;}
   y.disabled=true; y.textContent='Adding it to your order';
+  cap('summit yes tapped',{offer:'monthly'});
   fetch('/api/oto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,offer:'monthly'})})
-   .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+   .then(function(r){return r.json().then(function(j){return {ok:r.ok,st:r.status,j:j};});})
    .then(function(x){
-     if(x.ok&&x.j.ok){done();return;}
+     if(x.ok&&x.j.ok){cap('summit added',{offer:'monthly'});done();return;}
+     failed(x);
      y.disabled=false; y.textContent='Yes, add DOTY Summit';
      document.getElementById('msg').textContent='That didn\u2019t go through, and you weren\u2019t charged. Your order is safe. Reply to your receipt and we\u2019ll set up DOTY Summit.';
-   }).catch(function(){y.disabled=false;y.textContent='Yes, add DOTY Summit';});
+   }).catch(function(){
+     /* No answer from our server (a dropped connection or a server error). Stripe's idempotency key makes a second tap safe. */
+     cap('summit charge failed',{offer:'monthly',error:'no-answer'});
+     y.disabled=false; y.textContent='Yes, add DOTY Summit';
+     document.getElementById('msg').textContent='That didn\u2019t go through. Your order is safe. Tap the button again, or reply to your receipt and we\u2019ll set up DOTY Summit.';
+   });
 });
 })();</script>
 </body>

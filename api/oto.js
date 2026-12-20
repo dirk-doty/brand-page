@@ -15,9 +15,14 @@ const OFFERS = {
   monthly: { cents: 4700, tag: 27528321, sku: 'summit-monthly-founding', name: 'DOTY Summit founding monthly', key: 'oto-monthly-', event: 'purchase_monthly_', url: 'https://doty.media/summit-monthly',
     price: 'price_1UnpTiRSkOmNEmox5crU9X6O', first: 'price_1UnpTiRSkOmNEmoxit1VXPjq' },
 };
-// Challenge start dates: Sat Jan 9 2027, then every 28 days, at 10am MT (17:00 UTC). The next charge falls on the first one more than two days away.
+// Challenge start dates: Sat Jan 9 2027, then every 28 days, at 10am MT (17:00 UTC).
+// The $47 charged today pays for the next challenge to start: the first start date more than two days away (squad sign ups close two days before).
+// The plan's own $47 then starts one challenge later. Bought before Thu Jan 7: today's $47 is Challenge 1, the next $47 is Sat Feb 6 (19 Dec 2026 fix:
+// the old code set the next charge to Jan 9, so a December buyer would have paid $47 twice before Challenge 2).
 const C1 = Date.UTC(2027, 0, 9, 17, 0, 0) / 1000;
-function nextStart(nowS) { let t = C1; while (t < nowS + 2 * 86400) t += 28 * 86400; return t; }
+const STEP = 28 * 86400;
+function nextStart(nowS) { let t = C1; while (t < nowS + 2 * 86400) t += STEP; return t; }
+function nextCharge(nowS) { return nextStart(nowS) + STEP; }
 const SITES = ['https://doty.media', 'https://www.doty.media'];
 const MAX_AGE_S = 2 * 60 * 60; // the offer only works within two hours of the order
 
@@ -64,14 +69,15 @@ export default async function handler(req, res) {
   const pmId = typeof pm === 'string' ? pm : pm.id;
   let paidId = null;
   if (O.price) {
-    // Subscription on the saved card: the first invoice carries only the one time $47 (Challenge 1, or the next one), then $47 on each start date.
+    // Subscription on the saved card: the first invoice carries only the one time $47 (Challenge 1, or the next one), paid now.
+    // The plan's own $47 starts on the start date after that one, then every four weeks. Stripe won't take a billing_cycle_anchor
+    // more than one period away, so the wait is set with trial_end: Stripe bills the one time $47 now and starts the plan's billing on that date.
     const q = new URLSearchParams();
     q.set('customer', cust);
     q.set('default_payment_method', pmId);
     q.set('items[0][price]', O.price);
     q.set('add_invoice_items[0][price]', O.first);
-    q.set('billing_cycle_anchor', String(nextStart(Math.floor(Date.now() / 1000))));
-    q.set('proration_behavior', 'none');
+    q.set('trial_end', String(nextCharge(Math.floor(Date.now() / 1000))));
     q.set('off_session', 'true');
     q.set('payment_behavior', 'error_if_incomplete');
     q.set('description', O.name);
@@ -79,16 +85,22 @@ export default async function handler(req, res) {
     q.set('metadata[from_session]', sid);
     q.append('expand[]', 'latest_invoice');
     const sub = await stripe('/subscriptions', key, { method: 'POST', body: q.toString(), headers: { 'Idempotency-Key': O.key + sid } });
-    // error_if_incomplete means Stripe only answers "active" once the first $47 is paid, so "active" is the proof of payment.
-    // The invoice check is a second look, used only when Stripe sends the invoice back in full (18 Dec 2026: a charged dad
-    // must never be told the charge failed because the invoice came back as a bare id).
-    const inv = sub.j && sub.j.latest_invoice;
+    // The plan waits for its first start date, so Stripe answers "trialing" (or "active"). With error_if_incomplete Stripe refuses the
+    // whole request if the first $47 can't be paid, so nothing is left behind on a decline. The paid invoice is the proof of payment.
+    // If Stripe sends the invoice back as a bare id we read it once. If we still can't see it we trust the status (18 Dec 2026: a charged
+    // dad must never be told the charge failed because we couldn't read the invoice).
+    const made = sub.ok && sub.j && (sub.j.status === 'active' || sub.j.status === 'trialing');
+    let inv = made ? sub.j.latest_invoice : null;
+    if (typeof inv === 'string') { const r = await stripe(`/invoices/${inv}`, key); inv = r.ok && r.j ? r.j : null; }
     const invUnpaid = inv && typeof inv === 'object' && inv.status !== 'paid';
-    if (!sub.ok || !sub.j || sub.j.status !== 'active' || invUnpaid) {
+    if (!made || invUnpaid) {
       const e = sub.j && sub.j.error ? sub.j.error : {};
-      console.error('oto subscription failed', sub.status, e.type || null, e.code || null, sub.j && sub.j.status);
-      return res.status(402).json({ error: 'charge', code: e.code || null, decline: e.decline_code || null, email: em0 });
+      console.error('oto subscription failed', sub.status, e.type || null, e.code || null, sub.j && sub.j.status, inv && inv.status);
+      // A plan that exists with an unpaid first invoice must not stay: it would charge him later after we told him it didn't go through.
+      if (made && sub.j.id) { try { await stripe(`/subscriptions/${sub.j.id}`, key, { method: 'DELETE' }); } catch (x) {} }
+      return res.status(402).json({ error: 'charge', code: e.code || (invUnpaid ? 'invoice_unpaid' : null), decline: e.decline_code || null, type: e.type || null, http: sub.status, email: em0 });
     }
+    if (!inv) console.error('oto subscription: invoice not readable, trusting status', sub.j.status, sub.j.id);
     paidId = sub.j.id;
   } else {
   const p = new URLSearchParams();
@@ -107,7 +119,7 @@ export default async function handler(req, res) {
   if (!c.ok || !c.j || c.j.status !== 'succeeded') {
     const e = c.j && c.j.error ? c.j.error : {};
     console.error('oto charge failed', c.status, e.type || null, e.code || null);
-    return res.status(402).json({ error: 'charge', code: e.code || null, decline: e.decline_code || null, email: em0 });
+    return res.status(402).json({ error: 'charge', code: e.code || null, decline: e.decline_code || null, type: e.type || null, http: c.status, email: em0 });
   }
   paidId = c.j.id;
   }
