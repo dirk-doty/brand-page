@@ -7,9 +7,9 @@
 
 import { OURS, userData, sendEvent } from './_meta.js';
 
-// Two one click offers after checkout (17 Dec 2026): The Dad Council, then the DOTY Summit founding year.
+// One click offers after checkout. The $39 Dad Council offer closed when Summit went live (20 Dec 2026):
+// the Council is free now and its delivery email is off, so this endpoint must never charge for it.
 const OFFERS = {
-  council: { cents: 3900, tag: 26905653, sku: 'dad-council', name: 'The Dad Council', key: 'oto-council-', event: 'purchase_council_', url: 'https://doty.media/council' },
   summit: { cents: 19700, tag: 27516288, sku: 'summit-founding-2027', name: 'DOTY Summit founding member', key: 'oto-summit-', event: 'purchase_summit_', url: 'https://doty.media/summit' },
   // Shown only after a no on the year (Dirk's card, 17 Dec 2026): $47 today, then $47 every four weeks on each challenge start date from Sat Feb 6 2027.
   monthly: { cents: 4700, tag: 27528321, sku: 'summit-monthly-founding', name: 'DOTY Summit founding monthly', key: 'oto-monthly-', event: 'purchase_monthly_', url: 'https://doty.media/summit-monthly',
@@ -48,7 +48,7 @@ export default async function handler(req, res) {
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   const sid = body && body.session_id;
-  const which = (body && body.offer) || 'council';
+  const which = body && body.offer; // no default: a request that names no offer is refused
   const O = Object.prototype.hasOwnProperty.call(OFFERS, which) ? OFFERS[which] : null;
   if (!O) return res.status(400).json({ error: 'bad-offer' });
   if (!sid || !/^cs_[A-Za-z0-9_]+$/.test(sid)) return res.status(400).json({ error: 'bad-session' });
