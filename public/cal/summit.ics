@@ -14,7 +14,7 @@ DTEND;VALUE=DATE:20270121
 SUMMARY:Dad Challenge 1: 12 Days\, Ten Minutes Each
 DESCRIPTION:Every day you spend ten minutes alone with each kid\, and they
   pick what you do. 12 days\, one small thing a day with your kids\, and y
- our squad of five dads does it too. Squad sign ups close Thu Jan 7.
+ our squad of dads does it too. Squad sign ups close Thu Jan 7.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -29,8 +29,8 @@ DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270218
 SUMMARY:Dad Challenge 2: 12 Days\, Phone Down
 DESCRIPTION:From dinner to bedtime your phone stays in a drawer. 12 days\,
-  one small thing a day with your kids\, and your squad of five dads does 
- it too. Squad sign ups close Thu Feb 4.
+  one small thing a day with your kids\, and your squad of dads does it to
+ o. Squad sign ups close Thu Feb 4.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -46,7 +46,7 @@ DTEND;VALUE=DATE:20270318
 SUMMARY:Dad Challenge 3: 12 Days\, Teach Them Tools
 DESCRIPTION:Every day you hand them one real tool\, show them how it works
  \, and they use it. 12 days\, one small thing a day with your kids\, and 
- your squad of five dads does it too. Squad sign ups close Thu Mar 4.
+ your squad of dads does it too. Squad sign ups close Thu Mar 4.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -62,7 +62,7 @@ DTEND;VALUE=DATE:20270415
 SUMMARY:Dad Challenge 4: 12 Days\, Outside Before Dinner
 DESCRIPTION:Every day you get them outside for twenty minutes before dinne
  r\, rain or sun. 12 days\, one small thing a day with your kids\, and you
- r squad of five dads does it too. Squad sign ups close Thu Apr 1.
+ r squad of dads does it too. Squad sign ups close Thu Apr 1.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -77,8 +77,8 @@ DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270513
 SUMMARY:Dad Challenge 5: 12 Days\, Move Together
 DESCRIPTION:Every day you and the kids do one hard physical thing together
- . 12 days\, one small thing a day with your kids\, and your squad of five
-  dads does it too. Squad sign ups close Thu Apr 29.
+ . 12 days\, one small thing a day with your kids\, and your squad of dads
+  does it too. Squad sign ups close Thu Apr 29.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -94,7 +94,7 @@ DTEND;VALUE=DATE:20270610
 SUMMARY:Dad Challenge 6: 12 Days\, Build One Thing
 DESCRIPTION:You build one thing with them\, a little every day\, until it'
  s done. 12 days\, one small thing a day with your kids\, and your squad o
- f five dads does it too. Squad sign ups close Thu May 27.
+ f dads does it too. Squad sign ups close Thu May 27.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -110,7 +110,7 @@ DTEND;VALUE=DATE:20270708
 SUMMARY:Dad Challenge 7: 12 Days\, Call the Guys
 DESCRIPTION:Every day you and the kids pick one man who matters to you and
   call him. 12 days\, one small thing a day with your kids\, and your squa
- d of five dads does it too. Squad sign ups close Thu Jun 24.
+ d of dads does it too. Squad sign ups close Thu Jun 24.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -126,7 +126,7 @@ DTEND;VALUE=DATE:20270805
 SUMMARY:Dad Challenge 8: 12 Days\, Fire and Stars
 DESCRIPTION:Every day ends outside with them\, at sunset\, around a fire o
  r under the stars. 12 days\, one small thing a day with your kids\, and y
- our squad of five dads does it too. Squad sign ups close Thu Jul 22.
+ our squad of dads does it too. Squad sign ups close Thu Jul 22.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -142,7 +142,7 @@ DTEND;VALUE=DATE:20270902
 SUMMARY:Dad Challenge 9: 12 Days\, Walk and Talk
 DESCRIPTION:Every day you take one of your kids on a walk\, ask one questi
  on and listen. 12 days\, one small thing a day with your kids\, and your 
- squad of five dads does it too. Squad sign ups close Thu Aug 19.
+ squad of dads does it too. Squad sign ups close Thu Aug 19.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -158,7 +158,7 @@ DTEND;VALUE=DATE:20270930
 SUMMARY:Dad Challenge 10: 12 Days\, Feed the Family
 DESCRIPTION:Every day you make part of a meal with them\, and they do the 
  real work. 12 days\, one small thing a day with your kids\, and your squa
- d of five dads does it too. Squad sign ups close Thu Sep 16.
+ d of dads does it too. Squad sign ups close Thu Sep 16.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -174,7 +174,7 @@ DTEND;VALUE=DATE:20271028
 SUMMARY:Dad Challenge 11: 12 Days\, Lend a Hand
 DESCRIPTION:Every day you and the kids do one thing to help someone outsid
  e your house. 12 days\, one small thing a day with your kids\, and your s
- quad of five dads does it too. Squad sign ups close Thu Oct 14.
+ quad of dads does it too. Squad sign ups close Thu Oct 14.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -190,7 +190,7 @@ DTEND;VALUE=DATE:20271125
 SUMMARY:Dad Challenge 12: 12 Days\, Say Thanks
 DESCRIPTION:Every day you and the kids thank one person\, out loud or with
   a note. 12 days\, one small thing a day with your kids\, and your squad 
- of five dads does it too. Squad sign ups close Thu Nov 11.
+ of dads does it too. Squad sign ups close Thu Nov 11.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -206,7 +206,7 @@ DTEND;VALUE=DATE:20271223
 SUMMARY:Dad Challenge 13: 12 Days\, Start a Tradition
 DESCRIPTION:Every day you do one small Christmas thing with them that you'
  ll do again next year. 12 days\, one small thing a day with your kids\, a
- nd your squad of five dads does it too. Squad sign ups close Thu Dec 9.
+ nd your squad of dads does it too. Squad sign ups close Thu Dec 9.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
