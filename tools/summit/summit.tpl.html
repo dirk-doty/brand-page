@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOTY Summit founding year</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/images/mono-pine.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<link rel="preload" as="image" href="/images/summit/hero-door.webp">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#022822;color:#F5F6E1;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+.nw{white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,6vw,64px)}
+.eb{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#FFB413}
+h1,h2,h3,h4{margin:0;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;text-wrap:balance}
+em{font-style:italic;color:#FFB413}
+.lt em{color:#006C4C}
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:26px}
+.top img{height:34px}
+.ok{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#BFF3D3;display:flex;align-items:center;gap:8px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center;padding:34px 0 72px}
+.hero h1{font-size:clamp(32px,3.5vw,48px);line-height:1.08;margin:12px 0 16px}
+.sub{font-family:'Libre Baskerville',Georgia,serif;font-size:19px;line-height:1.55;margin:0 0 22px;max-width:560px;text-wrap:pretty}
+.price{display:flex;align-items:baseline;gap:16px;margin:0 0 8px}
+.price s{font-family:'Libre Baskerville',Georgia,serif;font-size:26px;color:rgba(245,246,225,.55)}
+.price b{font-family:'Libre Baskerville',Georgia,serif;font-size:54px;line-height:1}
+.why{font-size:16px;line-height:1.55;color:rgba(245,246,225,.85);margin:0 0 18px;max-width:520px;text-wrap:pretty}
+.yes{display:block;width:100%;max-width:520px;border:0;cursor:pointer;background:#FF6B01;color:#fff;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:17px;letter-spacing:.14em;text-transform:uppercase;padding:22px 24px;text-wrap:balance}
+.yes[disabled]{opacity:.6;cursor:wait}
+.yes:focus-visible,.no:focus-visible{outline:3px solid #FFB413;outline-offset:3px}
+.fine{font-size:14px;line-height:1.5;color:rgba(245,246,225,.72);margin:12px 0 0;max-width:520px}
+.hero-ph{position:relative}
+.hero-ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero-ph:after{content:'';position:absolute;left:-14px;bottom:-14px;width:46%;height:46%;border-left:4px solid #FFB413;border-bottom:4px solid #FFB413;pointer-events:none}
+/* light sections */
+.lt{background:#F5F6E1;color:#022822}
+.sec{padding:88px 0}
+.head{max-width:760px;margin:0 auto 44px;text-align:center}
+.head h2{font-size:clamp(28px,3.4vw,44px);line-height:1.15;margin-top:12px}
+.lt .eb{color:#006C4C}
+/* night twice */
+.twice{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1000px;margin:0 auto}
+.card{background:#fff;border:1px solid rgba(2,40,34,.12);padding:30px 30px 34px}
+.card.off{background:#E9EADA;color:rgba(2,40,34,.78)}
+.card.on{border-top:6px solid #FFB413}
+.card .lab{font-family:'DM Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.card .lab2{font-size:14px;color:#006C4C;margin-top:4px}
+.tl{list-style:none;margin:22px 0 0;padding:0 0 0 22px;border-left:2px solid rgba(2,40,34,.18)}
+.tl li{position:relative;margin:0 0 20px;font-size:16.5px;line-height:1.55}
+.tl li:last-child{margin-bottom:0}
+.tl li:before{content:'';position:absolute;left:-29px;top:6px;width:12px;height:12px;background:#022822}
+.card.off .tl li:before{background:rgba(2,40,34,.35)}
+.card.on .tl li:before{background:#FFB413}
+.tm{display:block;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;color:#006C4C;margin-bottom:2px}
+.card.off .tm{color:rgba(2,40,34,.55)}
+.msg{display:block;background:#F5F6E1;border-left:3px solid #006C4C;padding:10px 12px;margin-top:10px;font-size:15.5px}
+.msg b{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#006C4C;display:block}
+/* year */
+.year .head h2{color:#F5F6E1}
+.seasons{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.season{background:#0B352D;border:1px solid rgba(245,246,225,.12)}
+.season>img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.sh{padding:22px 26px 4px}
+.sh h3{font-size:24px;line-height:1.2;margin:8px 0 4px}
+.sh p{margin:0;font-size:15.5px;color:rgba(245,246,225,.8);line-height:1.5}
+.cal{list-style:none;margin:10px 0 0;padding:0 26px 18px}
+.cal li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid rgba(245,246,225,.14)}
+.dt{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#FFB413;padding-top:5px;white-space:nowrap}
+.dt b{display:inline-block;min-width:24px;color:rgba(245,246,225,.6);font-weight:400}
+.cal h4{font-size:17px;line-height:1.3}
+.cal h4 .no{font-family:'DM Mono',ui-monospace,monospace;font-weight:400;font-size:12px;color:rgba(245,246,225,.55);margin-right:8px;letter-spacing:.08em}
+.cal p{margin:4px 0 0;font-size:15px;line-height:1.5;color:rgba(245,246,225,.85)}
+.under{text-align:center;max-width:620px;margin:36px auto 0;font-size:16px;line-height:1.55;color:rgba(245,246,225,.85)}
+/* remember */
+.rem{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.rem img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.rem .head{text-align:left;margin:0 0 26px}
+.quotes{list-style:none;margin:0;padding:0}
+.quotes li{padding:16px 0;border-top:1px solid rgba(2,40,34,.14)}
+.quotes q{display:block;font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-size:clamp(20px,2vw,24px);line-height:1.4;quotes:'\201C' '\201D'}
+.quotes span{display:block;font-family:'DM Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#006C4C;margin-top:6px}
+/* squad */
+.squad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;max-width:980px;margin:0 auto}
+.squad .ph{display:flex;justify-content:center}
+.squad .ph img{width:min(300px,70vw);filter:drop-shadow(0 22px 40px rgba(0,0,0,.45))}
+.squad h2{font-size:clamp(28px,3.4vw,44px);line-height:1.15;margin:12px 0 20px}
+.squad p{font-size:17px;line-height:1.6;margin:0 0 16px;color:rgba(245,246,225,.9)}
+.squad p.big{font-family:'Libre Baskerville',Georgia,serif;font-size:21px;line-height:1.5;color:#F5F6E1}
+/* buy */
+.buy{max-width:760px;margin:0 auto}
+.gets{list-style:none;margin:0 0 40px;padding:0}
+.gets li{position:relative;padding:16px 0 16px 30px;border-top:1px solid rgba(2,40,34,.14);font-size:17px;line-height:1.55}
+.gets li:before{content:'';position:absolute;left:0;top:24px;width:12px;height:12px;background:#FFB413}
+.gets b{display:block;text-wrap:balance;font-family:'Libre Baskerville',Georgia,serif;font-size:19px;margin-bottom:2px}
+.box{background:#022822;color:#F5F6E1;padding:40px clamp(20px,5vw,56px) 34px;text-align:center}
+.box .stake{font-family:'Libre Baskerville',Georgia,serif;font-size:19px;line-height:1.5;max-width:520px;margin:0 auto 22px}
+.box .price{justify-content:center}
+.box .yes,.box .fine{margin-left:auto;margin-right:auto}
+.no{display:inline-block;margin:18px 0 4px;font-size:16px;color:#F5F6E1;padding:6px}
+.sf{background:#0D3B2E}.sf-in{max-width:1280px;margin:0 auto;padding:30px 24px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,246,225,.6)}.sf a{color:rgba(245,246,225,.6)}
+@media (max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:34px;padding-bottom:56px}
+ .hero-ph{max-width:520px}
+ .twice,.seasons,.rem,.squad{grid-template-columns:minmax(0,1fr)}
+ .rem{gap:34px}.squad{gap:40px}.squad .ph{order:2}
+ .sec{padding:64px 0}
+}
+@media (max-width:370px){.yes{letter-spacing:.08em!important}}
+@media (max-width:480px){
+ .top{padding-top:20px}
+ .hero{padding-top:22px}
+ .hero h1{margin:8px 0 12px;font-size:7.3vw}
+ .head h2,.squad h2{font-size:6.6vw}
+ .sh .eb{letter-spacing:.12em;white-space:nowrap}
+ .sub{font-size:17px;margin-bottom:16px}
+ .price b{font-size:44px}
+ .why{font-size:15px;margin-bottom:14px}
+ .yes{padding:18px 16px;font-size:16px}
+ .card{padding:24px 20px 28px}
+ .sh{padding:20px 18px 2px}.cal{padding:0 18px 14px}
+ .cal li{grid-template-columns:1fr;gap:2px}
+ .head{margin-bottom:32px}
+}
+</style>
+<script>window.DOTY_PAGE='summit';</script>
+<script src="/ph.js" defer></script>
+<script src="/px.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><img src="/images/logo-canvas.svg" alt="Dad of the Year"><span class="ok"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BFF3D3"/><path d="M6.5 12.5l3.6 3.6 7.4-7.6" fill="none" stroke="#022822" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Your order is in</span></div>
+<section class="hero">
+<div>
+<div class="eb">You just planned 52 Saturdays</div>
+<h1><span class="nw">What will your kids</span> <span class="nw">remember about <em>2027</em>?</span></h1>
+<p class="sub">DOTY Summit is 13 Dad Challenges in 2027, 12 days each. You do one small job a day with your kids, and four dads see if you did it. Challenge 1 starts Saturday, January&nbsp;9.</p>
+<div class="price"><s>$611</s><b>$197</b></div>
+<p class="why">At $47 every four weeks, the year is $611. Your founding year is $197, paid once. This page is the only place we offer&nbsp;it.</p>
+<button class="yes" type="button">Yes, add my founding year</button>
+<p class="fine">One click charges the card you just used $197, one time. It doesn&rsquo;t&nbsp;renew.</p>
+</div>
+<div class="hero-ph"><img src="/images/summit/hero-door.webp" width="960" height="1200" alt="A dad walks in the front door and his daughter and son run to him." fetchpriority="high"></div>
+</section>
+</div>
+
+<section class="lt sec"><div class="wrap">
+<div class="head"><div class="eb">6:50pm</div><h2><span class="nw">The same Monday night</span> <span class="nw">at your house, <em>twice</em></span></h2></div>
+<div class="twice">
+<div class="card off"><div class="lab">Without a squad</div>
+<ol class="tl">
+<li><span class="tm">6:10pm</span>Your kids: &ldquo;Dad, will you play with us?&rdquo; You: &ldquo;After dinner, bud.&rdquo;</li>
+<li><span class="tm">6:50pm</span>You&rsquo;re doing the dishes. Your phone is on the counter, and you pick it up.</li>
+<li><span class="tm">7:15pm</span>Your kids: &ldquo;Dad, you said after dinner.&rdquo; You: &ldquo;Five more minutes.&rdquo;</li>
+<li><span class="tm">8:30pm</span>They&rsquo;re asleep. You tell yourself you&rsquo;ll play tomorrow.</li>
+</ol></div>
+<div class="card on"><div class="lab">With your squad</div><div class="lab2">Day 3 of Ten Minutes Each</div>
+<ol class="tl">
+<li><span class="tm">4:30pm</span>Today&rsquo;s job shows up on your phone. It&rsquo;s ten minutes alone with each kid, and they pick what you do.</li>
+<li><span class="tm">6:30pm</span>It&rsquo;s your daughter&rsquo;s ten minutes. She picks the floor is lava. Your foot touches the rug and she yells, &ldquo;You&rsquo;re OUT!&rdquo;</li>
+<li><span class="tm">6:50pm</span>You mark it done. Three other dads in your squad finished too.<span class="msg"><b>Goose</b>Day 3 done. My boy picked hide and seek. Took me ten minutes to find him.</span></li>
+<li><span class="tm">8:30pm</span>Your kids: &ldquo;Do we get our ten minutes tomorrow?&rdquo; You: &ldquo;You bet.&rdquo;</li>
+</ol></div>
+</div>
+</div></section>
+
+<section class="sec year"><div class="wrap">
+<div class="head"><div class="eb">We set every date</div><h2><span class="nw">156 small jobs</span> <span class="nw">with your kids,</span> <span class="nw">planned for <em>you</em></span></h2></div>
+<div class="seasons">{{ROWS}}</div>
+<p class="under">Every challenge starts on a Saturday and runs 12 days. Then you get 16 days off. Squad sign ups close the Thursday before each start.</p>
+</div></section>
+
+<section class="lt sec"><div class="wrap rem">
+<img src="/images/summit/remember.webp" width="1200" height="900" alt="A dad reads a book with his daughter at the kitchen table." loading="lazy">
+<div>
+<div class="head"><div class="eb">Years from now</div><h2><span class="nw">If you do the jobs,</span> <span class="nw">this is what</span> <span class="nw">they&rsquo;ll <em>remember</em></span></h2></div>
+<ul class="quotes">
+<li><q>I got Dad all to myself, and I got to pick what we did.</q><span>Ten Minutes Each</span></li>
+<li><q>My dad taught me how to check the tires.</q><span>Teach Them Tools</span></li>
+<li><q>We built that.</q><span>Build One Thing</span></li>
+<li><q>He walked me around the block and asked me stuff.</q><span>Walk and Talk</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap squad">
+<div>
+<div class="eb">What keeps you accountable</div>
+<h2><span class="nw">Four dads see</span> <span class="nw">if you did today&rsquo;s <em>job</em></span></h2>
+<p class="big">When you do it alone, nobody knows if you skip&nbsp;Tuesday.</p>
+<p>Your squad is five dads, and you all get the same small job each day. You mark it done when you finish, and your squad sees it. You see who else finished, and you can trade a line.</p>
+<p>We start Challenge 1 on Saturday, January 9, with or without the app.</p>
+</div>
+<div class="ph"><img src="/images/summit/c2.webp" width="540" height="1114" alt="A challenge day in the Dad of the Year app: tonight's job, and three of five dads in the squad are done." loading="lazy"></div>
+</div></section>
+
+<section class="lt sec"><div class="wrap buy">
+<div class="head"><div class="eb">Your founding year</div><h2><span class="nw">Your kids are watching.</span> <span class="nw"><em>Be the one</em></span> <span class="nw"><em>they count on.</em></span></h2></div>
+<ul class="gets">
+<li><b>A year of showing up for your kids.</b>You get all 13 Dad Challenges of 2027, 12 days each, with every day&rsquo;s job written for you.</li>
+<li><b>Four dads who hold you to it.</b>You take every challenge in a squad of five, and you all see who finished today&rsquo;s job.</li>
+<li><b>A new start every four weeks.</b>If you have a bad January, you start again on February&nbsp;6.</li>
+<li><b>Your Saturdays, birthdays and trips, planned for you.</b>You get DOTY Explorer too, so the app&rsquo;s concierge plans them and handles the reservations and gear.</li>
+<li><b>You never have to remember a start date.</b>One file puts all 13 starts on your phone calendar, with a reminder the night before.</li>
+</ul>
+<div class="box">
+<p class="stake">Without other dads in it with you, you&rsquo;ll probably be back to the old routine by February.</p>
+<div class="price"><s>$611</s><b>$197</b></div>
+<button class="yes" id="yes" type="button">Yes, add my founding year</button>
+<p class="fine" id="msg">One click charges the card you just used $197, one time. It doesn&rsquo;t&nbsp;renew.</p>
+<a class="no" id="no" href="/summit-monthly?p=all">No thanks</a>
+<p class="fine">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re happy.</p>
+</div>
+</div></section>
+<footer class="sf"><div class="sf-in"><span>&copy; 2026 Dad of the Year, LLC.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div></footer>
+<script>(function(){
+var u=new URLSearchParams(location.search), sid=u.get('session_id')||'';
+/* Keep everything the checkout passed along (p, r, session_id) for the next page. */
+var t=new URLSearchParams(location.search); if(!t.get('p'))t.set('p','all'); t.delete('review');
+/* A no on the year goes to the $47 every four weeks offer (Dirk's card, 17 Dec 2026). */
+var n=document.getElementById('no'); n.href='/summit-monthly?'+t.toString();
+function done(){var q=new URLSearchParams(t.toString());q.set('s','1');location.href='/start?'+q.toString();}
+document.querySelectorAll('.yes').forEach(function(y){y.addEventListener('click',function(){
+  if(u.get('review')==='1'){y.textContent='Review link: no charge';return;}
+  if(!sid){location.href='/start?'+t.toString();return;}
+  document.querySelectorAll('.yes').forEach(function(b){b.disabled=true;}); y.textContent='Adding it to your order';
+  fetch('/api/oto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,offer:'summit'})})
+   .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+   .then(function(x){
+     if(x.ok&&x.j.ok){done();return;}
+     /* No saved card or a decline: say so plainly and let him go on to his order. */
+     document.querySelectorAll('.yes').forEach(function(b){b.disabled=false;b.textContent='Yes, add my founding year';});
+     document.getElementById('msg').textContent='That didn\u2019t go through, and you weren\u2019t charged. Your order is safe. Reply to your receipt and we\u2019ll set up your founding year.';
+     document.getElementById('msg').scrollIntoView({block:'center'});
+   }).catch(function(){document.querySelectorAll('.yes').forEach(function(b){b.disabled=false;b.textContent='Yes, add my founding year';});});
+});});
+})();</script>
+</body>
+</html>

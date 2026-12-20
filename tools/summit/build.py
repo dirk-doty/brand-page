@@ -1,0 +1,58 @@
+# Builds public/summit.html and public/cal/summit.ics for the DOTY Summit founding year offer (17 Dec 2026).
+import datetime, html, os, re, sys
+REPO = sys.argv[1]
+CH = [
+ ("2027-01-09","Ten Minutes Each","Every day you spend ten minutes alone with each kid, and they pick what you do."),
+ ("2027-02-06","Phone Down","From dinner to bedtime your phone stays in a drawer."),
+ ("2027-03-06","Teach Them Tools","Every day you show them one real job with a real tool, and they do it."),
+ ("2027-04-03","Outside Before Dinner","Every day you get them outside for twenty minutes before dinner, rain or sun."),
+ ("2027-05-01","Move Together","Every day you and the kids do one hard physical thing together."),
+ ("2027-05-29","Build One Thing","You build one thing with them, a little every day, until it's done."),
+ ("2027-06-26","Call the Guys","Every day you and the kids pick one man who matters to you and call him."),
+ ("2027-07-24","Fire and Stars","Every day ends outside with them, at sunset, around a fire or under the stars."),
+ ("2027-08-21","Walk and Talk","Every day you take one of your kids on a walk, ask one question and listen."),
+ ("2027-09-18","Feed the Family","Every day you make part of a meal with them, and they do the real work."),
+ ("2027-10-16","Lend a Hand","Every day you and the kids do one job for someone outside your house."),
+ ("2027-11-13","Say Thanks","Every day you and the kids thank one person, out loud or with a note."),
+ ("2027-12-11","Start a Tradition","Every day you do one small Christmas thing with them that you'll do again next year."),
+]
+SEASONS = [
+ ("Winter","Show up at home.","The first challenge is the easiest of the year.","s-winter","A dad takes a selfie with his daughter and son beside their snowman.",0,3),
+ ("Spring","Get outside and work.","Your build starts on Memorial Day weekend.","s-spring","A dad and his son plant seeds in the garden.",3,6),
+ ("Summer","Slow down and talk.","You end the warmest nights of the year outside.","s-summer","A dad and his son stand by their tent at sunset.",6,9),
+ ("Fall","Give to other people.","The year ends with a tradition your family keeps.","s-fall","A dad and his daughter laugh at a farmers market stand.",9,13),
+]
+D = lambda s: datetime.date.fromisoformat(s)
+def md(d): return d.strftime('%b ') + str(d.day)
+e = html.escape
+def row(i):
+    d,n,t=CH[i]
+    return f'<li><span class="dt"><b>{i+1}</b>{md(D(d))}</span><div><h4>{e(n)}</h4><p>{e(t).replace("&#x27;","&rsquo;")}</p></div></li>'
+rows = ''.join(f'<div class="season"><img src="/images/summit/{img}.webp" width="800" height="600" alt="{e(alt)}" loading="lazy"><div class="sh"><span class="eb">{name} &middot; {"Challenges" if b-a>1 else "Challenge"} {a+1} to {b}</span><h3>{e(t1)}</h3><p>{e(t2)}</p></div><ol class="cal">{"".join(row(i) for i in range(a,b))}</ol></div>' for name,t1,t2,img,alt,a,b in SEASONS)
+
+# calendar: one all day event on each start day, reminder the night before
+ev=[]
+for i,(d,n,t) in enumerate(CH):
+    s=D(d); end=s+datetime.timedelta(days=12); close=s-datetime.timedelta(days=2)
+    tt=t.replace(",","\\,").replace(";","\\;")
+    desc=f"{tt} 12 days\\, one job a day\\, with your squad of five dads. Squad sign ups close {close.strftime('%a %b')} {close.day}."
+    ev.append("\r\n".join(["BEGIN:VEVENT",f"UID:doty-summit-2027-{i+1:02d}@doty.media","DTSTAMP:20261217T000000Z",
+      f"DTSTART;VALUE=DATE:{s:%Y%m%d}",f"DTEND;VALUE=DATE:{end:%Y%m%d}",f"SUMMARY:Dad Challenge {i+1}: 12 Days\\, {n}",
+      f"DESCRIPTION:{desc}","TRANSP:TRANSPARENT","BEGIN:VALARM","ACTION:DISPLAY",f"DESCRIPTION:Tomorrow: 12 Days\\, {n}","TRIGGER:-PT6H","END:VALARM","END:VEVENT"]))
+ics="\r\n".join(["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Dad of the Year//DOTY Summit 2027//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH",
+  "X-WR-CALNAME:DOTY Dad Challenges 2027","X-WR-CALDESC:Your 13 Dad Challenges for 2027. From Dad of the Year.","X-WR-TIMEZONE:America/Denver",*ev,"END:VCALENDAR"])+"\r\n"
+# fold long lines at 74 octets
+def fold(l):
+    out=[];b=l.encode()
+    while len(b)>74:
+        cut=74
+        while (b[cut]&0xC0)==0x80: cut-=1
+        out.append(b[:cut].decode()); b=b' '+b[cut:]
+    out.append(b.decode()); return "\r\n".join(out)
+ics="\r\n".join(fold(l) for l in ics.split("\r\n"))
+open(os.path.join(REPO,'public/cal/summit.ics'),'w',newline='').write(ics)
+
+page=open(os.path.join(os.path.dirname(__file__),'summit.tpl.html')).read().replace('{{ROWS}}',rows)
+open(os.path.join(REPO,'public/summit.html'),'w').write(page)
+open(os.path.join(REPO,'public/summit-monthly.html'),'w').write(open(os.path.join(os.path.dirname(__file__),'monthly.tpl.html')).read())
+print('ok', len(CH))
