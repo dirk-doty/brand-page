@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DOTY Summit founding year</title>
+<title>DOTY Summit founding member</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="/images/mono-pine.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +37,7 @@ em{font-style:italic;color:#FFB413}
 @supports (font-size:1cqw){.hero-c{container-type:inline-size}.hero h1{font-size:min(52px,8.1cqw)}}
 .sub{font-family:'Libre Baskerville',Georgia,serif;font-size:18px;line-height:1.55;margin:0 0 20px;max-width:560px;text-wrap:pretty}
 .sub b{font-style:italic}
+.sub strong{font-weight:700}
 .facts{list-style:none;margin:0 0 22px;padding:0;display:flex}
 .facts li{padding:0 22px;border-left:1px solid rgba(245,246,225,.28)}
 .facts li:first-child{padding-left:0;border-left:0}
@@ -47,12 +48,22 @@ em{font-style:italic;color:#FFB413}
 .price b{font-family:'Libre Baskerville',Georgia,serif;font-size:54px;line-height:1}
 .why{font-size:16px;line-height:1.55;color:rgba(245,246,225,.85);margin:0 0 18px;max-width:520px;text-wrap:pretty}
 .yes{display:block;width:100%;max-width:520px;border:0;cursor:pointer;background:#FF6B01;color:#fff;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:17px;letter-spacing:.14em;text-transform:uppercase;padding:22px 24px;text-wrap:balance}
+.hero .yes{letter-spacing:.1em}
 .yes[disabled]{opacity:.6;cursor:wait}
 .yes:focus-visible,.no:focus-visible{outline:3px solid #FFB413;outline-offset:3px}
 .fine{font-size:15px;line-height:1.5;color:rgba(245,246,225,.72);margin:12px 0 0;max-width:520px}
 /* light sections */
 .lt{background:#F5F6E1;color:#022822}
 .sec{padding:88px 0}
+/* Three sample days from Challenge 1 (20 Dec 2026, Dirk: the page needs high level info on what he does each day). */
+.days{padding-bottom:0}
+.twsec{padding-top:72px}
+.d3{list-style:none;margin:0 auto;padding:0;max-width:1000px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.d3 li{background:#fff;border:1px solid rgba(2,40,34,.12);border-top:6px solid #FFB413;padding:24px 24px 26px}
+.d3 .dn{display:block;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#006C4C;white-space:nowrap}
+.d3 b{display:block;font-family:'Libre Baskerville',Georgia,serif;font-size:21px;line-height:1.25;margin:10px 0 8px;text-wrap:balance}
+.d3 p{margin:0;font-size:16px;line-height:1.55;text-wrap:pretty}
+.under2{max-width:1000px;margin:26px auto 0;text-align:center;font-size:16px;line-height:1.55;text-wrap:balance}
 .head{max-width:760px;margin:0 auto 44px;text-align:center}
 .head h2{font-size:clamp(28px,3.4vw,44px);line-height:1.15;margin-top:12px}
 .lt .eb{color:#006C4C}
@@ -116,7 +127,8 @@ em{font-style:italic;color:#FFB413}
 .box .yes,.box .fine{margin-left:auto;margin-right:auto}
 .no{display:inline-block;margin:18px 0 4px;font-size:16px;color:#F5F6E1;padding:6px}
 .sf{background:#0D3B2E}.sf-in{max-width:1280px;margin:0 auto;padding:30px 24px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,246,225,.6)}.sf a{color:rgba(245,246,225,.6)}
-@container (max-width:400px){.hero .yes{font-size:16px;letter-spacing:.1em;padding:20px 12px}.facts li{padding:0 14px}.facts b{font-size:26px}.facts span{font-size:10.5px;letter-spacing:.1em}}
+@container (max-width:410px){.hero .yes{font-size:min(16px,4.55cqw);letter-spacing:.06em;padding:20px 12px}}
+@container (max-width:400px){.facts li{padding:0 14px}.facts b{font-size:26px}.facts span{font-size:10.5px;letter-spacing:.1em}}
 @container (max-width:312px){.facts li{padding:0 9px}.facts span{font-size:10px;letter-spacing:.06em}}
 @media (min-width:1180px){
  /* The real challenge screen stands on the seam between the words and the photo, clear of the dad and the kids. */
@@ -144,11 +156,14 @@ em{font-style:italic;color:#FFB413}
  .twice,.seasons,.rem,.squad{grid-template-columns:minmax(0,1fr)}
  .rem{gap:34px}.squad{gap:40px}.squad .ph{order:2}
  .sec{padding:64px 0}
+ .days{padding-bottom:0}.twsec{padding-top:52px}
+ .d3{grid-template-columns:minmax(0,1fr);gap:14px;max-width:560px}
+ .d3 li{padding:20px 20px 22px}
 }
-@media (max-width:370px){.yes{letter-spacing:.08em!important}}
+@media (max-width:370px){.box .yes{letter-spacing:.08em}}
 @media (max-width:480px){
  .head h2,.squad h2{font-size:6.6vw}
- .sh .eb{letter-spacing:.12em;white-space:nowrap}
+ .sh .eb,.days .eb{letter-spacing:.12em;white-space:nowrap}
  .price b{font-size:44px}
  .yes{padding:18px 16px;font-size:16px}
  .card{padding:24px 20px 28px}
@@ -172,18 +187,18 @@ em{font-style:italic;color:#FFB413}
 <script src="/px.js" defer></script>
 </head>
 <body>
-<div class="okbar"><span class="ok"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BFF3D3"/><path d="M6.5 12.5l3.6 3.6 7.4-7.6" fill="none" stroke="#022822" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Your order is in</span><span class="ok2">You just planned 52 Saturdays</span></div>
+<div class="okbar"><span class="ok"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BFF3D3"/><path d="M6.5 12.5l3.6 3.6 7.4-7.6" fill="none" stroke="#022822" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Your order is in</span></div>
 <header class="hero">
 <div class="hero-t">
 <div class="logo"><img src="/images/logo-canvas.svg" alt="Dad of the Year"></div>
 <div class="hero-c">
-<div class="eb">DOTY Summit &middot; Founding&nbsp;year</div>
-<h1><span class="nw">What will your kids</span> <span class="nw">remember about <em>2027</em>?</span></h1>
-<p class="sub"><b>DOTY Summit</b> is 13 Dad Challenges in 2027. Each day you get one small thing to do with your kids. Day 1 is ten minutes alone with each of them. Your squad of dads sees if you did&nbsp;it.</p>
+<div class="eb">You just planned 52&nbsp;Saturdays</div>
+<h1><span class="nw">Now take on</span> <span class="nw">13 Dad Challenges</span> <span class="nw">with a squad of <em>dads</em></span></h1>
+<p class="sub">With <b>DOTY Summit</b>, you get <strong>one small thing to do with your kids</strong> every day of a challenge. <strong>Your squad of dads sees if you did&nbsp;it.</strong></p>
 <ul class="facts"><li><b>13</b><span>challenges</span></li><li><b>12</b><span>days each</span></li><li><b>Jan&nbsp;9</b><span>start date</span></li></ul>
 <div class="price"><s>$611</s><b>$197</b></div>
-<p class="why">At $47 every four weeks, the year is $611. Your founding year is $197, paid once. This page is the only place we offer&nbsp;it.</p>
-<button class="yes" type="button">Yes, add my founding year</button>
+<p class="why">At $47 every four weeks, the year is $611. Founding members pay $197 once. This page is the only place we offer&nbsp;it.</p>
+<button class="yes" type="button">Yes, make me a founding member</button>
 <p class="fine">One click charges the card you just used $197, one time. It doesn&rsquo;t&nbsp;renew.</p>
 </div>
 </div>
@@ -191,7 +206,17 @@ em{font-style:italic;color:#FFB413}
 <figure class="hero-p"><img src="/images/summit/c2.webp" width="540" height="1114" alt="Day 4 of a Dad Challenge in the Dad of the Year app, with three of five dads in the squad done."></figure>
 </header>
 
-<section class="lt sec"><div class="wrap">
+<section class="lt sec days"><div class="wrap">
+<div class="head"><div class="eb">Challenge 1 &middot; Ten&nbsp;Minutes&nbsp;Each</div><h2><span class="nw">Here&rsquo;s what you do</span> <span class="nw">your first <em>three days</em></span></h2></div>
+<ol class="d3">
+<li><span class="dn">Day 1 &middot; Sat, Jan 9</span><b>Your first ten minutes</b><p>Tell each kid they get ten minutes alone with you, and they pick what you do. Set a timer and follow their&nbsp;lead.</p></li>
+<li><span class="dn">Day 2 &middot; Sun, Jan 10</span><b>Say what you see</b><p>Put your phone in another room. Say out loud what they&rsquo;re doing as they do it. Hold your&nbsp;questions.</p></li>
+<li><span class="dn">Day 3 &middot; Mon, Jan 11</span><b>Copy what they do</b><p>Do what they do and play by their rules. They&rsquo;re the boss for ten&nbsp;minutes.</p></li>
+</ol>
+<p class="under2">Each day takes about ten minutes a kid. You mark it done, and your squad sees&nbsp;it.</p>
+</div></section>
+
+<section class="lt sec twsec"><div class="wrap">
 <div class="head"><div class="eb">6:50pm</div><h2><span class="nw">The same Monday night</span> <span class="nw">at your house, <em>twice</em></span></h2></div>
 <div class="twice">
 <div class="card off"><div class="lab">Without a squad</div>
@@ -237,13 +262,13 @@ em{font-style:italic;color:#FFB413}
 <p class="big">When you do it alone, nobody knows if you skip&nbsp;Tuesday.</p>
 <p>Your squad is up to five dads who joined Summit too, and you all do the same challenge on the same days. You mark each day done when you finish, and your squad sees it. You see who else finished, and you can trade a line.</p>
 <p>Have buddies you&rsquo;d pick? Once they join, reply to your welcome email and we&rsquo;ll put you in the same&nbsp;squad.</p>
-<p>We start Challenge 1 on Saturday, January 9, with or without the app.</p>
+<p>We start Challenge 1 on Saturday, January&nbsp;9.</p>
 </div>
 <div class="ph"><img src="/images/summit/c2.webp" width="540" height="1114" alt="A challenge day in the Dad of the Year app: day 4 of 12, and three of five dads in the squad are done." loading="lazy"></div>
 </div></section>
 
 <section class="lt sec"><div class="wrap buy">
-<div class="head"><div class="eb">Your founding year</div><h2><span class="nw">Your kids are watching.</span> <span class="nw"><em>Be the one</em></span> <span class="nw"><em>they count on.</em></span></h2></div>
+<div class="head"><div class="eb">Founding member</div><h2><span class="nw">Your kids are watching.</span> <span class="nw"><em>Be the one</em></span> <span class="nw"><em>they count on.</em></span></h2></div>
 <ul class="gets">
 <li><b>A year of showing up for your kids.</b>You get all 13 Dad Challenges of 2027, 12 days each, with every day planned for you.</li>
 <li><b>Dads who hold you to it.</b>You take every challenge in a squad of up to five Summit dads, and you all see who finished each day.</li>
@@ -254,7 +279,7 @@ em{font-style:italic;color:#FFB413}
 <div class="box">
 <p class="stake">Without other dads in it with you, you&rsquo;ll probably be back to the old routine by February.</p>
 <div class="price"><s>$611</s><b>$197</b></div>
-<button class="yes" id="yes" type="button">Yes, add my founding year</button>
+<button class="yes" id="yes" type="button">Yes, make me a founding member</button>
 <p class="fine" id="msg">One click charges the card you just used $197, one time. It doesn&rsquo;t&nbsp;renew.</p>
 <a class="no" id="no" href="/summit-monthly?p=all">No thanks</a>
 <p class="fine">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re happy.</p>
@@ -282,14 +307,14 @@ document.querySelectorAll('.yes').forEach(function(y){y.addEventListener('click'
      if(x.ok&&x.j.ok){cap('summit added',{offer:'summit'});done();return;}
      failed(x);
      /* No saved card or a decline: say so plainly and let him go on to his order. */
-     document.querySelectorAll('.yes').forEach(function(b){b.disabled=false;b.textContent='Yes, add my founding year';});
-     document.getElementById('msg').textContent='That didn\u2019t go through, and you weren\u2019t charged. Your order is safe. Reply to your receipt and we\u2019ll set up your founding year.';
+     document.querySelectorAll('.yes').forEach(function(b){b.disabled=false;b.textContent='Yes, make me a founding member';});
+     document.getElementById('msg').textContent='That didn\u2019t go through, and you weren\u2019t charged. Your order is safe. Reply to your receipt and we\u2019ll make you a founding member.';
      document.getElementById('msg').scrollIntoView({block:'center'});
    }).catch(function(){
      /* No answer from our server (a dropped connection or a server error). Stripe's idempotency key makes a second tap safe. */
      cap('summit charge failed',{offer:'summit',error:'no-answer'});
-     document.querySelectorAll('.yes').forEach(function(b){b.disabled=false;b.textContent='Yes, add my founding year';});
-     document.getElementById('msg').textContent='That didn\u2019t go through. Your order is safe. Tap the button again, or reply to your receipt and we\u2019ll set up your founding year.';
+     document.querySelectorAll('.yes').forEach(function(b){b.disabled=false;b.textContent='Yes, make me a founding member';});
+     document.getElementById('msg').textContent='That didn\u2019t go through. Your order is safe. Tap the button again, or reply to your receipt and we\u2019ll make you a founding member.';
      document.getElementById('msg').scrollIntoView({block:'center'});
    });
 });});

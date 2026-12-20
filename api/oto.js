@@ -10,7 +10,7 @@ import { OURS, userData, sendEvent } from './_meta.js';
 // Two one click offers after checkout (17 Dec 2026): The Dad Council, then the DOTY Summit founding year.
 const OFFERS = {
   council: { cents: 3900, tag: 26905653, sku: 'dad-council', name: 'The Dad Council', key: 'oto-council-', event: 'purchase_council_', url: 'https://doty.media/council' },
-  summit: { cents: 19700, tag: 27516288, sku: 'summit-founding-2027', name: 'DOTY Summit founding year', key: 'oto-summit-', event: 'purchase_summit_', url: 'https://doty.media/summit' },
+  summit: { cents: 19700, tag: 27516288, sku: 'summit-founding-2027', name: 'DOTY Summit founding member', key: 'oto-summit-', event: 'purchase_summit_', url: 'https://doty.media/summit' },
   // Shown only after a no on the year (Dirk's card, 17 Dec 2026): $47 today, then $47 every four weeks on each challenge start date from Sat Feb 6 2027.
   monthly: { cents: 4700, tag: 27528321, sku: 'summit-monthly-founding', name: 'DOTY Summit founding monthly', key: 'oto-monthly-', event: 'purchase_monthly_', url: 'https://doty.media/summit-monthly',
     price: 'price_1UnpTiRSkOmNEmox5crU9X6O', first: 'price_1UnpTiRSkOmNEmoxit1VXPjq' },
