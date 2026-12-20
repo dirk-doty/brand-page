@@ -7,6 +7,8 @@
 // is also sent to Meta as a server Purchase with event_id purchase_<session id>, matching the browser Pixel.
 // Optional: META_TEST_CODE (Events Manager > Test events). While set, our own orders show up there as test events.
 import { OURS, userData, sendEvent } from './_meta.js';
+import { buyerToAttio, mtDate } from './_attio.js';
+// Optional: ATTIO_API_KEY. When set, every real paid order puts the buyer on the Attio Dads list as a Buyer (20 Dec 2026).
 
 const PRICES = {
   price_1UUtpoRSkOmNEmoxmnO1G44Z: 'deck',   // Dad Shift $29
@@ -97,6 +99,16 @@ export default async function handler(req, res) {
   } else if (bought.has('b52')) {
     const q = await kit(`/sequences/${PLAYBOOK_SEQUENCE}/subscribers`, kitKey, { email_address: email });
     out.sequence = q.status;
+  }
+  // Attio: the buyer on the Dads list, stage Buyer, with what he bought (20 Dec 2026). Our own and free test orders stay out,
+  // except a +attiotest address, which is how we test this step. Attio trouble never stops the order.
+  const attioKey = process.env.ATTIO_API_KEY;
+  const realOrder = session.payment_status === 'paid' && (session.amount_total || 0) > 0 && !OURS(email);
+  if (attioKey && (realOrder || /\+attiotest@/i.test(email))) {
+    const titles = { deck: 'Dad Shift', phone: 'The Phone Talk', reset: 'The Reset', b52: '52 Saturday Mornings', rainy: 'The Rainy Day', council: 'The Dad Council' };
+    const products = system ? ['The Saturday System', ...(bought.has('rainy') ? ['The Rainy Day'] : [])] : [...bought].map((k) => titles[k]);
+    try { out.attio = await buyerToAttio(attioKey, { email, name: session.customer_details?.name, products, date: mtDate(session.created) }); }
+    catch (e) { out.attio = { error: String(e && e.message || e) }; }
   }
   // Server side Purchase for Meta, with every customer detail Stripe has, hashed (11 Dec 2026: Meta flagged Purchases without email).
   // Free test orders (100 percent off code, amount 0) and our own orders (any @doty.media address or dirk.watters@gmail.com) are not
