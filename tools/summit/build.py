@@ -4,7 +4,7 @@ REPO = sys.argv[1]
 CH = [
  ("2027-01-09","Ten Minutes Each","Every day you spend ten minutes alone with each kid, and they pick what you do."),
  ("2027-02-06","Phone Down","From dinner to bedtime your phone stays in a drawer."),
- ("2027-03-06","Teach Them Tools","Every day you show them one real job with a real tool, and they do it."),
+ ("2027-03-06","Teach Them Tools","Every day you hand them one real tool, show them how it works, and they use it."),
  ("2027-04-03","Outside Before Dinner","Every day you get them outside for twenty minutes before dinner, rain or sun."),
  ("2027-05-01","Move Together","Every day you and the kids do one hard physical thing together."),
  ("2027-05-29","Build One Thing","You build one thing with them, a little every day, until it's done."),
@@ -12,7 +12,7 @@ CH = [
  ("2027-07-24","Fire and Stars","Every day ends outside with them, at sunset, around a fire or under the stars."),
  ("2027-08-21","Walk and Talk","Every day you take one of your kids on a walk, ask one question and listen."),
  ("2027-09-18","Feed the Family","Every day you make part of a meal with them, and they do the real work."),
- ("2027-10-16","Lend a Hand","Every day you and the kids do one job for someone outside your house."),
+ ("2027-10-16","Lend a Hand","Every day you and the kids do one thing to help someone outside your house."),
  ("2027-11-13","Say Thanks","Every day you and the kids thank one person, out loud or with a note."),
  ("2027-12-11","Start a Tradition","Every day you do one small Christmas thing with them that you'll do again next year."),
 ]
@@ -35,7 +35,7 @@ ev=[]
 for i,(d,n,t) in enumerate(CH):
     s=D(d); end=s+datetime.timedelta(days=12); close=s-datetime.timedelta(days=2)
     tt=t.replace(",","\\,").replace(";","\\;")
-    desc=f"{tt} 12 days\\, one job a day\\, with your squad of five dads. Squad sign ups close {close.strftime('%a %b')} {close.day}."
+    desc=f"{tt} 12 days\\, one small thing a day with your kids\\, and your squad of dads does it too. Squad sign ups close {close.strftime('%a %b')} {close.day}."
     ev.append("\r\n".join(["BEGIN:VEVENT",f"UID:doty-summit-2027-{i+1:02d}@doty.media","DTSTAMP:20261217T000000Z",
       f"DTSTART;VALUE=DATE:{s:%Y%m%d}",f"DTEND;VALUE=DATE:{end:%Y%m%d}",f"SUMMARY:Dad Challenge {i+1}: 12 Days\\, {n}",
       f"DESCRIPTION:{desc}","TRANSP:TRANSPARENT","BEGIN:VALARM","ACTION:DISPLAY",f"DESCRIPTION:Tomorrow: 12 Days\\, {n}","TRIGGER:-PT6H","END:VALARM","END:VEVENT"]))
