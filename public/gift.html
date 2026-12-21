@@ -67,7 +67,7 @@ legend{padding:0;margin-bottom:8px}
 </style>
 <script>window.DOTY_PAGE='gift';
 /* Her Kit id and email come in the link. Keep them for the form and take them out of the address before PostHog and the Pixel read it. */
-(function(){try{var q=new URLSearchParams(location.search);window.GIFT_Q={s:q.get('s')||q.get('ck_subscriber_id')||'',e:q.get('e')||'',demo:q.get('demo')==='1',after:q.get('after')==='1'};
+(function(){try{var q=new URLSearchParams(location.search);window.GIFT_Q={s:q.get('s')||q.get('ck_subscriber_id')||'',e:q.get('e')||'',demo:q.get('demo')==='1',after:q.get('after')==='1',jan:q.get('jan')==='1'};
 ['s','e','ck_subscriber_id'].forEach(function(k){q.delete(k);});var t=q.toString();history.replaceState(null,'',location.pathname+(t?'?'+t:''));}catch(x){window.GIFT_Q={s:'',e:''};}})();</script>
 <script src="/ph.js" defer></script>
 <script src="/px.js" defer></script>
@@ -103,7 +103,7 @@ legend{padding:0;margin-bottom:8px}
 <button class="lnk" id="d-edit" type="button">Change his name or email</button>
 </div>
 </div>
-<figure class="photo"><img src="/images/gift-xmas-record.webp" width="960" height="1200" alt="A dad and his two kids put a record on the record player by the Christmas tree."></figure>
+<figure class="photo"><img id="ph" src="/images/gift-xmas-record.webp" width="960" height="1200" alt="A dad and his two kids put a record on the record player by the Christmas tree."></figure>
 </div>
 </div></section>
 <footer class="sf"><div class="sf-in"><span>&copy; 2026 Dad of the Year, LLC.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div></footer>
@@ -123,7 +123,9 @@ function noXmas(){
   var n=document.querySelector('input[value=now]'); n.checked=true;
   $('lead').textContent='Tell us who he is. We\u2019ll email him the playbook, the calendar and the audio cards right away. Then Set for Saturday comes to him every\u00a0Monday.';
 }
-if(Date.now()>=XMAS||Q.after)noXmas();
+if(Date.now()>=XMAS||Q.after||Q.jan)noXmas();
+/* From New Year's Day the page shows a photo for any time of year. */
+if(Date.now()>=new Date(2027,0,1).getTime()||Q.jan){var ph=$('ph');ph.src='/images/gift-52-photo.webp';ph.width=1000;ph.height=1210;ph.alt='A dad and his kid sit on a rock above a mountain valley.';}
 function first(n){return String(n||'').split(' ')[0];}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
 function show(g){
