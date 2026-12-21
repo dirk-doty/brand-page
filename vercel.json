@@ -115,6 +115,19 @@
           "value": "public, max-age=3600"
         }
       ]
+    },
+    {
+      "source": "/media-kit.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"DOTY_Media_Kit.pdf\""
+        }
+      ]
     }
   ]
 }
