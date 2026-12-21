@@ -1,4 +1,4 @@
-// Attio helpers shared by /api/dadscore (leads), /api/stripe-webhook and /api/oto (buyers).
+// Attio helpers shared by /api/dadscore and /api/join (leads), /api/stripe-webhook and /api/oto (buyers).
 
 const ATTIO_LIST = 'dads';
 
@@ -18,7 +18,8 @@ async function attio(key, method, path, body) {
 // Find the person by email, or make him. A person who is already in Attio keeps the name he has there
 // (a buyer's full name is never cut down to the first name he typed on the scorecard).
 // Then put him on the Dads list, or update his entry. A dad already on the list keeps his stage and source.
-export async function toAttio(key, { email, first_name, values, stage = 'Lead' }) {
+// source: an option on the Dads list "Source" select.
+export async function toAttio(key, { email, first_name, values, stage = 'Lead', source = 'Dad Score' }) {
   const out = {};
   const found = await attio(key, 'POST', '/objects/people/records/query', { filter: { email_addresses: email }, limit: 1 });
   let id = found.json && found.json.data && found.json.data[0] && found.json.data[0].id.record_id;
@@ -41,7 +42,7 @@ export async function toAttio(key, { email, first_name, values, stage = 'Lead' }
     out.entry = (await attio(key, 'PATCH', `/lists/${ATTIO_LIST}/entries/${mine.entry_id}`, { data: { entry_values: values } })).status;
   } else {
     out.entry = (await attio(key, 'POST', `/lists/${ATTIO_LIST}/entries`, {
-      data: { parent_record_id: id, parent_object: 'people', entry_values: { stage, source: 'Dad Score', ...values } },
+      data: { parent_record_id: id, parent_object: 'people', entry_values: { stage, source, ...values } },
     })).status;
     out.new_entry = true;
   }

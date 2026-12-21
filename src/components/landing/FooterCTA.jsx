@@ -2,16 +2,12 @@ import { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
-// Sign up at https://formspree.io, create a form, and replace this with your form endpoint.
-// Example: 'https://formspree.io/f/abcdefgh'
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdajgrkj';
-
-// Sent with each signup so Formspree keeps a record of exactly what the person agreed to, and when.
+// Sent with each signup so the person's Kit record says exactly what they agreed to, and when (api/join.js adds the time).
 // Update these dates whenever the Terms of Use or Privacy Policy effective date changes.
 const CONSENT_RECORD = {
   consent: 'By joining, you agree to receive emails from Dad of the Year and to our Terms of Use. Unsubscribe anytime. See our Privacy Policy.',
   terms_effective: '2026-10-01',
-  privacy_effective: '2026-10-01',
+  privacy_effective: '2026-12-21',
 };
 
 export default function FooterCTA() {
@@ -27,30 +23,23 @@ export default function FooterCTA() {
     e.preventDefault();
     if (!email.trim() || submitting) return;
     setError('');
-
-    if (FORMSPREE_ENDPOINT) {
-      setSubmitting(true);
-      try {
-        const res = await fetch(FORMSPREE_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          // _gotcha is Formspree's honeypot: bots fill it in and Formspree silently drops the submission.
-          body: JSON.stringify({ email, ...CONSENT_RECORD, _gotcha: honeypotRef.current?.value ?? '' }),
-        });
-        if (res.ok) {
-          setSubmitted(true);
-        } else {
-          setError('Something went wrong. Please try again.');
-        }
-      } catch {
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/join', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        // _gotcha is the spam trap below: only bots fill it in, and api/join.js drops those quietly.
+        body: JSON.stringify({ email, ...CONSENT_RECORD, _gotcha: honeypotRef.current?.value ?? '' }),
+      });
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
         setError('Something went wrong. Please try again.');
-      } finally {
-        setSubmitting(false);
       }
-    } else {
-      // Mailto fallback until Formspree endpoint is configured
-      window.location.href = `mailto:howdy@doty.media?subject=DOTY%20List%20Signup&body=Please%20add%20me%20to%20the%20list%3A%20${encodeURIComponent(email)}`;
-      setSubmitted(true);
+    } catch {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setSubmitting(false);
     }
   };
 

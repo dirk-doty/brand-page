@@ -2,7 +2,7 @@ import LegalLayout, { LegalSection } from '../components/legal/LegalLayout';
 
 export default function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" effectiveDate="October 1, 2026">
+    <LegalLayout title="Privacy Policy" effectiveDate="December 21, 2026">
       <LegalSection title="Who We Are">
         <p>
           This website, doty.media, is operated by Dad of the Year, LLC (&ldquo;DOTY,&rdquo; &ldquo;we,&rdquo;
@@ -40,8 +40,11 @@ export default function PrivacyPolicy() {
         <p>We rely on a small number of service providers to run the site:</p>
         <ul>
           <li>
-            <strong>Formspree</strong> receives and stores the email address you submit through our signup form
-            on our behalf.
+            <strong>Kit</strong> receives and stores the email address you submit through our signup form on our
+            behalf, and sends our emails.
+          </li>
+          <li>
+            <strong>Attio</strong> keeps our contact list, which includes that email address.
           </li>
           <li>
             <strong>Vimeo</strong> hosts the video embedded on our home page. We load it with Vimeo&rsquo;s
