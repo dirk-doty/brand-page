@@ -80,7 +80,7 @@ export default function FooterCTA() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your email address"
-                  className="flex-1 bg-transparent font-body text-lg text-white placeholder:text-white/60 focus:outline-none"
+                  className="flex-1 min-w-0 bg-transparent font-body text-base min-[375px]:text-lg text-white placeholder:text-white/60 focus:outline-none"
                   required
                 />
                 <button
