@@ -13,6 +13,7 @@ const CONSENT_RECORD = {
 export default function FooterCTA() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [unsubscribed, setUnsubscribed] = useState(false); // he left the list before, so Kit won't email him yet
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const ref = useRef(null);
@@ -32,6 +33,8 @@ export default function FooterCTA() {
         body: JSON.stringify({ email, ...CONSENT_RECORD, _gotcha: honeypotRef.current?.value ?? '' }),
       });
       if (res.ok) {
+        const answer = await res.json().catch(() => ({}));
+        setUnsubscribed(answer.active === false);
         setSubmitted(true);
       } else {
         setError('Something went wrong. Please try again.');
@@ -110,9 +113,18 @@ export default function FooterCTA() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="inline-block border border-doty-orange/40 px-8 py-4"
+                className={`inline-block border border-doty-orange/40 py-4 ${unsubscribed ? 'px-5 sm:px-8' : 'px-8'}`}
               >
-                <p className="font-display text-white text-xl"><span className="whitespace-nowrap">You’re in.</span>{' '}<span className="whitespace-nowrap">Watch your inbox.</span></p>
+                {unsubscribed ? (
+                  <p className="font-display text-white text-xl">
+                    <span className="whitespace-nowrap">One more step.</span>{' '}
+                    <span className="whitespace-nowrap">Email <a href="mailto:howdy@doty.media" className="underline underline-offset-4 decoration-1 hover:text-doty-gold transition-colors">howdy@doty.media</a></span>{' '}
+                    <span className="whitespace-nowrap">and we’ll get you</span>{' '}
+                    <span className="whitespace-nowrap">back on the list.</span>
+                  </p>
+                ) : (
+                  <p className="font-display text-white text-xl"><span className="whitespace-nowrap">You’re in.</span>{' '}<span className="whitespace-nowrap">Watch your inbox.</span></p>
+                )}
               </motion.div>
             )}
             {error && <p className="font-body text-red-300 text-xs mt-2">{error}</p>}

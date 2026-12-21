@@ -9,6 +9,10 @@
 // The box says "You're in" only when this answers 200. If Kit fails we answer an error, so he sees "Please try again"
 // and no signup is lost quietly. Safe to send twice: the subscriber, the tag and the Attio entry are found, never doubled.
 //
+// A dad who unsubscribed before stays unsubscribed: Kit won't email him until he confirms from his own inbox. We answer
+// active: false and the box asks him to write to howdy@. To bring him back, add him to a Kit form (Newsletter site,
+// 10144460). Kit then emails him a link to confirm.
+//
 // Needs KIT_API_KEY. ATTIO_API_KEY is optional: without it Attio is skipped and Kit still works.
 
 import { toAttio } from './_attio.js';
@@ -96,10 +100,10 @@ export default async function handler(req, res) {
   if (saved) out.fields = saved.status;
   if (attio) out.attio = attio;
   if ([out.tag, out.fields, attio && attio.person, attio && attio.entry].some((c) => typeof c === 'number' && c >= 300)) console.error('join: a call failed', JSON.stringify(out));
-  // Kit won't email a dad who unsubscribed before until he confirms, so leave a line to find him by.
-  if (dad.state !== 'active') console.warn('join: signed up again but Kit has him as not active', JSON.stringify(out));
+  const active = dad.state === 'active';
+  if (!active) console.warn('join: signed up again but Kit has him as not active', JSON.stringify(out));
 
   // Without the tag he would sit in Kit where no one looks, so that counts as a failure too.
   if (out.tag >= 300) return res.status(502).json({ error: 'kit' });
-  return res.status(200).json({ ok: true });
+  return res.status(200).json(active ? { ok: true } : { ok: true, active: false });
 }

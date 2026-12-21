@@ -15,11 +15,13 @@ export default function PrivacyPolicy() {
         <p>
           We ask for your email address when you join our list. If you take the Dad Score, we also ask for your
           first name and your answers. When you buy from us, Stripe takes your name, email address, billing
-          address and card.
+          address and card. If you start an order and don&rsquo;t finish it, Stripe may still give us your name
+          and email address.
         </p>
         <p>
           The Meta Pixel and PostHog set cookies on our pages. They show us which pages people visit and what
-          they click. You can block or clear cookies in your browser settings.
+          they click. Stripe sets cookies on the pages with our card form, to stop fraud. You can block or clear
+          cookies in your browser settings.
         </p>
         <p>
           We also collect anonymous, aggregated usage statistics through Vercel Web Analytics, such as which pages
@@ -34,9 +36,10 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="Why We Collect It">
         <p>
-          We use your email address to send you what you bought, our emails and our offers. We use your Dad Score
-          answers to work out your score and send your results. We use the Meta Pixel to see how our ads do. We
-          use PostHog and Vercel to see how people use the site, so we can make it better.
+          We use your email address to send you what you bought, our emails and our offers. If you don&rsquo;t
+          finish an order, we may email you a link to finish it. We use your Dad Score answers to work out your
+          score and send your results. We use the Meta Pixel to see how our ads do and to help Meta pick who sees
+          them. We use PostHog and Vercel to see how people use the site, so we can make it better.
         </p>
       </LegalSection>
 
@@ -44,28 +47,32 @@ export default function PrivacyPolicy() {
         <p>We rely on a small number of service providers to run the site:</p>
         <ul>
           <li>
-            <strong>Kit</strong> stores your name, email address, Dad Score and what you bought, and sends our
-            emails. It shows us which emails you open and which links you click.
+            <strong>Kit</strong> stores your name, email address, Dad Score, answers and what you bought. It sends
+            our emails and shows us which ones you open and which links you click.
           </li>
           <li>
-            <strong>Attio</strong> keeps our contact list, with those same details and your Dad Score answers.
+            <strong>Attio</strong> keeps our contact list, with those same details.
           </li>
           <li>
             <strong>Stripe</strong> takes your payment and stores your card. We never see your full card number.
+            Stripe also gets your IP address and browser type when our card form loads, even if you don&rsquo;t
+            buy.
           </li>
           <li>
             <strong>Meta</strong> owns Facebook and Instagram. Its Pixel sets cookies and sees which of our pages
-            you visit. When you buy, we send Meta the price, your IP address and your browser type. We also send a
-            scrambled copy of your name, email address, city, state, ZIP code and country. Meta uses this to match
-            the order to an ad.
+            you visit, when you take the Dad Score and when you start an order. When you buy, we send Meta what
+            you bought, the price, your IP address and your browser type. We also send a scrambled copy of your
+            name, email address, city, state, ZIP code and country. Meta uses this to match orders to ads and to
+            pick who sees our ads. You can limit that in your Facebook or Instagram settings.
           </li>
           <li>
-            <strong>PostHog</strong> records visits to most of our pages, such as what people click and how far
-            they scroll. It sets cookies, receives your IP address and hides what you type.
+            <strong>PostHog</strong> records your visits to most of our pages, so we can play them back. It sees
+            what you click, how far you scroll, your Dad Score, your answers and the first name on your results
+            page. PostHog sets cookies, gets your IP address and hides what you type.
           </li>
           <li>
-            <strong>Google</strong> supplies the fonts on some of our pages and receives your IP address when they
-            load.
+            <strong>Google</strong> runs our email and supplies the fonts on some of our pages. It gets your IP
+            address when the fonts load.
           </li>
           <li>
             <strong>Vimeo</strong> hosts the video embedded on our home page. We load it with Vimeo&rsquo;s
@@ -75,14 +82,21 @@ export default function PrivacyPolicy() {
           <li>
             <strong>Vercel</strong> hosts this website and provides the analytics described above.
           </li>
+          <li>
+            <strong>Formspree</strong> took sign ups on our home page until December 21, 2026, and stored those
+            email addresses.
+          </li>
         </ul>
-        <p>Each of these providers handles information under its own privacy policy.</p>
+        <p>
+          Each of these providers handles information under its own privacy policy. So does any site we link to,
+          such as the shops on our gear page.
+        </p>
       </LegalSection>
 
       <LegalSection title="We Don’t Sell Your&nbsp;Information">
         <p>
-          We don&rsquo;t sell, rent or trade your personal information. We share it only with the companies listed
-          above, for the reasons listed above.
+          We don&rsquo;t sell, rent or trade your personal information. We share it with the companies listed above,
+          for the reasons listed above.
         </p>
       </LegalSection>
 
@@ -107,8 +121,8 @@ export default function PrivacyPolicy() {
           &ldquo;What We Collect&rdquo; above lists the personal information we collect. &ldquo;Third
           Parties&rdquo; lists the companies we share it with. You can review or request changes to your
           information by emailing{' '}
-          <a href="mailto:howdy@doty.media">howdy@doty.media</a>. We will notify you of material changes to this
-          policy as described below.
+          <a href="mailto:howdy@doty.media">howdy@doty.media</a>. We post changes to this policy on this page,
+          as described below.
         </p>
         <p>
           <strong>Do Not Track.</strong> Some browsers send a &ldquo;Do Not Track&rdquo; (DNT) signal. Our site
@@ -120,8 +134,7 @@ export default function PrivacyPolicy() {
       <LegalSection title="Changes to This Policy">
         <p>
           We may update this policy from time to time. When we do, we will post the revised version on this page
-          and update the effective date above. If a change materially affects how we use your email address, we
-          will let you know by email before it takes effect.
+          and update the effective date above.
         </p>
       </LegalSection>
 
