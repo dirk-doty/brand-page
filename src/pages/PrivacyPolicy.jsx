@@ -45,9 +45,9 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="Our Email List">
         <p>
-          You go on our email list when you join on our home page, take the Dad Score or buy from us. Our emails
-          give you ideas for time with your kids, and they sell what we make. If you don&rsquo;t finish an order,
-          we may email you a link to finish it. Every email to the list has an unsubscribe link.
+          You go on our email list when you join on our home page, start the Dad Score or buy from us. If you
+          don&rsquo;t finish an order, we may add you and email you a link to finish it. Our emails give you ideas
+          for time with your kids, and they sell what we make. Every email to the list has an unsubscribe link.
         </p>
       </LegalSection>
 
@@ -127,8 +127,8 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="Unsubscribing and Deleting Your&nbsp;Information">
         <p>
-          You can stop receiving our emails at any time by clicking the unsubscribe link in any email we send. To
-          review, correct, or delete the information we hold about you, email{' '}
+          You can stop our emails at any time. Click the unsubscribe link in any email to our list. To review,
+          correct, or delete the information we hold about you, email{' '}
           <a href="mailto:howdy@doty.media">howdy@doty.media</a> and we&rsquo;ll take care of it.
         </p>
       </LegalSection>
