@@ -79,14 +79,14 @@ export default function PrivacyPolicy() {
         <p>Each of these providers handles information under its own privacy policy.</p>
       </LegalSection>
 
-      <LegalSection title="We Don’t Sell Your Information">
+      <LegalSection title="We Don’t Sell Your&nbsp;Information">
         <p>
           We don&rsquo;t sell, rent or trade your personal information. We share it only with the companies listed
           above, for the reasons listed above.
         </p>
       </LegalSection>
 
-      <LegalSection title="Unsubscribing and Deleting Your Information">
+      <LegalSection title="Unsubscribing and Deleting Your&nbsp;Information">
         <p>
           You can stop receiving our emails at any time by clicking the unsubscribe link in any email we send. To
           review, correct, or delete the information we hold about you, email{' '}
