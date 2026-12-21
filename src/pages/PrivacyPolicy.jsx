@@ -13,10 +13,10 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="What We Collect">
         <p>
-          We ask for your email address when you join our list. If you take the Dad Score, we also ask for your
-          first name and your answers. When you buy from us, Stripe takes your name, email address, billing
-          address and card. If you start an order and don&rsquo;t finish it, Stripe may still give us your name
-          and email address.
+          We ask for your email address when you join our list on our home page. If you take the Dad Score, we
+          ask for your first name, your email address and your answers. When you buy from us, Stripe takes your
+          name, email address, billing address and card. If you start an order and don&rsquo;t finish it, Stripe
+          may still give us your name and email address.
         </p>
         <p>
           The Meta Pixel and PostHog set cookies on our pages. They show us which pages people visit and what
@@ -36,10 +36,30 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="Why We Collect It">
         <p>
-          We use your email address to send you what you bought, our emails and our offers. If you don&rsquo;t
-          finish an order, we may email you a link to finish it. We use your Dad Score answers to work out your
-          score and send your results. We use the Meta Pixel to see how our ads do and to help Meta pick who sees
-          them. We use PostHog and Vercel to see how people use the site, so we can make it better.
+          We use your email address to send you what you bought, our emails and our offers. We use your Dad Score
+          answers to work out your score and send your results. We use the Meta Pixel to see how our ads do and to
+          help Meta pick who sees them. We use PostHog and Vercel to see how people use the site, so we can make
+          it better.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Our Email List">
+        <p>
+          You go on our email list when you join on our home page, take the Dad Score or buy from us. Our emails
+          give you ideas for time with your kids, and they sell what we make. If you don&rsquo;t finish an order,
+          we may email you a link to finish it. Every email to the list has an unsubscribe link.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Ads and Affiliate&nbsp;Links">
+        <p>
+          We run ads on Facebook and Instagram, and we share some of your information with Meta to do it.
+          &ldquo;Third Parties&rdquo; below says what Meta gets, what it&rsquo;s for and how to limit it.
+        </p>
+        <p>
+          Some links on our gear page are affiliate links. Links in our emails may be too. When you buy through
+          one, the shop pays us a commission. It costs you nothing extra. The shop and its affiliate network can
+          see that you came from us.
         </p>
       </LegalSection>
 
@@ -48,7 +68,8 @@ export default function PrivacyPolicy() {
         <ul>
           <li>
             <strong>Kit</strong> stores your name, email address, Dad Score, answers and what you bought. It sends
-            our emails and shows us which ones you open and which links you click.
+            our emails and shows us which ones you open and which links you click. It also notes when you first
+            open some of our products.
           </li>
           <li>
             <strong>Attio</strong> keeps our contact list, with those same details.
@@ -60,10 +81,10 @@ export default function PrivacyPolicy() {
           </li>
           <li>
             <strong>Meta</strong> owns Facebook and Instagram. Its Pixel sets cookies and sees which of our pages
-            you visit, when you take the Dad Score and when you start an order. When you buy, we send Meta what
-            you bought, the price, your IP address and your browser type. We also send a scrambled copy of your
-            name, email address, city, state, ZIP code and country. Meta uses this to match orders to ads and to
-            pick who sees our ads. You can limit that in your Facebook or Instagram settings.
+            you visit, when you take the Dad Score and when you start an order. When you buy, the Pixel and our
+            server send Meta what you bought, the price, your IP address and your browser type. They also send a
+            scrambled copy of your name, email address, city, state, ZIP code and country. Meta uses this to match
+            orders to ads and to pick who sees our ads. You can limit that in your Facebook or Instagram settings.
           </li>
           <li>
             <strong>PostHog</strong> records your visits to most of our pages, so we can play them back. It sees
@@ -83,8 +104,12 @@ export default function PrivacyPolicy() {
             <strong>Vercel</strong> hosts this website and provides the analytics described above.
           </li>
           <li>
-            <strong>Formspree</strong> took sign ups on our home page until December 21, 2026, and stored those
-            email addresses.
+            <strong>Formspree</strong> took sign ups on our home page until December 21, 2026. It stored the email
+            addresses.
+          </li>
+          <li>
+            <strong>ScoreApp</strong> ran our Dad Score until December 16, 2026. It stored the names, email
+            addresses and answers.
           </li>
         </ul>
         <p>
