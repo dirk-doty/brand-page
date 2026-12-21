@@ -27,14 +27,15 @@ export const ready = () => !!(GIFT.GIVER_TAG && GIFT.PENDING_TAG && GIFT.RECIPIE
 const BASE = () => process.env.KIT_BASE || 'https://api.kit.com/v4';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // Kit allows about 120 calls a minute per key. On a 429 or a 5xx, wait and try again (three tries).
-export async function kit(method, path, key, body) {
+// patient = the daily run, which can wait 20 seconds on a 429. The form waits 1.5 seconds at most, so she isn't left hanging.
+export async function kit(method, path, key, body, patient) {
   for (let i = 0; ; i++) {
     const r = await fetch(BASE() + path, {
       method,
       headers: { 'X-Kit-Api-Key': key, 'Content-Type': 'application/json', Accept: 'application/json' },
       body: body ? JSON.stringify(body) : undefined,
     });
-    if ((r.status === 429 || r.status >= 500) && i < 2) { await wait(r.status === 429 ? 20000 : 1500); continue; }
+    if ((r.status === 429 || r.status >= 500) && i < 2) { await wait(r.status === 429 && patient ? 20000 : 1500); continue; }
     let j = null;
     try { j = await r.json(); } catch (e) {}
     return { ok: r.ok, status: r.status, j };
@@ -66,12 +67,20 @@ export function giftOf(fields) {
 }
 
 // Send one gift. Safe to run twice: the tags and the sequence ignore a repeat, and the giver is marked sent last.
-export async function deliver(key, giver, gift) {
+export async function deliver(key, giver, gift, patient) {
+  const K = (m, p, b) => kit(m, p, key, b, patient);
   const from = cleanName((giver.first_name || '').split(' ')[0]) || '';
   // A dad already on our list keeps the name he gave us. Her name for him is used only when we have none.
-  const look = await kit('GET', `/subscribers?email_address=${encodeURIComponent(gift.email)}&status=all`, key);
+  const look = await K('GET', `/subscribers?email_address=${encodeURIComponent(gift.email)}&status=all`);
   const had = look.ok && look.j && (look.j.subscribers || [])[0];
-  const make = await kit('POST', '/subscribers', key, {
+  // He once unsubscribed, bounced or complained: we don't sign him back up. Her gift is marked blocked, off the daily run,
+  // and the daily 8am check sees the gift-giver tag with status blocked so we can reply to her by hand.
+  if (had && had.state && had.state !== 'active') {
+    await K('PUT', `/subscribers/${giver.id}`, { email_address: giver.email_address, fields: { gift_status: 'blocked' } });
+    await K('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${giver.id}`);
+    return { ok: false, step: 'blocked', blocked: true };
+  }
+  const make = await K('POST', '/subscribers', {
     email_address: gift.email,
     first_name: (had && had.first_name) ? undefined : (gift.name || undefined),
     state: 'active',
@@ -79,14 +88,14 @@ export async function deliver(key, giver, gift) {
   });
   if (!make.ok) return { ok: false, step: 'subscriber', status: make.status };
   for (const tag of [GIFT.BUYER_TAG, ...GIFT.ALSO_TAGS, GIFT.RECIPIENT_TAG]) {
-    const t = await kit('POST', `/tags/${tag}/subscribers`, key, { email_address: gift.email });
+    const t = await K('POST', `/tags/${tag}/subscribers`, { email_address: gift.email });
     if (!t.ok) return { ok: false, step: 'tag', tag, status: t.status };
   }
-  const q = await kit('POST', `/sequences/${GIFT.SEQUENCE}/subscribers`, key, { email_address: gift.email });
+  const q = await K('POST', `/sequences/${GIFT.SEQUENCE}/subscribers`, { email_address: gift.email });
   if (!q.ok) return { ok: false, step: 'sequence', status: q.status };
   const when = new Date().toISOString().slice(0, 10);
-  const mark = await kit('PUT', `/subscribers/${giver.id}`, key, { email_address: giver.email_address, fields: { gift_status: 'sent', gift_sent_at: when } });
+  const mark = await K('PUT', `/subscribers/${giver.id}`, { email_address: giver.email_address, fields: { gift_status: 'sent', gift_sent_at: when } });
   if (!mark.ok) return { ok: false, step: 'mark', status: mark.status };
-  await kit('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${giver.id}`, key);
+  await K('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${giver.id}`);
   return { ok: true, sent_at: when };
 }

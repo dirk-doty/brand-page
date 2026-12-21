@@ -37,7 +37,7 @@ export default async function handler(req, res) {
   if (g.error) return res.status(g.error === 'kit' ? 502 : 404).json({ error: g.error });
   if (email === cleanEmail(g.sub.email_address)) return res.status(400).json({ error: 'same-email' });
   const had = giftOf(g.fields);
-  if (had && had.status === 'sent') return res.status(409).json({ error: 'already-sent', gift: had });
+  if (had && (had.status === 'sent' || had.status === 'blocked')) return res.status(409).json({ error: 'already-' + had.status, gift: had });
 
   // Save the gift on her record first, so a failure later still leaves it for the daily run to send.
   const save = await kit('PUT', `/subscribers/${g.sub.id}`, key, {
@@ -45,7 +45,8 @@ export default async function handler(req, res) {
     fields: { gift_to_name: name, gift_to_email: email, gift_when: when, gift_status: 'pending', gift_sent_at: '' },
   });
   if (!save.ok) return res.status(502).json({ error: 'kit' });
-  await kit('POST', `/tags/${GIFT.GIVER_TAG}/subscribers`, key, { email_address: g.sub.email_address });
+  const giv = await kit('POST', `/tags/${GIFT.GIVER_TAG}/subscribers`, key, { email_address: g.sub.email_address });
+  if (!giv.ok) return res.status(502).json({ error: 'kit' });
   // The daily run finds waiting gifts by this tag. If it doesn't stick, tell her now, so no gift is lost quietly.
   const pend = await kit('POST', `/tags/${GIFT.PENDING_TAG}/subscribers`, key, { email_address: g.sub.email_address });
   if (!pend.ok) return res.status(502).json({ error: 'kit' });
@@ -54,6 +55,7 @@ export default async function handler(req, res) {
   if (when === 'christmas') return res.status(200).json({ ok: true, gift });
   const d = await deliver(key, g.sub, gift);
   // If Kit stumbles here, the gift stays pending and the daily run sends it. She still sees a done screen.
+  if (d.blocked) return res.status(200).json({ ok: true, gift: Object.assign(gift, { status: 'blocked' }) });
   if (!d.ok) return res.status(200).json({ ok: true, gift, queued: true });
   return res.status(200).json({ ok: true, gift: Object.assign(gift, { status: 'sent', sent_at: d.sent_at }) });
 }

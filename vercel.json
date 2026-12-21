@@ -128,16 +128,39 @@
     },
     {
       "path": "/api/gift-send",
+      "schedule": "10 14 25 12 *"
+    },
+    {
+      "path": "/api/gift-send",
       "schedule": "20 14 25 12 *"
     },
     {
       "path": "/api/gift-send",
+      "schedule": "30 14 25 12 *"
+    },
+    {
+      "path": "/api/gift-send",
+      "schedule": "45 14 25 12 *"
+    },
+    {
+      "path": "/api/gift-send",
       "schedule": "0 15 25 12 *"
+    },
+    {
+      "path": "/api/gift-send",
+      "schedule": "30 15 25 12 *"
+    },
+    {
+      "path": "/api/gift-send",
+      "schedule": "0 16 25 12 *"
     }
   ],
   "functions": {
     "api/gift-send.js": {
       "maxDuration": 60
+    },
+    "api/gift.js": {
+      "maxDuration": 30
     }
   }
 }

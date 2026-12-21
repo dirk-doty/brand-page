@@ -10,22 +10,24 @@ export default async function handler(req, res) {
   const key = process.env.KIT_API_KEY;
   if (!key || !ready()) return res.status(503).json({ error: 'not-set-up' });
 
-  const out = { sent: [], waiting: 0, failed: [] };
+  const out = { sent: [], waiting: 0, failed: [], blocked: [] };
+  const stopAt = Date.now() + 48000; // leave room inside the 60 second limit; the next run picks up the rest
   let after = '';
   for (let page = 0; page < 20; page++) {
-    const l = await kit('GET', `/tags/${GIFT.PENDING_TAG}/subscribers?per_page=500${after ? '&after=' + encodeURIComponent(after) : ''}`, key);
+    const l = await kit('GET', `/tags/${GIFT.PENDING_TAG}/subscribers?per_page=500${after ? '&after=' + encodeURIComponent(after) : ''}`, key, null, true);
     if (!l.ok) return res.status(502).json(Object.assign(out, { error: 'kit-list' }));
     for (const row of (l.j && l.j.subscribers) || []) {
-      const s = await kit('GET', `/subscribers/${row.id}`, key);
+      if (Date.now() > stopAt) { out.more = true; break; }
+      const s = await kit('GET', `/subscribers/${row.id}`, key, null, true);
       const giver = s.j && s.j.subscriber;
       const gift = giver && giftOf(giver.fields);
-      if (!gift || gift.status === 'sent') { await kit('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${row.id}`, key); continue; }
+      if (!gift || gift.status !== 'pending') { await kit('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${row.id}`, key, null, true); continue; }
       if (gift.when === 'christmas' && Date.now() < XMAS_AT) { out.waiting++; continue; }
-      const d = await deliver(key, giver, gift);
-      if (d.ok) out.sent.push(row.id); else out.failed.push({ id: row.id, step: d.step, status: d.status });
+      const d = await deliver(key, giver, gift, true);
+      if (d.ok) out.sent.push(row.id); else if (d.blocked) out.blocked.push(row.id); else out.failed.push({ id: row.id, step: d.step, status: d.status });
     }
     const p = l.j && l.j.pagination;
-    if (!p || !p.has_next_page) break;
+    if (out.more || !p || !p.has_next_page) break;
     after = p.end_cursor;
   }
   return res.status(200).json(out);
