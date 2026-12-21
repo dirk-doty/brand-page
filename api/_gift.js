@@ -17,6 +17,8 @@ export const GIFT = {
   GIVER_TAG: null,          // gift-giver
   PENDING_TAG: null,        // gift-pending
   RECIPIENT_TAG: null,      // gift-recipient
+  STUCK_TAG: null,          // gift-stuck: on her record while her gift needs a look (Kit failed on a scheduled run, or his address is blocked).
+                            // The 8am and 2pm daily runs read this tag and report it. It comes off by itself once the gift is sent.
   SEQUENCE: null,           // "Gift: The Saturday System" (one email, sent at once)
 };
 // Christmas morning: Fri Dec 25 2026, 7am Mountain time (14:00 UTC). The daily cron at 14:00 UTC sends pending gifts once this has passed.
@@ -26,7 +28,7 @@ export const XMAS_AT = Date.UTC(2026, 11, 25, 14, 0, 0); // 7am Mountain time, t
 export const XMAS_FIRST = Date.UTC(2026, 11, 24, 17, 0, 0);
 export const XMAS_LAST = Date.UTC(2026, 11, 25, 19, 0, 0);
 export function xmasAt(v) { const n = Number(v); return Number.isFinite(n) && n >= XMAS_FIRST && n <= XMAS_LAST ? n : XMAS_AT; }
-export const ready = () => !!(GIFT.GIVER_TAG && GIFT.PENDING_TAG && GIFT.RECIPIENT_TAG && GIFT.SEQUENCE);
+export const ready = () => !!(GIFT.GIVER_TAG && GIFT.PENDING_TAG && GIFT.RECIPIENT_TAG && GIFT.STUCK_TAG && GIFT.SEQUENCE);
 
 // Also needs seven Kit custom fields: gift_to_name, gift_to_email, gift_when, gift_at, gift_status, gift_sent_at (on her), gift_from (on him; gift_when too).
 const BASE = () => process.env.KIT_BASE || 'https://api.kit.com/v4';
@@ -85,6 +87,7 @@ export async function deliver(key, giver, gift, patient) {
     const b = await K('PUT', `/subscribers/${giver.id}`, { email_address: giver.email_address, fields: { gift_status: 'blocked' } });
     if (!b.ok) return { ok: false, step: 'block-mark', status: b.status }; // still pending and tagged: the next run tries again
     await K('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${giver.id}`);
+    await K('POST', `/tags/${GIFT.STUCK_TAG}/subscribers`, { email_address: giver.email_address });
     return { ok: false, step: 'blocked', blocked: true };
   }
   const make = await K('POST', '/subscribers', {
@@ -104,5 +107,6 @@ export async function deliver(key, giver, gift, patient) {
   const mark = await K('PUT', `/subscribers/${giver.id}`, { email_address: giver.email_address, fields: { gift_status: 'sent', gift_sent_at: when } });
   if (!mark.ok) return { ok: false, step: 'mark', status: mark.status };
   await K('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${giver.id}`);
+  await K('DELETE', `/tags/${GIFT.STUCK_TAG}/subscribers/${giver.id}`);
   return { ok: true, sent_at: when };
 }

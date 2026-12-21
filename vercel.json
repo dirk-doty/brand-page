@@ -124,6 +124,18 @@
   "crons": [
     {
       "path": "/api/gift-send",
+      "schedule": "0 20 * * *"
+    },
+    {
+      "path": "/api/gift-send",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/gift-send",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/gift-send",
       "schedule": "0 14 * * *"
     },
     {

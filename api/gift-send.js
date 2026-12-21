@@ -1,4 +1,5 @@
-// Vercel cron: GET /api/gift-send, every day at 14:00 UTC (7am Mountain time). See api/_gift.js.
+// Vercel cron: GET /api/gift-send, four times a day (02:00, 08:00, 14:00, 20:00 UTC) and every half hour across
+// Christmas morning (Dec 24 17:00 to Dec 25 19:30 UTC). See api/_gift.js.
 // Sends every gift still pending whose day has come: Christmas gifts once Fri Dec 25 7am MT has passed, and any
 // "now" gift that Kit failed to send at the time. Vercel signs the call with CRON_SECRET; without it nothing runs.
 import { GIFT, ready, kit, giftOf, deliver } from './_gift.js';
@@ -24,7 +25,11 @@ export default async function handler(req, res) {
       if (!gift || gift.status !== 'pending') { await kit('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${row.id}`, key, null, true); continue; }
       if (gift.when === 'christmas' && Date.now() < gift.at) { out.waiting++; continue; }
       const d = await deliver(key, giver, gift, true);
-      if (d.ok) out.sent.push(row.id); else if (d.blocked) out.blocked.push(row.id); else out.failed.push({ id: row.id, step: d.step, status: d.status });
+      if (d.ok) out.sent.push(row.id); else if (d.blocked) out.blocked.push(row.id); else {
+        out.failed.push({ id: row.id, step: d.step, status: d.status });
+        // Still pending, so the next run tries again. The stuck tag lets the daily runs see it in the meantime.
+        await kit('POST', `/tags/${GIFT.STUCK_TAG}/subscribers`, key, { email_address: giver.email_address }, true);
+      }
     }
     const p = l.j && l.j.pagination;
     if (out.more || !p || !p.has_next_page) break;

@@ -130,31 +130,35 @@ function first(n){return String(n||'').split(' ')[0];}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
 function show(g){
   f.style.display='none'; $('lead').style.display='none'; $('done').style.display='block';
-  var who=first(g.name)||'He';
+  var who=first(g.name)||'He', whose=first(g.name)?esc(first(g.name))+'\u2019s':'His';
   if(g.status==='sent'){
     $('d-eb').textContent='Gift sent';
-    $('d-h').innerHTML='We emailed '+esc(who)+' his <em>gift</em>';
+    $('d-h').innerHTML=whose+' gift is on its <em>way</em>';
     $('d-p').textContent='It went to '+g.email+'. Tell him to look for an email from DOTY Team. If it\u2019s not in his inbox, it may be in his spam or promotions folder.';
     $('d-edit').style.display='none';
   }else if(g.status==='blocked'){
     $('d-eb').textContent='One more step';
     $('d-h').innerHTML='We can\u2019t email him at that <em>address</em>';
-    $('d-p').textContent='Reply to your order email with another email for him, and we\u2019ll send his gift.';
-    $('d-edit').style.display='none';
+    $('d-p').textContent='Add another email for him, and we\u2019ll send his gift.';
+    $('d-edit').textContent='Add another email';
+    $('d-edit').style.display='inline-block';
   }else if(g.when==='now'){
     $('d-eb').textContent='Sending soon';
-    $('d-h').innerHTML='We\u2019re sending '+esc(who)+' his <em>gift</em>';
+    $('d-h').innerHTML=whose+' gift goes out <em>soon</em>';
     $('d-p').textContent=(g.queued||g.status==='pending'?'It goes to '+g.email+' within a day. ':'It\u2019s going to '+g.email+'. ')+'Tell him to look for an email from DOTY Team.';
     $('d-edit').style.display='none';
   }else{
     $('d-eb').textContent='All set';
     $('d-h').innerHTML=esc(who)+' gets it on Christmas <em>morning</em>';
     $('d-p').textContent='We\u2019ll email '+g.email+' at 7am your time on Friday, Dec 25. You can change his name or email here until then.';
+    $('d-edit').textContent='Change his name or email';
     $('d-edit').style.display='inline-block';
   }
+  last=g.status;
   cap('gift page done',{status:g.status,when:g.when});
 }
-$('d-edit').addEventListener('click',function(){$('done').style.display='none';$('lead').style.display='';f.style.display='grid';$('name').focus();});
+var last='';
+$('d-edit').addEventListener('click',function(){$('done').style.display='none';$('lead').style.display='';f.style.display='grid';if(last==='blocked'){$('email').value='';$('email').focus();}else $('name').focus();});
 function fail(t){err.textContent=t;go.disabled=false;go.textContent='Send it to him';}
 var LOST='We couldn\u2019t find your order from this link. Reply to your order email with his name and email, and we\u2019ll send it for you.';
 if(!demo){
@@ -182,7 +186,7 @@ f.addEventListener('submit',function(ev){
      go.disabled=false; go.textContent='Send it to him';
      if(x.ok&&x.j.ok){if(x.j.queued)x.j.gift.queued=true;show(x.j.gift);return;}
      var c=x.j&&x.j.error;
-     if(c==='already-sent'||c==='already-blocked'){show(x.j.gift);return;}
+     if(c==='already-sent'){show(x.j.gift);return;}
      if(c==='name')return fail('Add his first name.');
      if(c==='email')return fail('Check his email. That address won\u2019t work.');
      if(c==='same-email')return fail('That\u2019s your email. Add his email so the gift goes to him.');

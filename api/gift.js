@@ -37,7 +37,8 @@ export default async function handler(req, res) {
   if (g.error) return res.status(g.error === 'kit' ? 502 : 404).json({ error: g.error });
   if (email === cleanEmail(g.sub.email_address)) return res.status(400).json({ error: 'same-email' });
   const had = giftOf(g.fields);
-  if (had && (had.status === 'sent' || had.status === 'blocked')) return res.status(409).json({ error: 'already-' + had.status, gift: had });
+  // A blocked gift can be pointed at another address by her, so no one has to step in. A sent gift can't change.
+  if (had && had.status === 'sent') return res.status(409).json({ error: 'already-' + had.status, gift: had });
 
   // Save the gift on her record first, so a failure later still leaves it for the daily run to send.
   const save = await kit('PUT', `/subscribers/${g.sub.id}`, key, {
