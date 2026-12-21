@@ -40,11 +40,10 @@ export default function PrivacyPolicy() {
         <p>We rely on a small number of service providers to run the site:</p>
         <ul>
           <li>
-            <strong>Kit</strong> receives and stores the email address you submit through our signup form on our
-            behalf, and sends our emails.
+            <strong>Kit</strong> stores the email address you enter in our signup form and sends our emails for us.
           </li>
           <li>
-            <strong>Attio</strong> keeps our contact list, which includes that email address.
+            <strong>Attio</strong> keeps our contact list for us. When you sign up, we add your email address to it.
           </li>
           <li>
             <strong>Vimeo</strong> hosts the video embedded on our home page. We load it with Vimeo&rsquo;s
