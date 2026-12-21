@@ -18,6 +18,10 @@
   ],
   "rewrites": [
     {
+      "source": "/gift",
+      "destination": "/gift.html"
+    },
+    {
       "source": "/gear",
       "destination": "/gear.html"
     },
@@ -115,6 +119,12 @@
           "value": "public, max-age=3600"
         }
       ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/gift-send",
+      "schedule": "0 14 * * *"
     }
   ]
 }

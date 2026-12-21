@@ -1,0 +1,81 @@
+// Gift delivery for The Saturday System (21 Dec 2026, Dirk: "would it not be better for the buyer to get an email after
+// purchase where they can designate the buyer and when we get it"). Checkout is untouched. The order email carries a
+// "Bought this as a gift?" button that opens doty.media/gift, where the buyer names the dad, his email and the day.
+//
+// Where things live (all in Kit, nothing new to host):
+// - The buyer keeps the gift on her own Kit record: fields gift_to_name, gift_to_email, gift_when, gift_status, and the gift-giver tag.
+//   A gift waiting for Christmas morning also has the gift-pending tag.
+// - The dad is NOT put in Kit until his gift goes out, so nothing reaches him early and nothing spoils the surprise.
+// - Delivery = create him in Kit with gift_from (her first name) and gift_when, tag 52-saturdays-buyer (so every Monday
+//   Set for Saturday email reaches him and every selling email leaves him out), tag gift-recipient, and start the gift sequence.
+//
+// The Kit ids below are filled in when Dirk approves the build (none exist yet). Until then the API answers 'not-set-up'.
+export const GIFT = {
+  BUYER_TAG: 26601154,      // 52-saturdays-buyer: every Saturday System buyer has it; the Monday emails go to it
+  GIVER_TAG: null,          // gift-giver
+  PENDING_TAG: null,        // gift-pending
+  RECIPIENT_TAG: null,      // gift-recipient
+  SEQUENCE: null,           // "Gift: The Saturday System" (one email, sent at once)
+};
+// Christmas morning: Fri Dec 25 2026, 7am Mountain time (14:00 UTC). The daily cron at 14:00 UTC sends pending gifts once this has passed.
+export const XMAS_AT = Date.UTC(2026, 11, 25, 14, 0, 0);
+export const ready = () => !!(GIFT.GIVER_TAG && GIFT.PENDING_TAG && GIFT.RECIPIENT_TAG && GIFT.SEQUENCE);
+
+const BASE = () => process.env.KIT_BASE || 'https://api.kit.com/v4';
+export async function kit(method, path, key, body) {
+  const r = await fetch(BASE() + path, {
+    method,
+    headers: { 'X-Kit-Api-Key': key, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  let j = null;
+  try { j = await r.json(); } catch (e) {}
+  return { ok: r.ok, status: r.status, j };
+}
+
+export const cleanEmail = (v) => String(v || '').trim().toLowerCase();
+export const okEmail = (v) => /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,24}$/i.test(v) && v.length <= 254;
+export const cleanName = (v) => String(v || '').replace(/[<>"{}%|\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+
+// The buyer, checked against Kit: the id in her link must belong to the email in her link, and she must hold the buyer tag.
+export async function findGiver(key, sid, email) {
+  if (!/^\d{1,12}$/.test(String(sid || ''))) return { error: 'bad-link' };
+  const s = await kit('GET', `/subscribers/${sid}`, key);
+  const sub = s.j && s.j.subscriber;
+  if (!s.ok || !sub) return { error: 'not-found' };
+  if (cleanEmail(sub.email_address) !== cleanEmail(email)) return { error: 'not-found' };
+  const t = await kit('GET', `/subscribers/${sid}/tags?per_page=1000`, key);
+  if (!t.ok) return { error: 'kit' };
+  const ids = ((t.j && t.j.tags) || []).map((x) => x.id);
+  if (!ids.includes(GIFT.BUYER_TAG)) return { error: 'not-a-buyer' };
+  return { sub, fields: sub.fields || {}, tags: ids };
+}
+
+export function giftOf(fields) {
+  const f = fields || {};
+  if (!f.gift_to_email) return null;
+  return { name: f.gift_to_name || '', email: f.gift_to_email, when: f.gift_when || 'now', status: f.gift_status || 'pending', sent_at: f.gift_sent_at || '' };
+}
+
+// Send one gift. Safe to run twice: the tags and the sequence ignore a repeat, and the giver is marked sent last.
+export async function deliver(key, giver, gift) {
+  const from = cleanName((giver.first_name || '').split(' ')[0]) || '';
+  const make = await kit('POST', '/subscribers', key, {
+    email_address: gift.email,
+    first_name: gift.name || undefined,
+    state: 'active',
+    fields: { gift_from: from, gift_when: gift.when },
+  });
+  if (!make.ok) return { ok: false, step: 'subscriber', status: make.status };
+  for (const tag of [GIFT.BUYER_TAG, GIFT.RECIPIENT_TAG]) {
+    const t = await kit('POST', `/tags/${tag}/subscribers`, key, { email_address: gift.email });
+    if (!t.ok) return { ok: false, step: 'tag', tag, status: t.status };
+  }
+  const q = await kit('POST', `/sequences/${GIFT.SEQUENCE}/subscribers`, key, { email_address: gift.email });
+  if (!q.ok) return { ok: false, step: 'sequence', status: q.status };
+  const when = new Date().toISOString().slice(0, 10);
+  const mark = await kit('PUT', `/subscribers/${giver.id}`, key, { email_address: giver.email_address, fields: { gift_status: 'sent', gift_sent_at: when } });
+  if (!mark.ok) return { ok: false, step: 'mark', status: mark.status };
+  await kit('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${giver.id}`, key);
+  return { ok: true, sent_at: when };
+}

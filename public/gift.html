@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Send it to him</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/images/mono-pine.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#022822;color:#F5F6E1;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+.nw{white-space:nowrap}
+/* The gift form (21 Dec 2026). Opened from the order email's "Bought this as a gift?" button. Same frame as /summit-monthly:
+   the site's yellow border, words and form on the left, a brand photo on the right with nothing over it. */
+.sec{border:8px solid #FFB413;padding:24px clamp(16px,6vw,64px) 56px;overflow:hidden;min-height:calc(100vh - 82px)}
+.in{max-width:1112px;margin:0 auto}
+.logo img{height:34px;display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);column-gap:clamp(32px,5vw,72px);align-items:center;margin-top:30px}
+.one{max-width:560px}
+.eb{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#FFB413}
+h1,h2{margin:0;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;text-wrap:balance}
+em{font-style:italic;color:#FFB413}
+h1{font-size:clamp(30px,3.4vw,44px);line-height:1.1;margin:12px 0 16px}
+@media (min-width:760px){h1 .l2{display:block}}
+.big{font-family:'Libre Baskerville',Georgia,serif;font-size:18px;line-height:1.55;color:#F5F6E1;margin:0 0 26px;text-wrap:pretty}
+.photo{margin:0}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;filter:drop-shadow(0 22px 40px rgba(0,0,0,.45))}
+form{display:grid;gap:16px;max-width:520px}
+label{display:grid;gap:8px}
+.lb{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,246,225,.8)}
+input[type=text],input[type=email]{width:100%;background:#F5F6E1;color:#022822;border:2px solid #F5F6E1;border-radius:0;padding:15px 16px;font-family:'DM Mono',ui-monospace,monospace;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+input::placeholder{color:rgba(2,40,34,.45)}
+input[type=email]{text-transform:none;letter-spacing:.02em}
+input:focus-visible{outline:3px solid #FFB413;outline-offset:2px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend{padding:0;margin-bottom:8px}
+.whens{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.when{position:relative;display:block;cursor:pointer}
+.when input{position:absolute;opacity:0;pointer-events:none}
+.when span{display:grid;gap:5px;height:100%;border:2px solid rgba(245,246,225,.35);padding:14px 14px 13px}
+.when b{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:14px;letter-spacing:.12em;text-transform:uppercase;text-wrap:balance}
+.when small{font-size:15px;line-height:1.4;color:rgba(245,246,225,.75)}
+.when input:checked+span{border-color:#FFB413;background:rgba(255,180,19,.1)}
+.when input:checked+span b{color:#FFB413}
+.when input:focus-visible+span{outline:3px solid #FFB413;outline-offset:2px}
+.go{display:block;width:100%;margin-top:6px;border:0;cursor:pointer;background:#FFB413;color:#022822;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:16px;letter-spacing:.14em;text-transform:uppercase;padding:20px 24px;text-wrap:balance}
+.go[disabled]{opacity:.6;cursor:wait}
+.go:focus-visible{outline:3px solid #F5F6E1;outline-offset:3px}
+.fine{font-size:15px;line-height:1.5;color:rgba(245,246,225,.72);margin:2px 0 0;text-wrap:pretty}
+.err{font-size:15px;line-height:1.5;color:#FFB413;margin:0;min-height:0}
+.done{display:none;max-width:520px;border-top:1px solid rgba(245,246,225,.25);padding-top:22px}
+.done h2{font-size:clamp(26px,2.6vw,32px);line-height:1.2;margin:10px 0 12px}
+.done p{font-size:17px;line-height:1.55;margin:0 0 12px;color:rgba(245,246,225,.9);text-wrap:pretty}
+.done .lnk{background:none;border:0;padding:4px 0;color:#F5F6E1;font-size:16px;text-decoration:underline;cursor:pointer}
+.sf{background:#0D3B2E}.sf-in{max-width:1280px;margin:0 auto;padding:30px 24px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,246,225,.6)}.sf a{color:rgba(245,246,225,.6)}
+@media (max-width:899px){
+ .grid{display:block;margin-top:22px}
+ .one{max-width:600px}
+ .photo{max-width:420px;margin:40px auto 0}
+}
+@media (max-width:759px){.sec{padding:18px clamp(16px,5vw,40px) 44px}.logo img{height:28px}}
+@media (max-width:480px){.big{font-size:17px;margin-bottom:20px}.whens{grid-template-columns:1fr}.go{font-size:15px;padding:18px 14px}}
+</style>
+<script>window.DOTY_PAGE='gift';</script>
+<script src="/ph.js" defer></script>
+<script src="/px.js" defer></script>
+</head>
+<body>
+<section class="sec"><div class="in">
+<div class="logo"><img src="/images/logo-canvas.svg" alt="Dad of the Year"></div>
+<div class="grid">
+<div class="one">
+<div class="eb">A gift for him</div>
+<h1><span class="nw">Give him a year of</span> <span class="l2"><span class="nw">Saturday <em>mornings</em></span></span></h1>
+<p class="big" id="lead">Tell us who he is and when he gets it. We&rsquo;ll email him the playbook, the calendar and the audio cards. Then Set for Saturday comes to him every&nbsp;Monday.</p>
+
+<form id="f" novalidate>
+<label><span class="lb">His first name</span><input type="text" id="name" name="name" maxlength="40" autocomplete="off" placeholder="The grill master" required></label>
+<label><span class="lb">His email</span><input type="email" id="email" name="email" maxlength="254" autocomplete="off" inputmode="email" placeholder="his@email.com" required></label>
+<fieldset id="whenset">
+<legend class="lb">When should he get it?</legend>
+<div class="whens">
+<label class="when"><input type="radio" name="when" value="christmas" checked><span><b>Christmas morning</b><small>Friday, Dec 25 at 7am Mountain&nbsp;time</small></span></label>
+<label class="when"><input type="radio" name="when" value="now"><span><b>Right now</b><small>We email him right&nbsp;away</small></span></label>
+</div>
+</fieldset>
+<p class="err" id="err" role="alert"></p>
+<button class="go" id="go" type="submit">Send it to him</button>
+<p class="fine">It comes from DOTY Team at howdy@doty.media. Check his email before you&nbsp;send.</p>
+</form>
+
+<div class="done" id="done" aria-live="polite">
+<div class="eb" id="d-eb">All set</div>
+<h2 id="d-h"></h2>
+<p id="d-p"></p>
+<button class="lnk" id="d-edit" type="button">Change his name or email</button>
+</div>
+</div>
+<figure class="photo"><img src="/images/gift-xmas-record.webp" width="960" height="1200" alt="A dad and his two kids put a record on the record player by the Christmas tree."></figure>
+</div>
+</div></section>
+<footer class="sf"><div class="sf-in"><span>&copy; 2026 Dad of the Year, LLC.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div></footer>
+<script>(function(){
+var u=new URLSearchParams(location.search), s=u.get('s')||u.get('ck_subscriber_id')||'', e=u.get('e')||'';
+/* demo=1 shows the page for review with no call to our server. Nothing is saved or sent. */
+var demo=u.get('demo')==='1';
+var XMAS=Date.UTC(2026,11,25,14,0,0);
+var $=function(id){return document.getElementById(id);};
+var f=$('f'), go=$('go'), err=$('err');
+function cap(n,p){try{if(window.posthog&&posthog.capture)posthog.capture(n,p||{});}catch(x){}}
+function noXmas(){
+  /* After Christmas morning, he gets it right away: the choice goes and the lead says so. */
+  $('whenset').style.display='none';
+  var n=document.querySelector('input[value=now]'); n.checked=true;
+}
+if(Date.now()>=XMAS||u.get('after')==='1')noXmas();
+function first(n){return String(n||'').split(' ')[0];}
+function show(g){
+  f.style.display='none'; $('done').style.display='block';
+  var who=first(g.name)||'He';
+  if(g.status==='sent'){
+    $('d-eb').textContent='Sent';
+    $('d-h').textContent='We emailed '+who+' his gift';
+    $('d-p').textContent='It went to '+g.email+'. Tell him to look for an email from DOTY Team. If it\u2019s not in his inbox, it may be in his spam or promotions folder.';
+    $('d-edit').style.display='none';
+  }else if(g.when==='now'){
+    $('d-eb').textContent='Sending';
+    $('d-h').textContent='We\u2019re sending '+who+' his gift';
+    $('d-p').textContent='It\u2019s going to '+g.email+'. Tell him to look for an email from DOTY Team.';
+    $('d-edit').style.display='none';
+  }else{
+    $('d-eb').textContent='All set';
+    $('d-h').textContent=who+' gets it Christmas morning';
+    $('d-p').textContent='We\u2019ll email '+g.email+' at 7am Mountain time on Friday, Dec 25. You can change his name or email here until then.';
+    $('d-edit').style.display='inline-block';
+  }
+  cap('gift page done',{status:g.status,when:g.when});
+}
+$('d-edit').addEventListener('click',function(){$('done').style.display='none';f.style.display='grid';$('name').focus();});
+function fail(t){err.textContent=t;go.disabled=false;go.textContent='Send it to him';}
+var LOST='We couldn\u2019t find your order from this link. Reply to your order email with his name and email, and we\u2019ll send it for you.';
+if(!demo){
+  if(!s||!e){fail(LOST);go.disabled=true;}
+  else fetch('/api/gift?s='+encodeURIComponent(s)+'&e='+encodeURIComponent(e)).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(x){
+    if(!x.ok){fail(LOST);go.disabled=true;return;}
+    if(!x.j.xmas)noXmas();
+    if(x.j.gift){$('name').value=x.j.gift.name;$('email').value=x.j.gift.email;show(x.j.gift);}
+  }).catch(function(){});
+}
+f.addEventListener('submit',function(ev){
+  ev.preventDefault(); err.textContent='';
+  var name=$('name').value.trim(), email=$('email').value.trim();
+  var when=(document.querySelector('input[name=when]:checked')||{}).value||'now';
+  if(!name){fail('Add his first name.');$('name').focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){fail('Check his email. It looks like a letter is missing.');$('email').focus();return;}
+  if(e&&email.toLowerCase()===e.toLowerCase()){fail('That\u2019s your email. Add his email so the gift goes to him.');$('email').focus();return;}
+  go.disabled=true; go.textContent='Sending';
+  cap('gift page submit',{when:when});
+  if(demo){setTimeout(function(){show({name:name,email:email,when:when,status:when==='now'?'sent':'pending'});go.disabled=false;go.textContent='Send it to him';},500);return;}
+  fetch('/api/gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({s:s,e:e,name:name,email:email,when:when})})
+   .then(function(r){return r.json().then(function(j){return {ok:r.ok,st:r.status,j:j};});})
+   .then(function(x){
+     go.disabled=false; go.textContent='Send it to him';
+     if(x.ok&&x.j.ok){show(x.j.gift);return;}
+     var c=x.j&&x.j.error;
+     if(c==='already-sent'){show(x.j.gift);return;}
+     if(c==='name')return fail('Add his first name.');
+     if(c==='email')return fail('Check his email. It looks like a letter is missing.');
+     if(c==='same-email')return fail('That\u2019s your email. Add his email so the gift goes to him.');
+     if(c==='not-found'||c==='bad-link'||c==='not-a-buyer')return fail(LOST);
+     fail('That didn\u2019t go through. Tap the button again, or reply to your order email and we\u2019ll send it for you.');
+   }).catch(function(){fail('That didn\u2019t go through. Tap the button again, or reply to your order email and we\u2019ll send it for you.');});
+});
+})();</script>
+</body>
+</html>

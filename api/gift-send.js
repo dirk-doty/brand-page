@@ -1,0 +1,32 @@
+// Vercel cron: GET /api/gift-send, every day at 14:00 UTC (7am Mountain time). See api/_gift.js.
+// Sends every gift still pending whose day has come: Christmas gifts once Fri Dec 25 7am MT has passed, and any
+// "now" gift that Kit failed to send at the time. Vercel signs the call with CRON_SECRET; without it nothing runs.
+import { GIFT, XMAS_AT, ready, kit, giftOf, deliver } from './_gift.js';
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  const secret = process.env.CRON_SECRET;
+  if (!secret || req.headers.authorization !== `Bearer ${secret}`) return res.status(401).end();
+  const key = process.env.KIT_API_KEY;
+  if (!key || !ready()) return res.status(503).json({ error: 'not-set-up' });
+
+  const out = { sent: [], waiting: 0, failed: [] };
+  let after = '';
+  for (let page = 0; page < 20; page++) {
+    const l = await kit('GET', `/tags/${GIFT.PENDING_TAG}/subscribers?per_page=500${after ? '&after=' + encodeURIComponent(after) : ''}`, key);
+    if (!l.ok) return res.status(502).json(Object.assign(out, { error: 'kit-list' }));
+    for (const row of (l.j && l.j.subscribers) || []) {
+      const s = await kit('GET', `/subscribers/${row.id}`, key);
+      const giver = s.j && s.j.subscriber;
+      const gift = giver && giftOf(giver.fields);
+      if (!gift || gift.status === 'sent') { await kit('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${row.id}`, key); continue; }
+      if (gift.when === 'christmas' && Date.now() < XMAS_AT) { out.waiting++; continue; }
+      const d = await deliver(key, giver, gift);
+      if (d.ok) out.sent.push(row.id); else out.failed.push({ id: row.id, step: d.step, status: d.status });
+    }
+    const p = l.j && l.j.pagination;
+    if (!p || !p.has_next_page) break;
+    after = p.end_cursor;
+  }
+  return res.status(200).json(out);
+}

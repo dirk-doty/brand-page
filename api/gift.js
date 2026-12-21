@@ -1,0 +1,56 @@
+// Vercel serverless function: /api/gift (21 Dec 2026). See api/_gift.js for how a gift works.
+// GET  /api/gift?s=<kit subscriber id>&e=<her email>  -> what the page should show (a form, a gift waiting, or a gift sent)
+// POST /api/gift { s, e, name, email, when: 'now' | 'christmas' } -> saves the gift, and sends it at once when when = 'now'
+// The link comes from the order email, which Kit fills with her subscriber id and email. Both must match a Saturday System buyer.
+// Needs KIT_API_KEY.
+import { GIFT, XMAS_AT, ready, kit, cleanEmail, okEmail, cleanName, findGiver, giftOf, deliver } from './_gift.js';
+
+const SITES = ['https://doty.media', 'https://www.doty.media'];
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  const key = process.env.KIT_API_KEY;
+  if (!key || !ready()) return res.status(503).json({ error: 'not-set-up' });
+  const xmasOpen = Date.now() < XMAS_AT;
+
+  if (req.method === 'GET') {
+    const g = await findGiver(key, req.query.s, req.query.e);
+    if (g.error) return res.status(g.error === 'kit' ? 502 : 404).json({ error: g.error });
+    return res.status(200).json({ ok: true, xmas: xmasOpen, gift: giftOf(g.fields) });
+  }
+  if (req.method !== 'POST') return res.status(405).end();
+  const origin = req.headers.origin;
+  if (origin && !SITES.includes(origin) && !/^https:\/\/brand-page-[a-z0-9-]+-doty-s-projects\.vercel\.app$/.test(origin)) return res.status(403).end();
+
+  let b = req.body;
+  if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
+  b = b || {};
+  const name = cleanName(b.name);
+  const email = cleanEmail(b.email);
+  let when = b.when === 'christmas' ? 'christmas' : 'now';
+  if (when === 'christmas' && !xmasOpen) when = 'now';
+  if (!name) return res.status(400).json({ error: 'name' });
+  if (!okEmail(email)) return res.status(400).json({ error: 'email' });
+
+  const g = await findGiver(key, b.s, b.e);
+  if (g.error) return res.status(g.error === 'kit' ? 502 : 404).json({ error: g.error });
+  if (email === cleanEmail(g.sub.email_address)) return res.status(400).json({ error: 'same-email' });
+  const had = giftOf(g.fields);
+  if (had && had.status === 'sent') return res.status(409).json({ error: 'already-sent', gift: had });
+
+  // Save the gift on her record first, so a failure later still leaves it for the daily run to send.
+  const save = await kit('PUT', `/subscribers/${g.sub.id}`, key, {
+    email_address: g.sub.email_address,
+    fields: { gift_to_name: name, gift_to_email: email, gift_when: when, gift_status: 'pending', gift_sent_at: '' },
+  });
+  if (!save.ok) return res.status(502).json({ error: 'kit' });
+  await kit('POST', `/tags/${GIFT.GIVER_TAG}/subscribers`, key, { email_address: g.sub.email_address });
+  await kit('POST', `/tags/${GIFT.PENDING_TAG}/subscribers`, key, { email_address: g.sub.email_address });
+  const gift = { name, email, when, status: 'pending', sent_at: '' };
+
+  if (when === 'christmas') return res.status(200).json({ ok: true, gift });
+  const d = await deliver(key, g.sub, gift);
+  // If Kit stumbles here, the gift stays pending and the daily run sends it. She still sees a done screen.
+  if (!d.ok) return res.status(200).json({ ok: true, gift, queued: true });
+  return res.status(200).json({ ok: true, gift: Object.assign(gift, { status: 'sent', sent_at: d.sent_at }) });
+}
