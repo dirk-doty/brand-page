@@ -27,7 +27,7 @@ const RAINY_SEQUENCE = 3007737; // The Rainy Day delivery email (9 Dec 2026)
 const SYSTEM_SEQUENCE = 3000512; // The Saturday System welcome, for the 52 offer with Dad Shift and The Phone Talk (4 Dec 2026). Its email must be published in Kit before this goes live.
 const PLAYBOOK_SEQUENCE = 2991521; // 52 Saturday Mornings welcome, for a dad who bought only the playbook
 
-// Checkout recovery (Dirk's OK, 21 Dec 2026). An expired Saturday System form with an email, a US opt in and a recovery
+// Checkout recovery (Dirk's OK, 21 Dec 2026). An expired Saturday System form with an email and a recovery
 // link gets the recovery_link field, then the checkout-abandoned tag. The tag starts Kit automation 2463471, which sends
 // the four recovery emails and stops as soon as he has the 52-saturdays-buyer tag.
 // Never resubscribes a dad who unsubscribed, skips buyers and our own addresses (a +recoverytest@doty.media address is let
@@ -52,7 +52,7 @@ async function recover(id, stripeKey, kitKey, res) {
   const url = s.after_expiration?.recovery?.url;
   const email = (s.customer_details?.email || s.customer_email || '').trim();
   if (!url || !email) return res.status(200).json({ skipped: 'no-email-or-link' });
-  if (s.consent?.promotions !== 'opt_in') return res.status(200).json({ skipped: 'no-consent' });
+  // No opt in box on checkout (Dirk, 21 Dec 12:16pm MT): any walkaway who typed his email gets the emails. Every Kit email has an unsubscribe link.
   if (OURS(email) && !/\+recoverytest@doty\.media$/i.test(email)) return res.status(200).json({ skipped: 'ours' });
   const items = (s.line_items?.data || []).map((li) => PRICES[li.price?.id]);
   if (!items.includes('all')) return res.status(200).json({ skipped: 'not-saturday-system' });
