@@ -57,7 +57,7 @@ export default function FooterCTA() {
           <span className="font-body text-doty-orange-light text-xs tracking-[0.2em] uppercase block mb-8">Join the Movement</span>
 
           <h2 className="font-display text-doty-gold text-3xl min-[360px]:text-4xl md:text-7xl font-bold leading-tight mb-6">
-            Let's Help Dads<br />Everywhere Avoid<br />the Pain of Regret.
+            Let’s Help Dads<br />Everywhere Avoid<br />the Pain of Regret.
           </h2>
 
           <p className="font-body text-white/60 text-lg max-w-xl mb-16 leading-relaxed">
@@ -111,7 +111,7 @@ export default function FooterCTA() {
                 animate={{ opacity: 1, y: 0 }}
                 className="inline-block border border-doty-orange/40 px-8 py-4"
               >
-                <p className="font-display text-white text-xl">You're in. Watch your inbox.</p>
+                <p className="font-display text-white text-xl">You’re in. Watch your inbox.</p>
               </motion.div>
             )}
             {error && <p className="font-body text-red-300 text-xs mt-2">{error}</p>}
