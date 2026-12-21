@@ -53,7 +53,7 @@ async function recover(id, stripeKey, kitKey, res) {
   const email = (s.customer_details?.email || s.customer_email || '').trim();
   if (!url || !email) return res.status(200).json({ skipped: 'no-email-or-link' });
   // No opt in box on checkout (Dirk, 21 Dec 12:16pm MT): any walkaway who typed his email gets the emails. Every Kit email has an unsubscribe link.
-  if (OURS(email) && !/\+recoverytest@doty\.media$/i.test(email)) return res.status(200).json({ skipped: 'ours' });
+  if (OURS(email) && !/\+recoverytest\d*@doty\.media$/i.test(email)) return res.status(200).json({ skipped: 'ours' });
   const items = (s.line_items?.data || []).map((li) => PRICES[li.price?.id]);
   if (!items.includes('all')) return res.status(200).json({ skipped: 'not-saturday-system' });
 
