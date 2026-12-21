@@ -82,12 +82,12 @@ legend{padding:0;margin-bottom:8px}
 <p class="big" id="lead">Tell us who he is and when he gets it. We&rsquo;ll email him the playbook, the calendar and the audio cards. Then Set for Saturday comes to him every&nbsp;Monday.</p>
 
 <form id="f" novalidate>
-<label><span class="lb">His first name</span><input type="text" id="name" name="name" maxlength="40" autocomplete="off" placeholder="The grill master" required></label>
+<label><span class="lb">His first name</span><input type="text" id="name" name="name" maxlength="40" autocomplete="off" placeholder="Mike" required></label>
 <label><span class="lb">His email</span><input type="email" id="email" name="email" maxlength="254" autocomplete="off" inputmode="email" placeholder="his@email.com" required></label>
 <fieldset id="whenset">
 <legend class="lb">When should he get it?</legend>
 <div class="whens">
-<label class="when"><input type="radio" name="when" value="christmas" checked><span><b>Christmas morning</b><small>Friday, Dec 25 at 7am Mountain&nbsp;time</small></span></label>
+<label class="when"><input type="radio" name="when" value="christmas" checked><span><b>Christmas morning</b><small>Friday, Dec 25 at 7am your&nbsp;time</small></span></label>
 <label class="when"><input type="radio" name="when" value="now"><span><b>Right now</b><small>We email him right&nbsp;away</small></span></label>
 </div>
 </fieldset>
@@ -111,7 +111,9 @@ legend{padding:0;margin-bottom:8px}
 var Q=window.GIFT_Q||{}, s=Q.s||'', e=Q.e||'';
 /* demo=1 shows the page for review with no call to our server. Nothing is saved or sent. */
 var demo=!!Q.demo;
-var XMAS=Date.UTC(2026,11,25,14,0,0);
+/* Christmas morning is 7am on Dec 25 where she is. Outside the world's 7am window, it falls back to 7am Mountain time. */
+var XMAS=new Date(2026,11,25,7,0,0).getTime();
+if(!(XMAS>=Date.UTC(2026,11,24,17,0,0)&&XMAS<=Date.UTC(2026,11,25,19,0,0)))XMAS=Date.UTC(2026,11,25,14,0,0);
 var $=function(id){return document.getElementById(id);};
 var f=$('f'), go=$('go'), err=$('err');
 function cap(n,p){try{if(window.posthog&&posthog.capture)posthog.capture(n,p||{});}catch(x){}}
@@ -119,6 +121,7 @@ function noXmas(){
   /* After Christmas morning, he gets it right away: the choice goes and the lead says so. */
   $('whenset').style.display='none';
   var n=document.querySelector('input[value=now]'); n.checked=true;
+  $('lead').textContent='Tell us who he is. We\u2019ll email him the playbook, the calendar and the audio cards right away. Then Set for Saturday comes to him every\u00a0Monday.';
 }
 if(Date.now()>=XMAS||Q.after)noXmas();
 function first(n){return String(n||'').split(' ')[0];}
@@ -144,7 +147,7 @@ function show(g){
   }else{
     $('d-eb').textContent='All set';
     $('d-h').innerHTML=esc(who)+' gets it on Christmas <em>morning</em>';
-    $('d-p').textContent='We\u2019ll email '+g.email+' at 7am Mountain time on Friday, Dec 25. You can change his name or email here until then.';
+    $('d-p').textContent='We\u2019ll email '+g.email+' at 7am your time on Friday, Dec 25. You can change his name or email here until then.';
     $('d-edit').style.display='inline-block';
   }
   cap('gift page done',{status:g.status,when:g.when});
@@ -156,9 +159,9 @@ if(!demo){
   if(!s||!e){fail(LOST);go.disabled=true;}
   else fetch('/api/gift?s='+encodeURIComponent(s)+'&e='+encodeURIComponent(e)).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(x){
     if(!x.ok){fail(LOST);go.disabled=true;return;}
-    if(!x.j.xmas)noXmas();
+    if(!x.j.xmas||Date.now()>=XMAS)noXmas();
     /* Past Christmas morning a gift still waiting goes out on the next run, so it reads as "within a day" with no edit. */
-    if(x.j.gift){if(!x.j.xmas&&x.j.gift.status==='pending')x.j.gift.when='now';$('name').value=x.j.gift.name;$('email').value=x.j.gift.email;show(x.j.gift);}
+    if(x.j.gift){if(x.j.gift.status==='pending'&&x.j.gift.when==='christmas'&&Date.now()>=(x.j.gift.at||XMAS))x.j.gift.when='now';$('name').value=x.j.gift.name;$('email').value=x.j.gift.email;show(x.j.gift);}
   }).catch(function(){});
 }
 f.addEventListener('submit',function(ev){
@@ -171,7 +174,7 @@ f.addEventListener('submit',function(ev){
   go.disabled=true; go.textContent='Sending his gift';
   cap('gift page submit',{when:when});
   if(demo){setTimeout(function(){show({name:name,email:email,when:when,status:when==='now'?'sent':'pending'});go.disabled=false;go.textContent='Send it to him';},500);return;}
-  fetch('/api/gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({s:s,e:e,name:name,email:email,when:when})})
+  fetch('/api/gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({s:s,e:e,name:name,email:email,when:when,at:XMAS})})
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,st:r.status,j:j};});})
    .then(function(x){
      go.disabled=false; go.textContent='Send it to him';

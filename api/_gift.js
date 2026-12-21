@@ -20,10 +20,15 @@ export const GIFT = {
   SEQUENCE: null,           // "Gift: The Saturday System" (one email, sent at once)
 };
 // Christmas morning: Fri Dec 25 2026, 7am Mountain time (14:00 UTC). The daily cron at 14:00 UTC sends pending gifts once this has passed.
-export const XMAS_AT = Date.UTC(2026, 11, 25, 14, 0, 0);
+export const XMAS_AT = Date.UTC(2026, 11, 25, 14, 0, 0); // 7am Mountain time, the fallback when her browser gives no time
+// Christmas gifts go at 7am in her own time zone. Her page sends that moment; anything outside the world's
+// 7am window (UTC+14 to UTC-12) falls back to XMAS_AT.
+export const XMAS_FIRST = Date.UTC(2026, 11, 24, 17, 0, 0);
+export const XMAS_LAST = Date.UTC(2026, 11, 25, 19, 0, 0);
+export function xmasAt(v) { const n = Number(v); return Number.isFinite(n) && n >= XMAS_FIRST && n <= XMAS_LAST ? n : XMAS_AT; }
 export const ready = () => !!(GIFT.GIVER_TAG && GIFT.PENDING_TAG && GIFT.RECIPIENT_TAG && GIFT.SEQUENCE);
 
-// Also needs six Kit custom fields: gift_to_name, gift_to_email, gift_when, gift_status, gift_sent_at (on her), gift_from (on him; gift_when too).
+// Also needs seven Kit custom fields: gift_to_name, gift_to_email, gift_when, gift_at, gift_status, gift_sent_at (on her), gift_from (on him; gift_when too).
 const BASE = () => process.env.KIT_BASE || 'https://api.kit.com/v4';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // Kit allows about 120 calls a minute per key. On a 429 or a 5xx, wait and try again (three tries).
@@ -63,7 +68,7 @@ export async function findGiver(key, sid, email) {
 export function giftOf(fields) {
   const f = fields || {};
   if (!f.gift_to_email) return null;
-  return { name: f.gift_to_name || '', email: f.gift_to_email, when: f.gift_when || 'now', status: f.gift_status || 'pending', sent_at: f.gift_sent_at || '' };
+  return { name: f.gift_to_name || '', email: f.gift_to_email, when: f.gift_when || 'now', at: f.gift_when === 'christmas' ? xmasAt(f.gift_at) : 0, status: f.gift_status || 'pending', sent_at: f.gift_sent_at || '' };
 }
 
 // Send one gift. Safe to run twice: the tags and the sequence ignore a repeat, and the giver is marked sent last.

@@ -1,7 +1,7 @@
 // Vercel cron: GET /api/gift-send, every day at 14:00 UTC (7am Mountain time). See api/_gift.js.
 // Sends every gift still pending whose day has come: Christmas gifts once Fri Dec 25 7am MT has passed, and any
 // "now" gift that Kit failed to send at the time. Vercel signs the call with CRON_SECRET; without it nothing runs.
-import { GIFT, XMAS_AT, ready, kit, giftOf, deliver } from './_gift.js';
+import { GIFT, ready, kit, giftOf, deliver } from './_gift.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -22,7 +22,7 @@ export default async function handler(req, res) {
       const giver = s.j && s.j.subscriber;
       const gift = giver && giftOf(giver.fields);
       if (!gift || gift.status !== 'pending') { await kit('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${row.id}`, key, null, true); continue; }
-      if (gift.when === 'christmas' && Date.now() < XMAS_AT) { out.waiting++; continue; }
+      if (gift.when === 'christmas' && Date.now() < gift.at) { out.waiting++; continue; }
       const d = await deliver(key, giver, gift, true);
       if (d.ok) out.sent.push(row.id); else if (d.blocked) out.blocked.push(row.id); else out.failed.push({ id: row.id, step: d.step, status: d.status });
     }
