@@ -6,6 +6,7 @@
 // One charge per order: Stripe's idempotency key is tied to the first session id.
 
 import { OURS, userData, sendEvent } from './_meta.js';
+import { buyerToAttio, mtDate } from './_attio.js';
 
 // Two one click offers after checkout (17 Dec 2026): The Dad Council, then the DOTY Summit founding year.
 const OFFERS = {
@@ -134,6 +135,12 @@ export default async function handler(req, res) {
         body: JSON.stringify({ email_address: email }),
       });
     } catch (e) {}
+  }
+  // Attio: add this offer to the buyer's Dads list entry (20 Dec 2026). Our own orders stay out, except a +attiotest address.
+  const attioKey = process.env.ATTIO_API_KEY;
+  if (attioKey && email && (!OURS(email) || /\+attiotest@/i.test(email))) {
+    const title = { council: 'The Dad Council', summit: 'DOTY Summit founding member', monthly: 'DOTY Summit monthly' }[which];
+    try { await buyerToAttio(attioKey, { email, name: cs.customer_details && cs.customer_details.name, products: [title], date: mtDate() }); } catch (e) {}
   }
   // Server Purchase for Meta, same id as the Pixel event on /start?p=council (purchase_council_<session id>), so it counts once (11 Dec 2026).
   // The original session carries the buyer's details and the browser ids saved when the checkout opened.

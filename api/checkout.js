@@ -49,6 +49,12 @@ export default async function handler(req, res) {
     p.set('customer_creation', 'always');
     p.set('payment_intent_data[setup_future_usage]', 'off_session');
     p.set('return_url', 'https://doty.media/summit?p=all&' + (rainy ? 'r=1&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
+    // Checkout recovery (Dirk's OK, 21 Dec 2026; no opt in box, his call 12:13pm MT): an unpaid form closes after
+    // 30 minutes (Stripe's shortest, Max's timing), and Stripe makes a link that reopens the same order for 30 days.
+    // api/stripe-webhook.js gets checkout.session.expired and hands opted in dads to the Kit recovery emails.
+    p.set('after_expiration[recovery][enabled]', 'true');
+    p.set('after_expiration[recovery][allow_promotion_codes]', 'false');
+    p.set('expires_at', String(Math.floor(Date.now() / 1000) + 31 * 60));
   } else {
     p.set('return_url', 'https://doty.media/thanks?' + (cart === 'both' ? 'p=both&' : cart === 'council' ? 'p=council&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
   }

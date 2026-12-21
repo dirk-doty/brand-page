@@ -7,6 +7,8 @@
 // is also sent to Meta as a server Purchase with event_id purchase_<session id>, matching the browser Pixel.
 // Optional: META_TEST_CODE (Events Manager > Test events). While set, our own orders show up there as test events.
 import { OURS, userData, sendEvent } from './_meta.js';
+import { buyerToAttio, mtDate } from './_attio.js';
+// Optional: ATTIO_API_KEY. When set, every real paid order puts the buyer on the Attio Dads list as a Buyer (20 Dec 2026).
 
 const PRICES = {
   price_1UUtpoRSkOmNEmoxmnO1G44Z: 'deck',   // Dad Shift $29
@@ -24,6 +26,56 @@ const PHONE_TALK_SEQUENCE = 2974405; // The Phone Talk welcome, for a dad who bo
 const RAINY_SEQUENCE = 3007737; // The Rainy Day delivery email (9 Dec 2026)
 const SYSTEM_SEQUENCE = 3000512; // The Saturday System welcome, for the 52 offer with Dad Shift and The Phone Talk (4 Dec 2026). Its email must be published in Kit before this goes live.
 const PLAYBOOK_SEQUENCE = 2991521; // 52 Saturday Mornings welcome, for a dad who bought only the playbook
+
+// Checkout recovery (Dirk's OK, 21 Dec 2026). An expired Saturday System form with an email and a recovery
+// link gets the recovery_link field, then the checkout-abandoned tag. The tag starts Kit automation 2463471, which sends
+// the four recovery emails and stops as soon as he has the 52-saturdays-buyer tag.
+// Never resubscribes a dad who unsubscribed, skips buyers and our own addresses (a +recoverytest@doty.media address is let
+// through for the live proof), and never restarts the emails for a dad already in them.
+const ABANDON_TAG = 27430876; // checkout-abandoned
+const BUYER_TAG = 26601154; // 52-saturdays-buyer
+
+async function kitGet(path, key) {
+  const r = await fetch(`https://api.kit.com/v4${path}`, { headers: { 'X-Kit-Api-Key': key } });
+  let j = null;
+  try { j = await r.json(); } catch (e) {}
+  return { ok: r.ok, status: r.status, json: j };
+}
+
+async function recover(id, stripeKey, kitKey, res) {
+  const sr = await fetch(`https://api.stripe.com/v1/checkout/sessions/${id}?expand[]=line_items`, {
+    headers: { Authorization: `Bearer ${stripeKey}` },
+  });
+  if (!sr.ok) return res.status(200).json({ skipped: 'stripe', status: sr.status });
+  const s = await sr.json();
+  if (s.status !== 'expired') return res.status(200).json({ skipped: 'not-expired' });
+  const url = s.after_expiration?.recovery?.url;
+  const email = (s.customer_details?.email || s.customer_email || '').trim();
+  if (!url || !email) return res.status(200).json({ skipped: 'no-email-or-link' });
+  // No opt in box on checkout (Dirk, 21 Dec 12:16pm MT): any walkaway who typed his email gets the emails. Every Kit email has an unsubscribe link.
+  if (OURS(email) && !/\+recoverytest\d*@doty\.media$/i.test(email)) return res.status(200).json({ skipped: 'ours' });
+  const items = (s.line_items?.data || []).map((li) => PRICES[li.price?.id]);
+  if (!items.includes('all')) return res.status(200).json({ skipped: 'not-saturday-system' });
+
+  // Look him up across every state, so an unsubscribed or bounced dad is found and left alone.
+  const found = await kitGet(`/subscribers?status=all&email_address=${encodeURIComponent(email)}`, kitKey);
+  if (!found.ok) return res.status(200).json({ skipped: 'kit-lookup', status: found.status });
+  const existing = found.json?.subscribers?.[0];
+  let tags = [];
+  if (existing) {
+    if (existing.state && existing.state !== 'active') return res.status(200).json({ skipped: 'not-active', state: existing.state });
+    const t = await kitGet(`/subscribers/${existing.id}/tags?per_page=100`, kitKey);
+    tags = (t.json?.tags || []).map((x) => x.id);
+    if (tags.includes(BUYER_TAG)) return res.status(200).json({ skipped: 'already-bought' });
+  }
+  const name = (s.customer_details?.name || '').split(' ')[0] || undefined;
+  const body = { email_address: email, fields: { recovery_link: url } };
+  if (name && !existing?.first_name) body.first_name = name;
+  const sub = await kit('/subscribers', kitKey, body);
+  if (tags.includes(ABANDON_TAG)) return res.status(200).json({ recovery: 'link-updated', subscriber: sub.status });
+  const tg = await kit(`/tags/${ABANDON_TAG}/subscribers`, kitKey, { email_address: email });
+  return res.status(200).json({ recovery: 'started', subscriber: sub.status, tag: tg.status });
+}
 
 async function kit(path, key, body) {
   const r = await fetch(`https://api.kit.com/v4${path}`, {
@@ -45,9 +97,10 @@ export default async function handler(req, res) {
 
   let event = req.body;
   if (typeof event === 'string') { try { event = JSON.parse(event); } catch (e) { return res.status(400).end(); } }
-  if (!event || event.type !== 'checkout.session.completed') return res.status(200).json({ ignored: true });
+  if (!event || (event.type !== 'checkout.session.completed' && event.type !== 'checkout.session.expired')) return res.status(200).json({ ignored: true });
   const id = String(event.data?.object?.id || '');
   if (!/^cs_[A-Za-z0-9_]+$/.test(id)) return res.status(400).end();
+  if (event.type === 'checkout.session.expired') return recover(id, stripeKey, kitKey, res);
 
   // Truth comes from Stripe, not from the post.
   const sr = await fetch(`https://api.stripe.com/v1/checkout/sessions/${id}?expand[]=line_items`, {
@@ -97,6 +150,17 @@ export default async function handler(req, res) {
   } else if (bought.has('b52')) {
     const q = await kit(`/sequences/${PLAYBOOK_SEQUENCE}/subscribers`, kitKey, { email_address: email });
     out.sequence = q.status;
+  }
+  if (session.recovered_from) console.log('checkout recovery: order', id, 'came back from', session.recovered_from); // proof that a recovery email brought an order back
+  // Attio: the buyer on the Dads list, stage Buyer, with what he bought (20 Dec 2026). Our own and free test orders stay out,
+  // except a +attiotest address, which is how we test this step. Attio trouble never stops the order.
+  const attioKey = process.env.ATTIO_API_KEY;
+  const realOrder = session.payment_status === 'paid' && (session.amount_total || 0) > 0 && !OURS(email);
+  if (attioKey && (realOrder || /\+attiotest@/i.test(email))) {
+    const titles = { deck: 'Dad Shift', phone: 'The Phone Talk', reset: 'The Reset', b52: '52 Saturday Mornings', rainy: 'The Rainy Day', council: 'The Dad Council' };
+    const products = system ? ['The Saturday System', ...(bought.has('rainy') ? ['The Rainy Day'] : [])] : [...bought].map((k) => titles[k]);
+    try { out.attio = await buyerToAttio(attioKey, { email, name: session.customer_details?.name, products, date: mtDate(session.created) }); }
+    catch (e) { out.attio = { error: String(e && e.message || e) }; }
   }
   // Server side Purchase for Meta, with every customer detail Stripe has, hashed (11 Dec 2026: Meta flagged Purchases without email).
   // Free test orders (100 percent off code, amount 0) and our own orders (any @doty.media address or dirk.watters@gmail.com) are not
