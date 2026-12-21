@@ -70,7 +70,8 @@ export default function FooterCTA() {
               <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
                 <input ref={honeypotRef} type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
               </div>
-              <div className="flex items-center border-b-2 border-white/20 pb-4 gap-4 focus-within:border-doty-orange transition-colors duration-300">
+              {/* Phones: the field gets its own line, so a long email fits, with the button under it at the same width */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-4 sm:border-b-2 sm:border-white/20 sm:pb-4 sm:focus-within:border-doty-orange transition-colors duration-300">
                 <label htmlFor="join-email" className="sr-only">Email address</label>
                 <input
                   id="join-email"
@@ -80,13 +81,13 @@ export default function FooterCTA() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your email address"
-                  className="flex-1 min-w-0 bg-transparent font-body text-base min-[375px]:text-lg text-white placeholder:text-white/60 focus:outline-none"
+                  className="w-full sm:w-auto sm:flex-1 min-w-0 bg-transparent font-body text-lg text-white placeholder:text-white/60 rounded-none border-b-2 border-white/20 pb-3 focus:border-doty-orange focus:outline-none transition-colors duration-300 sm:border-0 sm:pb-0"
                   required
                 />
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex items-center gap-2 bg-doty-orange-button text-doty-green font-body text-sm tracking-[0.1em] uppercase px-5 py-2.5 hover:bg-white hover:text-doty-green transition-all duration-300 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-doty-orange-button"
+                  className="flex items-center justify-center gap-2 bg-doty-orange-button text-doty-green font-body text-sm tracking-[0.1em] uppercase px-5 py-3.5 sm:py-2.5 hover:bg-white hover:text-doty-green transition-all duration-300 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-doty-orange-button"
                 >
                   Join Free <ArrowRight className="w-4 h-4" aria-hidden="true" focusable="false" />
                 </button>
@@ -111,7 +112,7 @@ export default function FooterCTA() {
                 animate={{ opacity: 1, y: 0 }}
                 className="inline-block border border-doty-orange/40 px-8 py-4"
               >
-                <p className="font-display text-white text-xl">You’re in. Watch your inbox.</p>
+                <p className="font-display text-white text-xl"><span className="whitespace-nowrap">You’re in.</span>{' '}<span className="whitespace-nowrap">Watch your inbox.</span></p>
               </motion.div>
             )}
             {error && <p className="font-body text-red-300 text-xs mt-2">{error}</p>}
