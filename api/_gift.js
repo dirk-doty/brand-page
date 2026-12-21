@@ -73,6 +73,14 @@ export function giftOf(fields) {
   return { name: f.gift_to_name || '', email: f.gift_to_email, when: f.gift_when || 'now', at: f.gift_when === 'christmas' ? xmasAt(f.gift_at) : 0, status: f.gift_status || 'pending', sent_at: f.gift_sent_at || '' };
 }
 
+// Has this address opted out of our email before (unsubscribed, bounced, complained)? Asked the moment she taps the
+// button, so she can fix it on the spot. Unknown (Kit didn't answer) counts as no; delivery checks again before sending.
+export async function optedOut(key, email) {
+  const look = await kit('GET', `/subscribers?email_address=${encodeURIComponent(email)}&status=all`, key);
+  const had = look.ok && look.j && (look.j.subscribers || [])[0];
+  return !!(had && had.state && had.state !== 'active');
+}
+
 // Send one gift. Safe to run twice: the tags and the sequence ignore a repeat, and the giver is marked sent last.
 export async function deliver(key, giver, gift, patient) {
   const K = (m, p, b) => kit(m, p, key, b, patient);
@@ -81,8 +89,8 @@ export async function deliver(key, giver, gift, patient) {
   const look = await K('GET', `/subscribers?email_address=${encodeURIComponent(gift.email)}&status=all`);
   if (!look.ok) return { ok: false, step: 'lookup', status: look.status }; // can't tell if he opted out: wait for the next run
   const had = look.j && (look.j.subscribers || [])[0];
-  // He once unsubscribed, bounced or complained: we don't sign him back up. Her gift is marked blocked, off the daily run,
-  // and the daily 8am check sees the gift-giver tag with status blocked so we can reply to her by hand.
+  // He once unsubscribed, bounced or complained: we don't sign him back up. Her gift is marked blocked and gets the
+  // gift-stuck tag. Her page shows the blocked screen, where she adds another email for him.
   if (had && had.state && had.state !== 'active') {
     const b = await K('PUT', `/subscribers/${giver.id}`, { email_address: giver.email_address, fields: { gift_status: 'blocked' } });
     if (!b.ok) return { ok: false, step: 'block-mark', status: b.status }; // still pending and tagged: the next run tries again

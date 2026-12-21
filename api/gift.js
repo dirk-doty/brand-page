@@ -3,7 +3,7 @@
 // POST /api/gift { s, e, name, email, when: 'now' | 'christmas', at: her 7am on Dec 25 in ms } -> saves the gift, and sends it at once when when = 'now'
 // The link comes from the order email, which Kit fills with her subscriber id and email. Both must match a Saturday System buyer.
 // Needs KIT_API_KEY.
-import { GIFT, XMAS_LAST, xmasAt, ready, kit, cleanEmail, okEmail, cleanName, findGiver, giftOf, deliver } from './_gift.js';
+import { GIFT, XMAS_LAST, xmasAt, optedOut, ready, kit, cleanEmail, okEmail, cleanName, findGiver, giftOf, deliver } from './_gift.js';
 
 const SITES = ['https://doty.media', 'https://www.doty.media'];
 
@@ -39,6 +39,9 @@ export default async function handler(req, res) {
   const had = giftOf(g.fields);
   // A blocked gift can be pointed at another address by her, so no one has to step in. A sent gift can't change.
   if (had && had.status === 'sent') return res.status(409).json({ error: 'already-' + had.status, gift: had });
+
+  // An address that opted out before can't get the gift. Tell her now, on both paths, so a Christmas gift never fails quietly on the day.
+  if (await optedOut(key, email)) return res.status(200).json({ ok: true, gift: { name, email, when, status: 'blocked', sent_at: '' } });
 
   // Save the gift on her record first, so a failure later still leaves it for the daily run to send.
   const save = await kit('PUT', `/subscribers/${g.sub.id}`, key, {
