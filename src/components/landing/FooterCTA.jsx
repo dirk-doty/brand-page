@@ -56,7 +56,7 @@ export default function FooterCTA() {
         >
           <span className="font-body text-doty-orange-light text-xs tracking-[0.2em] uppercase block mb-8">Join the Movement</span>
 
-          <h2 className="font-display text-doty-gold text-5xl md:text-7xl font-bold leading-tight mb-6">
+          <h2 className="font-display text-doty-gold text-3xl min-[360px]:text-4xl md:text-7xl font-bold leading-tight mb-6">
             Let's Help Dads<br />Everywhere Avoid<br />the Pain of Regret.
           </h2>
 
