@@ -24,6 +24,11 @@ export default function PrivacyPolicy() {
           cookies in your browser settings.
         </p>
         <p>
+          We keep a record of what you bought and any email you send us. We see which of our emails you open,
+          which links you click and when you first open some of our products. We also record visits to most of our
+          pages, so we can play them back.
+        </p>
+        <p>
           We also collect anonymous, aggregated usage statistics through Vercel Web Analytics, such as which pages
           are viewed, the referring site, and general device, browser, and country information. It does not use
           cookies and does not identify you personally or follow you to other websites.
@@ -64,7 +69,7 @@ export default function PrivacyPolicy() {
       </LegalSection>
 
       <LegalSection title="Third Parties">
-        <p>We rely on a small number of service providers to run the site:</p>
+        <p>Here&rsquo;s who gets your information, what they get and why:</p>
         <ul>
           <li>
             <strong>Kit</strong> stores your name, email address, Dad Score, answers and what you bought. It sends
@@ -92,8 +97,8 @@ export default function PrivacyPolicy() {
             page. PostHog sets cookies, gets your IP address and hides what you type.
           </li>
           <li>
-            <strong>Google</strong> runs our email and supplies the fonts on some of our pages. It gets your IP
-            address when the fonts load.
+            <strong>Google</strong> hosts our howdy@doty.media inbox, so it holds any email you send us. It also
+            supplies the fonts on some of our pages and gets your IP address when they load.
           </li>
           <li>
             <strong>Vimeo</strong> hosts the video embedded on our home page. We load it with Vimeo&rsquo;s
@@ -104,24 +109,26 @@ export default function PrivacyPolicy() {
             <strong>Vercel</strong> hosts this website and provides the analytics described above.
           </li>
           <li>
-            <strong>Formspree</strong> took sign ups on our home page until December 21, 2026. It stored the email
-            addresses.
+            <strong>Formspree</strong> took sign ups on our home page until December 21, 2026. It may still have
+            those email addresses.
           </li>
           <li>
-            <strong>ScoreApp</strong> ran our Dad Score until December 16, 2026. It stored the names, email
+            <strong>ScoreApp</strong> ran our Dad Score until December 16, 2026. It may still have the names, email
             addresses and answers.
           </li>
         </ul>
         <p>
-          Each of these providers handles information under its own privacy policy. So does any site we link to,
+          Each of these companies handles information under its own privacy policy. So does any site we link to,
           such as the shops on our gear page.
+        </p>
+        <p>
+          We also use other office software to do our work, and it may handle some of these details for us.
         </p>
       </LegalSection>
 
       <LegalSection title="We Don’t Sell Your&nbsp;Information">
         <p>
-          We don&rsquo;t sell, rent or trade your personal information. We share it with the companies listed above,
-          for the reasons listed above.
+          We don&rsquo;t sell, rent or trade your personal information. We share it in the ways described above.
         </p>
       </LegalSection>
 
@@ -144,7 +151,7 @@ export default function PrivacyPolicy() {
         <p>
           Under the California Online Privacy Protection Act (CalOPPA), we disclose the following.
           &ldquo;What We Collect&rdquo; above lists the personal information we collect. &ldquo;Third
-          Parties&rdquo; lists the companies we share it with. You can review or request changes to your
+          Parties&rdquo; says who we share it with. You can review or request changes to your
           information by emailing{' '}
           <a href="mailto:howdy@doty.media">howdy@doty.media</a>. We post changes to this policy on this page,
           as described below.

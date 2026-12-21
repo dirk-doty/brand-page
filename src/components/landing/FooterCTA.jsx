@@ -117,10 +117,10 @@ export default function FooterCTA() {
               >
                 {unsubscribed ? (
                   <p className="font-display text-white text-xl">
-                    <span className="whitespace-nowrap">One more step.</span>{' '}
+                    <span className="whitespace-nowrap">Almost there.</span>{' '}
                     <span className="whitespace-nowrap">Email <a href="mailto:howdy@doty.media" className="underline underline-offset-4 decoration-1 hover:text-doty-gold transition-colors">howdy@doty.media</a></span>{' '}
-                    <span className="whitespace-nowrap">and we’ll get you</span>{' '}
-                    <span className="whitespace-nowrap">back on the list.</span>
+                    <span className="whitespace-nowrap">and we’ll send you a link</span>{' '}
+                    <span className="whitespace-nowrap">to get on the list.</span>
                   </p>
                 ) : (
                   <p className="font-display text-white text-xl"><span className="whitespace-nowrap">You’re in.</span>{' '}<span className="whitespace-nowrap">Watch your inbox.</span></p>
