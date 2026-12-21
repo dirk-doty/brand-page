@@ -134,7 +134,7 @@ function show(g){
   }else if(g.status==='blocked'){
     $('d-eb').textContent='One more step';
     $('d-h').innerHTML='We can\u2019t email him at that <em>address</em>';
-    $('d-p').textContent='He unsubscribed from our emails before, so we can\u2019t send to that address. Reply to your order email with another email for him, and we\u2019ll send his gift.';
+    $('d-p').textContent='We can\u2019t send to that address. Reply to your order email with another email for him, and we\u2019ll send his gift.';
     $('d-edit').style.display='none';
   }else if(g.when==='now'){
     $('d-eb').textContent='Sending soon';
@@ -157,7 +157,8 @@ if(!demo){
   else fetch('/api/gift?s='+encodeURIComponent(s)+'&e='+encodeURIComponent(e)).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(x){
     if(!x.ok){fail(LOST);go.disabled=true;return;}
     if(!x.j.xmas)noXmas();
-    if(x.j.gift){$('name').value=x.j.gift.name;$('email').value=x.j.gift.email;show(x.j.gift);}
+    /* Past Christmas morning a gift still waiting goes out on the next run, so it reads as "within a day" with no edit. */
+    if(x.j.gift){if(!x.j.xmas&&x.j.gift.status==='pending')x.j.gift.when='now';$('name').value=x.j.gift.name;$('email').value=x.j.gift.email;show(x.j.gift);}
   }).catch(function(){});
 }
 f.addEventListener('submit',function(ev){

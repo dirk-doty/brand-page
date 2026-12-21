@@ -11,7 +11,7 @@ export default async function handler(req, res) {
   if (!key || !ready()) return res.status(503).json({ error: 'not-set-up' });
 
   const out = { sent: [], waiting: 0, failed: [], blocked: [] };
-  const stopAt = Date.now() + 48000; // leave room inside the 60 second limit; the next run picks up the rest
+  const stopAt = Date.now() + 30000; // leave room inside the 60 second limit; the next run picks up the rest
   let after = '';
   for (let page = 0; page < 20; page++) {
     const l = await kit('GET', `/tags/${GIFT.PENDING_TAG}/subscribers?per_page=500${after ? '&after=' + encodeURIComponent(after) : ''}`, key, null, true);

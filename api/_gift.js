@@ -72,11 +72,13 @@ export async function deliver(key, giver, gift, patient) {
   const from = cleanName((giver.first_name || '').split(' ')[0]) || '';
   // A dad already on our list keeps the name he gave us. Her name for him is used only when we have none.
   const look = await K('GET', `/subscribers?email_address=${encodeURIComponent(gift.email)}&status=all`);
-  const had = look.ok && look.j && (look.j.subscribers || [])[0];
+  if (!look.ok) return { ok: false, step: 'lookup', status: look.status }; // can't tell if he opted out: wait for the next run
+  const had = look.j && (look.j.subscribers || [])[0];
   // He once unsubscribed, bounced or complained: we don't sign him back up. Her gift is marked blocked, off the daily run,
   // and the daily 8am check sees the gift-giver tag with status blocked so we can reply to her by hand.
   if (had && had.state && had.state !== 'active') {
-    await K('PUT', `/subscribers/${giver.id}`, { email_address: giver.email_address, fields: { gift_status: 'blocked' } });
+    const b = await K('PUT', `/subscribers/${giver.id}`, { email_address: giver.email_address, fields: { gift_status: 'blocked' } });
+    if (!b.ok) return { ok: false, step: 'block-mark', status: b.status }; // still pending and tagged: the next run tries again
     await K('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${giver.id}`);
     return { ok: false, step: 'blocked', blocked: true };
   }
