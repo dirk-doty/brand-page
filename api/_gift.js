@@ -12,6 +12,8 @@
 // The Kit ids below are filled in when Dirk approves the build (none exist yet). Until then the API answers 'not-set-up'.
 export const GIFT = {
   BUYER_TAG: 26601154,      // 52-saturdays-buyer: every Saturday System buyer has it; the Monday emails go to it
+  // A real Saturday System buyer also gets these two (api/stripe-webhook.js, the 'all' order), so he does too: same product, and no selling email for them.
+  ALSO_TAGS: [25434786, 25434787], // deck-buyer (Dad Shift), phone-talk-buyer (The Phone Talk)
   GIVER_TAG: null,          // gift-giver
   PENDING_TAG: null,        // gift-pending
   RECIPIENT_TAG: null,      // gift-recipient
@@ -21,16 +23,22 @@ export const GIFT = {
 export const XMAS_AT = Date.UTC(2026, 11, 25, 14, 0, 0);
 export const ready = () => !!(GIFT.GIVER_TAG && GIFT.PENDING_TAG && GIFT.RECIPIENT_TAG && GIFT.SEQUENCE);
 
+// Also needs six Kit custom fields: gift_to_name, gift_to_email, gift_when, gift_status, gift_sent_at (on her), gift_from (on him; gift_when too).
 const BASE = () => process.env.KIT_BASE || 'https://api.kit.com/v4';
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+// Kit allows about 120 calls a minute per key. On a 429 or a 5xx, wait and try again (three tries).
 export async function kit(method, path, key, body) {
-  const r = await fetch(BASE() + path, {
-    method,
-    headers: { 'X-Kit-Api-Key': key, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  let j = null;
-  try { j = await r.json(); } catch (e) {}
-  return { ok: r.ok, status: r.status, j };
+  for (let i = 0; ; i++) {
+    const r = await fetch(BASE() + path, {
+      method,
+      headers: { 'X-Kit-Api-Key': key, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    if ((r.status === 429 || r.status >= 500) && i < 2) { await wait(r.status === 429 ? 20000 : 1500); continue; }
+    let j = null;
+    try { j = await r.json(); } catch (e) {}
+    return { ok: r.ok, status: r.status, j };
+  }
 }
 
 export const cleanEmail = (v) => String(v || '').trim().toLowerCase();
@@ -60,14 +68,17 @@ export function giftOf(fields) {
 // Send one gift. Safe to run twice: the tags and the sequence ignore a repeat, and the giver is marked sent last.
 export async function deliver(key, giver, gift) {
   const from = cleanName((giver.first_name || '').split(' ')[0]) || '';
+  // A dad already on our list keeps the name he gave us. Her name for him is used only when we have none.
+  const look = await kit('GET', `/subscribers?email_address=${encodeURIComponent(gift.email)}&status=all`, key);
+  const had = look.ok && look.j && (look.j.subscribers || [])[0];
   const make = await kit('POST', '/subscribers', key, {
     email_address: gift.email,
-    first_name: gift.name || undefined,
+    first_name: (had && had.first_name) ? undefined : (gift.name || undefined),
     state: 'active',
     fields: { gift_from: from, gift_when: gift.when },
   });
   if (!make.ok) return { ok: false, step: 'subscriber', status: make.status };
-  for (const tag of [GIFT.BUYER_TAG, GIFT.RECIPIENT_TAG]) {
+  for (const tag of [GIFT.BUYER_TAG, ...GIFT.ALSO_TAGS, GIFT.RECIPIENT_TAG]) {
     const t = await kit('POST', `/tags/${tag}/subscribers`, key, { email_address: gift.email });
     if (!t.ok) return { ok: false, step: 'tag', tag, status: t.status };
   }

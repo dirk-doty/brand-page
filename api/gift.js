@@ -19,8 +19,9 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, xmas: xmasOpen, gift: giftOf(g.fields) });
   }
   if (req.method !== 'POST') return res.status(405).end();
+  // Browsers always send Origin on this POST. No Origin, or another site's, is refused.
   const origin = req.headers.origin;
-  if (origin && !SITES.includes(origin) && !/^https:\/\/brand-page-[a-z0-9-]+-doty-s-projects\.vercel\.app$/.test(origin)) return res.status(403).end();
+  if (!origin || !SITES.includes(origin) && !/^https:\/\/brand-page-[a-z0-9-]+-doty-s-projects\.vercel\.app$/.test(origin)) return res.status(403).end();
 
   let b = req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
@@ -45,7 +46,9 @@ export default async function handler(req, res) {
   });
   if (!save.ok) return res.status(502).json({ error: 'kit' });
   await kit('POST', `/tags/${GIFT.GIVER_TAG}/subscribers`, key, { email_address: g.sub.email_address });
-  await kit('POST', `/tags/${GIFT.PENDING_TAG}/subscribers`, key, { email_address: g.sub.email_address });
+  // The daily run finds waiting gifts by this tag. If it doesn't stick, tell her now, so no gift is lost quietly.
+  const pend = await kit('POST', `/tags/${GIFT.PENDING_TAG}/subscribers`, key, { email_address: g.sub.email_address });
+  if (!pend.ok) return res.status(502).json({ error: 'kit' });
   const gift = { name, email, when, status: 'pending', sent_at: '' };
 
   if (when === 'christmas') return res.status(200).json({ ok: true, gift });

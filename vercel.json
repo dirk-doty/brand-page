@@ -125,6 +125,19 @@
     {
       "path": "/api/gift-send",
       "schedule": "0 14 * * *"
+    },
+    {
+      "path": "/api/gift-send",
+      "schedule": "20 14 25 12 *"
+    },
+    {
+      "path": "/api/gift-send",
+      "schedule": "0 15 25 12 *"
     }
-  ]
+  ],
+  "functions": {
+    "api/gift-send.js": {
+      "maxDuration": 60
+    }
+  }
 }
