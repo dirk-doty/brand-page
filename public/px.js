@@ -38,6 +38,17 @@
     fbq('track', 'PageView');
     /* A free order (100 percent off code) is not a Purchase (9 Dec 2026). */
     if (j && j.free) return;
+    /* DOTY Summit one click (21 Dec 2026): /summit and /summit-monthly send a dad who said yes to /start with s=1 (the $197 year)
+       or m=1 (the $47 monthly), and only after Stripe charged him. api/oto.js sends the server Purchase; this is the browser one,
+       with the same event id (purchase_summit_ / purchase_monthly_ + session id), so Meta counts each Summit sale once. */
+    if (path === '/start') {
+      var up = q.get('s') === '1' ? ['summit_', 197, 'DOTY Summit founding member'] : q.get('m') === '1' ? ['monthly_', 47, 'DOTY Summit founding monthly'] : null;
+      if (up) {
+        var uk = 'doty_fb_purchase_' + up[0] + sid, fresh = true;
+        try { if (sessionStorage.getItem(uk)) fresh = false; else sessionStorage.setItem(uk, '1'); } catch (e) {}
+        if (fresh) fbq('track', 'Purchase', { value: up[1], currency: 'USD', content_name: up[2] }, { eventID: 'purchase_' + up[0] + sid });
+      }
+    }
     var o = order();
     /* The Dad Council upsell is its own charge, so its value stays 39; otherwise use what Stripe charged. */
     if (j && p() !== 'council' && typeof j.value === 'number' && j.value > 0) o.value = j.value;
