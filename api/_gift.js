@@ -30,7 +30,7 @@ export const XMAS_LAST = Date.UTC(2026, 11, 25, 19, 0, 0);
 export function xmasAt(v) { const n = Number(v); return Number.isFinite(n) && n >= XMAS_FIRST && n <= XMAS_LAST ? n : XMAS_AT; }
 export const ready = () => !!(GIFT.GIVER_TAG && GIFT.PENDING_TAG && GIFT.RECIPIENT_TAG && GIFT.STUCK_TAG && GIFT.SEQUENCE);
 
-// Also needs seven Kit custom fields: gift_to_name, gift_to_email, gift_when, gift_at, gift_status, gift_sent_at (on her), gift_from (on him; gift_when too).
+// Also needs seven Kit custom fields: gift_to_name, gift_to_email, gift_when, gift_at, gift_status, gift_sent_at (on her), gift_from (on her: the name she typed; on him: who it is from; gift_when too).
 const BASE = () => process.env.KIT_BASE || 'https://api.kit.com/v4';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // Kit allows about 120 calls a minute per key. On a 429 or a 5xx, wait and try again (three tries).
@@ -52,6 +52,10 @@ export async function kit(method, path, key, body, patient) {
 export const cleanEmail = (v) => String(v || '').trim().toLowerCase();
 export const okEmail = (v) => /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,24}$/i.test(v) && v.length <= 254;
 export const cleanName = (v) => String(v || '').replace(/[<>"{}%|\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+// Stripe card names reach Kit as typed ("kate", "DIRK"). A name in one case is capped like a name; "McKenzie" stays as typed.
+export const niceName = (v) => { const n = cleanName(v); return n && (n === n.toLowerCase() || n === n.toUpperCase()) ? n.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (m, a, c) => a + c.toUpperCase()) : n; };
+// Her name on his email: what she typed on the gift page, else the first word of her Kit name.
+export const giverName = (sub, typed) => niceName(typed) || niceName(((sub && sub.fields && sub.fields.gift_from) || '')) || niceName(((sub && sub.first_name) || '').split(' ')[0]);
 
 // The buyer, checked against Kit: the id in her link must belong to the email in her link, and she must hold the buyer tag.
 export async function findGiver(key, sid, email) {
@@ -73,7 +77,7 @@ export async function findGiver(key, sid, email) {
 export function giftOf(fields) {
   const f = fields || {};
   if (!f.gift_to_email) return null;
-  return { name: f.gift_to_name || '', email: f.gift_to_email, when: f.gift_when || 'now', at: f.gift_when === 'christmas' ? xmasAt(f.gift_at) : 0, status: f.gift_status || 'pending', sent_at: f.gift_sent_at || '' };
+  return { name: f.gift_to_name || '', from: f.gift_from || '', email: f.gift_to_email, when: f.gift_when || 'now', at: f.gift_when === 'christmas' ? xmasAt(f.gift_at) : 0, status: f.gift_status || 'pending', sent_at: f.gift_sent_at || '' };
 }
 
 // Has this address opted out of our email before (unsubscribed, bounced, complained)? Asked the moment she taps the
@@ -90,7 +94,7 @@ export async function optedOut(key, email) {
 // Send one gift. Safe to run twice: the tags and the sequence ignore a repeat, and the giver is marked sent last.
 export async function deliver(key, giver, gift, patient) {
   const K = (m, p, b) => kit(m, p, key, b, patient);
-  const from = cleanName((giver.first_name || '').split(' ')[0]) || '';
+  const from = giverName(giver, gift.from) || '';
   // A dad already on our list keeps the name he gave us. Her name for him is used only when we have none.
   const look = await K('GET', `/subscribers?email_address=${encodeURIComponent(gift.email)}&status=all`);
   if (!look.ok) return { ok: false, step: 'lookup', status: look.status }; // can't tell if he opted out: wait for the next run

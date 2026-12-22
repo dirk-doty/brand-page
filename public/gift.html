@@ -78,10 +78,11 @@ legend{padding:0;margin-bottom:8px}
 <div class="grid">
 <div class="one">
 <div class="eb">A gift for him</div>
-<h1><span class="nw">Give him a year of</span> <span class="l2"><span class="nw">Saturday <em>mornings</em></span></span></h1>
+<h1><span class="nw">Give him a year</span> <span class="l2"><span class="nw">of Saturday <em>mornings</em></span></span></h1>
 <p class="big" id="lead">Tell us who he is and when he gets it. We&rsquo;ll email him the playbook, the calendar and the audio cards. Then Set for Saturday comes to him every&nbsp;Monday.</p>
 
 <form id="f" novalidate>
+<label><span class="lb">Your first name</span><input type="text" id="from" name="from" maxlength="40" autocomplete="given-name" placeholder="Sarah"></label>
 <label><span class="lb">His first name</span><input type="text" id="name" name="name" maxlength="40" autocomplete="off" placeholder="Mike" required></label>
 <label><span class="lb">His email</span><input type="email" id="email" name="email" maxlength="254" autocomplete="off" inputmode="email" placeholder="his@email.com" required></label>
 <fieldset id="whenset">
@@ -128,7 +129,11 @@ if(Date.now()>=XMAS||Q.after||Q.jan)noXmas();
 if(Date.now()>=new Date(2027,0,1).getTime()||Q.jan){var ph=$('ph');ph.src='/images/gift-yearround.webp';ph.width=960;ph.height=720;ph.style.aspectRatio='4/3';ph.alt='A dad and his two kids watch the sunrise from a rock above the clouds.';}
 function first(n){return String(n||'').split(' ')[0];}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
-function show(g){
+var PH0=null;
+function showProduct(on){var ph=$('ph');if(!PH0)PH0={src:ph.getAttribute('src'),w:ph.width,h:ph.height,alt:ph.alt,ar:ph.style.aspectRatio,fit:ph.style.objectFit};
+  if(on){ph.src='/images/b52-product.webp';ph.width=1000;ph.height=800;ph.style.aspectRatio='5/4';ph.style.objectFit='contain';ph.alt='The 52 Saturday Mornings playbook, printed.';}
+  else{ph.src=PH0.src;ph.width=PH0.w;ph.height=PH0.h;ph.style.aspectRatio=PH0.ar;ph.style.objectFit=PH0.fit;ph.alt=PH0.alt;}}
+function show(g){showProduct(g.status!=='blocked');
   f.style.display='none'; $('lead').style.display='none'; $('done').style.display='block';
   var who=first(g.name)||'He', whose=first(g.name)?esc(first(g.name))+'\u2019s':'His';
   if(g.status==='sent'){
@@ -138,7 +143,7 @@ function show(g){
     $('d-edit').style.display='none';
   }else if(g.status==='blocked'){
     $('d-eb').textContent='One more step';
-    $('d-h').innerHTML='We can\u2019t email him at that <em>address</em>';
+    $('d-h').innerHTML='<span class="nw">We can\u2019t email him</span> <span class="nw">at that <em>address</em></span>';
     $('d-p').textContent='Add another email for him, and we\u2019ll send his gift.';
     $('d-edit').textContent='Add another email';
     $('d-edit').style.display='inline-block';
@@ -158,7 +163,7 @@ function show(g){
   cap('gift page done',{status:g.status,when:g.when});
 }
 var last='';
-$('d-edit').addEventListener('click',function(){$('done').style.display='none';$('lead').style.display='';f.style.display='grid';if(last==='blocked'){$('email').value='';$('email').focus();}else $('name').focus();});
+$('d-edit').addEventListener('click',function(){showProduct(false);$('done').style.display='none';$('lead').style.display='';f.style.display='grid';if(last==='blocked'){$('email').value='';$('email').focus();}else $('name').focus();});
 function fail(t){err.textContent=t;go.disabled=false;go.textContent='Send it to him';}
 var LOST='We couldn\u2019t find your order from this link. Reply to your order email with his name and email, and we\u2019ll send it for you.';
 if(!demo){
@@ -166,8 +171,9 @@ if(!demo){
   else fetch('/api/gift?s='+encodeURIComponent(s)+'&e='+encodeURIComponent(e)).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(x){
     if(!x.ok){fail(LOST);go.disabled=true;return;}
     if(!x.j.xmas||Date.now()>=XMAS)noXmas();
+    if(x.j.from&&!$('from').value)$('from').value=x.j.from;
     /* Past Christmas morning a gift still waiting goes out on the next run, so it reads as "within a day" with no edit. */
-    if(x.j.gift){if(x.j.gift.status==='pending'&&x.j.gift.when==='christmas'&&Date.now()>=(x.j.gift.at||XMAS))x.j.gift.when='now';$('name').value=x.j.gift.name;$('email').value=x.j.gift.email;show(x.j.gift);}
+    if(x.j.gift){if(x.j.gift.from)$('from').value=x.j.gift.from;if(x.j.gift.status==='pending'&&x.j.gift.when==='christmas'&&Date.now()>=(x.j.gift.at||XMAS))x.j.gift.when='now';$('name').value=x.j.gift.name;$('email').value=x.j.gift.email;show(x.j.gift);}
   }).catch(function(){});
 }
 f.addEventListener('submit',function(ev){
@@ -180,7 +186,7 @@ f.addEventListener('submit',function(ev){
   go.disabled=true; go.textContent='Sending his gift';
   cap('gift page submit',{when:when});
   if(demo){setTimeout(function(){show({name:name,email:email,when:when,status:when==='now'?'sent':'pending'});go.disabled=false;go.textContent='Send it to him';},500);return;}
-  fetch('/api/gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({s:s,e:e,name:name,email:email,when:when,at:XMAS})})
+  fetch('/api/gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({s:s,e:e,from:$('from').value.trim(),name:name,email:email,when:when,at:XMAS})})
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,st:r.status,j:j};});})
    .then(function(x){
      go.disabled=false; go.textContent='Send it to him';
