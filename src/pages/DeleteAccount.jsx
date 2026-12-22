@@ -30,12 +30,13 @@ export default function DeleteAccount() {
 
       <LegalSection title="What We Delete From Our&nbsp;Server">
         <p>
-          We delete your first name, your challenges, the days you marked done and any locked backup you kept with
-          us. We take you out of your crews. We delete your email address too, unless you bought from us or got a
-          gift.
+          We delete your first name, your challenges and the challenge days you marked done. We also delete your IP
+          address, your phone type and any locked backup you kept with us. We take you out of your crews. We delete
+          your email address too, unless you bought from us or got a gift.
         </p>
         <p>
-          If you do it in the app, it happens right away. Spare copies on our server are gone within a&nbsp;week.
+          If you do it in the app, it happens right away. Spare copies and logs on our server are gone within
+          a&nbsp;week.
         </p>
       </LegalSection>
 
@@ -45,12 +46,14 @@ export default function DeleteAccount() {
           where it is.
         </p>
         <p>
-          If you bought from us or got a gift, we keep your email address and what you got. We need that for our
-          taxes, and so the app opens it if you come back.
+          If you bought from us or got a gift, we keep your email address and a record of what you got. We keep both
+          for as long as we run the app. That way the app can open what you got if you come back. We also need our
+          sales records for our taxes.
         </p>
+        <p>Our inbox keeps the emails between you and us, like the ones with your sign in codes.</p>
         <p>
-          If you&rsquo;re on our email list, you stay on it until you tap unsubscribe in any of our emails. Our{' '}
-          <a href="/privacy">Privacy Policy</a> says what else we keep and how to delete it.
+          If you&rsquo;re on our email list, you stay on it until you unsubscribe. Tap unsubscribe in any email we
+          send to the list. Our <a href="/privacy">Privacy Policy</a> says what else we keep and how to delete it.
         </p>
       </LegalSection>
     </LegalLayout>

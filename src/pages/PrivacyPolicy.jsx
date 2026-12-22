@@ -43,11 +43,12 @@ export default function PrivacyPolicy() {
           can&rsquo;t open it.
         </p>
         <p>
-          You only need to sign in to use crews and challenges, to open what you bought or to keep a backup with us.
-          We email you a six digit code. Our server keeps your email address, your first name, your crews and your
-          challenges. It knows which days you marked done and what you bought from us or got as a gift. It also
-          holds any locked backup you keep with us. We use your information to sign you in, run your crews and
-          challenges, and give you what you bought.
+          You can use the app without an account. You only sign in to use crews and challenges, to open what you
+          bought or to keep a backup with us. We email you a six digit code. Our server keeps your email address,
+          your first name, your crews and your challenges. It also keeps your IP address and phone type. It knows
+          which challenge days you marked done and what you bought from us or got as a gift. It holds any locked
+          backup you keep with us. We use your information to sign you in, run your crews and challenges, and give
+          you what you bought.
         </p>
         <p>
           The dads in your crew see your first name. When your crew takes a challenge together, they also see which
@@ -57,7 +58,8 @@ export default function PrivacyPolicy() {
         <p>
           Our server keeps your information until you <a href="/delete-account">delete your account</a>. You can do
           that in the app, under Settings, or by email. If you bought from us or got a gift, we still keep your email
-          address and what you got. We need that for our taxes, and so the app opens it if you come back.
+          address and a record of what you got. We keep both for as long as we run the app. That way the app can open
+          what you got if you come back. We also need our sales records for our taxes.
         </p>
       </LegalSection>
 
@@ -117,10 +119,10 @@ export default function PrivacyPolicy() {
               account.
             </p>
             <p className="mt-2">
-              When you buy, the Pixel and our server tell Meta what you bought and the price. They also send a
-              scrambled copy of your name, email address, city, state, ZIP code and country. Meta uses these details
-              to match orders to ads and to pick who sees our ads. You can limit that in your Facebook or Instagram
-              settings.
+              When you buy, the Pixel and our website&rsquo;s server tell Meta what you bought and the price. They
+              also send a scrambled copy of your name, email address, city, state, ZIP code and country. Meta uses
+              these details to match orders to ads and to pick who sees our ads. You can limit that in your Facebook
+              or Instagram settings.
             </p>
           </li>
           <li>
@@ -130,9 +132,10 @@ export default function PrivacyPolicy() {
             you type. It uses your IP address to work out your city and ZIP code.
           </li>
           <li>
-            <strong>Google</strong> hosts our howdy@doty.media inbox, so it holds any email you send us. It also
-            supplies the fonts on some of our pages and gets your IP address when they load. When you sign in to
-            our app, Google sends the email with your code, so it gets your email address.
+            <strong>Google</strong> hosts our howdy@doty.media inbox. It holds the emails you send us and the ones we
+            send you from there. Google also supplies the fonts on some of our pages and gets your IP address when
+            they load. When you sign in to our app, Google sends the email with your code, so it gets your email
+            address.
           </li>
           <li>
             <strong>Supabase</strong> runs the server for our app, so it has everything our server keeps. It gets
@@ -142,7 +145,8 @@ export default function PrivacyPolicy() {
           <li>
             <strong>Apple, Google and Expo</strong> deliver the app. iPhones get it from Apple. Android phones get
             it from Google or Expo. The company you get it from can see that you downloaded it. Apple and Google may
-            tell us what phone you have, how often you open the app and if it crashes.
+            tell us what phone you have, how often you open the app and if it crashes. We use that to find and fix
+            problems in the app.
           </li>
           <li>
             <strong>Vimeo</strong> hosts the video on our home page. We load it with Vimeo&rsquo;s &ldquo;do not
@@ -185,6 +189,9 @@ export default function PrivacyPolicy() {
           correct or delete the information we have about you, email{' '}
           <a href="mailto:howdy@doty.media">howdy@doty.media</a> and we&rsquo;ll take care of it.
         </p>
+        <p>
+          <a href="/delete-account">Here&rsquo;s how to delete your app account.</a>
+        </p>
       </LegalSection>
 
       <LegalSection title="Children">
@@ -198,8 +205,9 @@ export default function PrivacyPolicy() {
       <LegalSection title="California Residents">
         <p>
           The California Online Privacy Protection Act (CalOPPA) requires us to tell you this. &ldquo;What We
-          Collect&rdquo; and &ldquo;The DOTY App&rdquo; above list the personal information we collect.
-          &ldquo;Third Parties&rdquo; says who we share it with. To see your information or ask for changes, email{' '}
+          Collect,&rdquo; &ldquo;The DOTY App&rdquo; and &ldquo;Third Parties&rdquo; above list the personal
+          information we collect. &ldquo;Third Parties&rdquo; also says who we share it with. To see your information
+          or ask for changes, email{' '}
           <a href="mailto:howdy@doty.media">howdy@doty.media</a>.
         </p>
         <p>
