@@ -11,7 +11,9 @@
      buddy landed         (doty.media/from-a-dad)
    It mirrors the Meta Pixel steps from px.js, so the two tell the same story.
    Our own checks stay out: a link with review=1 or internal=1 marks this browser as ours and stops tracking in it.
-   Recordings hide everything typed into a field (emails, card details). */
+   Recordings hide everything typed into a field (emails, card details).
+   Quiet pages (window.DOTY_QUIET = 1): the 52 morning pages, where a dad keeps his own photo and notes. There it records only
+   that the page was opened, for how long and how far he scrolled. No recordings, no clicks, no heatmaps. */
 (function () {
   if (window.__dotyPH) return; window.__dotyPH = 1;
   var q = location.search;
@@ -23,14 +25,21 @@
 
   !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once unregister identify alias set_config opt_out_capturing opt_in_capturing reset get_distinct_id getFeatureFlag isFeatureEnabled onFeatureFlags startSessionRecording stopSessionRecording".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
 
-  posthog.init('phc_qeC7PYss9kHbCMykk3vGt2mqAx3MoRFgrh6iHhyVCQjC', {
+  var opts = {
     api_host: 'https://us.i.posthog.com',
     person_profiles: 'identified_only',
     capture_pageview: true,
     capture_pageleave: true,
     enable_heatmaps: true,
     session_recording: { maskAllInputs: true }
-  });
+  };
+  if (window.DOTY_QUIET) {
+    opts.disable_session_recording = true;
+    opts.autocapture = opts.enable_heatmaps = opts.capture_heatmaps = opts.capture_dead_clicks = false;
+    opts.capture_performance = opts.capture_exceptions = false;
+    opts.disable_surveys = true;
+  }
+  posthog.init('phc_qeC7PYss9kHbCMykk3vGt2mqAx3MoRFgrh6iHhyVCQjC', opts);
 
   /* The offer test half (A or B) rides along on every event, so the funnel splits by offer. Set by the results page. */
   if (window.DOTY_OFFER) { try { posthog.register({ offer: window.DOTY_OFFER }); } catch (e) {} }
