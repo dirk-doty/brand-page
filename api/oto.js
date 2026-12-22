@@ -58,13 +58,13 @@ export default async function handler(req, res) {
   const s = await stripe(`/checkout/sessions/${sid}?expand[]=payment_intent`, key);
   if (!s.ok || !s.j) return res.status(502).json({ error: 'session-lookup' });
   const cs = s.j;
-  const em0 = (cs.customer_details && cs.customer_details.email) || '';
-  if (cs.payment_status !== 'paid') return res.status(409).json({ error: 'not-paid', email: em0 });
-  if (Date.now() / 1000 - cs.created > MAX_AGE_S) return res.status(410).json({ error: 'expired', email: em0 });
+  // Refusals never carry the buyer's details: anyone holding his order link can ask (22 Dec 2026).
+  if (cs.payment_status !== 'paid') return res.status(409).json({ error: 'not-paid' });
+  if (Date.now() / 1000 - cs.created > MAX_AGE_S) return res.status(410).json({ error: 'expired' });
   const pi = cs.payment_intent || {};
   const customer = cs.customer || pi.customer;
   const pm = pi.payment_method;
-  if (!customer || !pm) return res.status(409).json({ error: 'no-saved-card', email: em0 });
+  if (!customer || !pm) return res.status(409).json({ error: 'no-saved-card' });
 
   const email = (cs.customer_details && cs.customer_details.email) || '';
   const cust = typeof customer === 'string' ? customer : customer.id;
@@ -100,7 +100,7 @@ export default async function handler(req, res) {
       console.error('oto subscription failed', sub.status, e.type || null, e.code || null, sub.j && sub.j.status, inv && inv.status);
       // A plan that exists with an unpaid first invoice must not stay: it would charge him later after we told him it didn't go through.
       if (made && sub.j.id) { try { await stripe(`/subscriptions/${sub.j.id}`, key, { method: 'DELETE' }); } catch (x) {} }
-      return res.status(402).json({ error: 'charge', code: e.code || (invUnpaid ? 'invoice_unpaid' : null), decline: e.decline_code || null, type: e.type || null, http: sub.status, email: em0 });
+      return res.status(402).json({ error: 'charge', code: e.code || (invUnpaid ? 'invoice_unpaid' : null), decline: e.decline_code || null, type: e.type || null, http: sub.status });
     }
     if (!inv) console.error('oto subscription: invoice not readable, trusting status', sub.j.status, sub.j.id);
     paidId = sub.j.id;
@@ -121,7 +121,7 @@ export default async function handler(req, res) {
   if (!c.ok || !c.j || c.j.status !== 'succeeded') {
     const e = c.j && c.j.error ? c.j.error : {};
     console.error('oto charge failed', c.status, e.type || null, e.code || null);
-    return res.status(402).json({ error: 'charge', code: e.code || null, decline: e.decline_code || null, type: e.type || null, http: c.status, email: em0 });
+    return res.status(402).json({ error: 'charge', code: e.code || null, decline: e.decline_code || null, type: e.type || null, http: c.status });
   }
   paidId = c.j.id;
   }
