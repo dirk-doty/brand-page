@@ -100,6 +100,12 @@ a.go{text-align:center;text-decoration:none;box-sizing:border-box}
 <p class="fine">It comes from DOTY Team at howdy@doty.media. Make sure his email is right before you&nbsp;send.</p>
 </form>
 
+<div class="done" id="lost" aria-live="polite">
+<div class="eb">One more step</div>
+<h2>We can&rsquo;t find your <em>order</em></h2>
+<p>Send us his name and email, and we&rsquo;ll send his gift.</p>
+<a class="go" href="mailto:howdy@doty.media?subject=Gift%20for%20him">Email us his name</a>
+</div>
 <div class="done" id="done" aria-live="polite">
 <div class="eb" id="d-eb">All set</div>
 <h2 id="d-h"></h2>
@@ -170,11 +176,12 @@ function show(g){showProduct(g.status!=='blocked');
 var last='';
 $('d-edit').addEventListener('click',function(){showProduct(false);$('done').style.display='none';$('lead').style.display='';f.style.display='grid';if(last==='blocked'){$('email').value='';$('email').focus();}else $('name').focus();});
 function fail(t){err.textContent=t;go.disabled=false;go.textContent='Send it to him';}
-var LOST='We couldn\u2019t find your order from this link. Reply to your order email with his name and email, and we\u2019ll send it for you.';
+function lost(){f.style.display='none';$('lead').style.display='none';$('done').style.display='none';$('lost').style.display='block';}
+if(demo&&!$('from').value)$('from').value='Sarah';
 if(!demo){
-  if(!s||!e){fail(LOST);go.disabled=true;}
+  if(!s||!e)lost();
   else fetch('/api/gift?s='+encodeURIComponent(s)+'&e='+encodeURIComponent(e)).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(x){
-    if(!x.ok){fail(LOST);go.disabled=true;return;}
+    if(!x.ok){if(x.j&&x.j.error==='kit')fail('That didn\u2019t go through. Reload the page to try again.');else lost();return;}
     if(!x.j.xmas||Date.now()>=XMAS)noXmas();
     if(x.j.from&&!$('from').value)$('from').value=x.j.from;
     /* Past Christmas morning a gift still waiting goes out on the next run, so it reads as "within a day" with no edit. */
@@ -201,7 +208,7 @@ f.addEventListener('submit',function(ev){
      if(c==='name')return fail('Add his first name.');
      if(c==='email')return fail('Check his email. That address won\u2019t work.');
      if(c==='same-email')return fail('That\u2019s your email. Add his email so the gift goes to him.');
-     if(c==='not-found'||c==='bad-link'||c==='not-a-buyer')return fail(LOST);
+     if(c==='not-found'||c==='bad-link'||c==='not-a-buyer')return lost();
      fail('That didn\u2019t go through. Tap the button again, or reply to your order email and we\u2019ll send it for you.');
    }).catch(function(){fail('That didn\u2019t go through. Tap the button again, or reply to your order email and we\u2019ll send it for you.');});
 });
