@@ -760,7 +760,7 @@ html:not(.offer-b) .ob{display:none!important}
 <script>
 /* Dirk's rule: a headline never ends with one word alone on its last line. Glue the last two words. */
 function dotyNoOrphan(root) {
-  (root || document).querySelectorAll('h1,h2,h3,.gift-title,.rec2').forEach(function (h) {
+  (root || document).querySelectorAll('h1,h2,h3,.gift-title,.rec2,.told-q,.rows span:not([aria-hidden]),.pline,.by,.stakes .l-stk+.l-stk>div').forEach(function (h) {
     var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), n, last = null, prev = null;
     while ((n = w.nextNode())) { if (n.textContent.trim()) { prev = last; last = n; } }
     if (!last) return;
