@@ -359,8 +359,9 @@ html:not(.offer-b) .ob{display:none!important}
 .slist .grp,.slist .it{padding-left:0;padding-right:0}.slist .subs{margin-left:0;margin-right:0}@media(min-width:761px){.slist .subs{margin-left:124px}}
 /* The founding bonus is a yellow box inside the card. */
 .slist .grp.fd,.slist .it.found{padding-left:20px;padding-right:20px}@media(max-width:760px){.slist .grp.fd,.slist .it.found{padding-left:14px;padding-right:14px}}@media(max-width:340px){.slist .grp.fd,.slist .it.found{padding-left:10px;padding-right:10px}}
-/* Phones: the product's name stays on one line and the price sits under it, so no word of the name is left alone. */
-@media(max-width:520px){.offer-b .otop{flex-wrap:wrap;row-gap:0}.offer-b #oname{flex:1 1 100%;font-size:min(22px,calc((87.5vw - 50px)/11.8))}.offer-b #oprice{margin-left:auto}}
+/* Phones: the product's name and its price share one row. Both shrink with the screen, so the name stays on one line and the price never drops. Under 360 wide there's no room at a readable size, so the price sits under the name. */
+@media(max-width:520px){.offer-b #oprice{font-size:clamp(26px,7.2vw,34px)}.offer-b #oname{font-size:min(28px,calc((87.5vw - 66px - 1.8*clamp(26px,7.2vw,34px))/11.9))}}
+@media(max-width:359px){.offer-b .otop{flex-wrap:wrap;row-gap:0}.offer-b #oname{flex:1 1 100%;font-size:min(22px,calc((87.5vw - 50px)/11.8))}.offer-b #oprice{margin-left:auto}}
 /* Small phones: the card's headline and the system's name shrink to fit, so no word is left alone and none runs past the card. */
 @media(max-width:380px){.offer-b .oh{font-size:min(26px,calc((87.5vw - 50px)/10.4))}.sysname{font-size:min(24px,calc((87.5vw - 50px)/11.3))}}
 /* The add on: its price follows the name on the same line, or drops with the name's last word. */
