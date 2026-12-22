@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Send it to him</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/images/mono-pine.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#022822;color:#F5F6E1;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+.nw{white-space:nowrap}
+/* The gift form (21 Dec 2026). Opened from the order email's "Bought this as a gift?" button. Same frame as /summit-monthly:
+   the site's yellow border, words and form on the left, a brand photo on the right with nothing over it. */
+.sec{border:8px solid #FFB413;padding:24px clamp(16px,6vw,64px) 56px;overflow:hidden;min-height:calc(100vh - 82px)}
+.in{max-width:1112px;margin:0 auto}
+.logo img{height:34px;display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);column-gap:clamp(32px,5vw,72px);align-items:center;margin-top:30px}
+.one{max-width:560px}
+.eb{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#FFB413}
+h1,h2{margin:0;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;text-wrap:balance}
+em{font-style:italic;color:#FFB413}
+h1{font-size:clamp(30px,3.4vw,44px);line-height:1.1;margin:12px 0 16px}
+@media (min-width:760px){h1 .l2{display:block}}
+.big{font-family:'Libre Baskerville',Georgia,serif;font-size:18px;line-height:1.55;color:#F5F6E1;margin:0 0 26px;text-wrap:pretty}
+.photo{margin:0}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;filter:drop-shadow(0 22px 40px rgba(0,0,0,.45))}
+form{display:grid;gap:16px;max-width:520px;container-type:inline-size}
+label{display:grid;gap:8px}
+.lb{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,246,225,.8)}
+input[type=text],input[type=email]{width:100%;background:#F5F6E1;color:#022822;border:2px solid #F5F6E1;border-radius:0;padding:15px 16px;font-family:'DM Mono',ui-monospace,monospace;font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+input::placeholder{color:rgba(2,40,34,.45)}
+input[type=email]{text-transform:none;letter-spacing:.02em}
+input:focus-visible{outline:3px solid #FFB413;outline-offset:2px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend{padding:0;margin-bottom:8px}
+.whens{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.when{position:relative;display:block;cursor:pointer}
+.when input{position:absolute;opacity:0;pointer-events:none}
+.when span{display:grid;gap:5px;height:100%;border:2px solid rgba(245,246,225,.35);padding:14px 14px 13px}
+.when b{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:14px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.when small{font-size:15px;line-height:1.4;color:rgba(245,246,225,.75)}
+.when input:checked+span{border-color:#FFB413;background:rgba(255,180,19,.1)}
+.when input:checked+span b{color:#FFB413}
+.when input:focus-visible+span{outline:3px solid #FFB413;outline-offset:2px}
+.go{display:block;width:100%;margin-top:6px;border:0;cursor:pointer;background:#FFB413;color:#022822;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:16px;letter-spacing:.14em;text-transform:uppercase;padding:20px 24px;text-wrap:balance}
+.go[disabled]{opacity:.6;cursor:wait}
+a.go{text-align:center;text-decoration:none;box-sizing:border-box}
+.done a.go,.done button.go{margin:22px 0 14px}
+#pha{display:block}
+.go:focus-visible{outline:3px solid #F5F6E1;outline-offset:3px}
+.fine{font-size:15px;line-height:1.5;color:rgba(245,246,225,.72);margin:2px 0 0;text-wrap:pretty}
+.err{font-size:15px;line-height:1.5;color:#FFB413;margin:0;min-height:0}
+.done{display:none;max-width:520px;padding-top:4px}
+.done h2{font-size:clamp(26px,2.6vw,32px);line-height:1.2;margin:10px 0 12px}
+.done p{font-size:17px;line-height:1.55;margin:0 0 12px;color:rgba(245,246,225,.9);text-wrap:pretty}
+.done .lnk{background:none;border:1px solid rgba(245,246,225,.5);padding:13px 18px;margin-top:6px;color:#F5F6E1;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:15px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-wrap:balance}
+.sf{background:#0D3B2E}.sf-in{max-width:1280px;margin:0 auto;padding:30px 24px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,246,225,.6)}.sf a{color:rgba(245,246,225,.6)}
+@container (max-width:440px){.whens{grid-template-columns:1fr}}
+@media (max-width:899px){
+ .grid{display:block;margin-top:22px}
+ .one{max-width:600px}
+ .photo{max-width:420px;margin:40px auto 0}
+}
+@media (max-width:759px){.sec{padding:18px clamp(16px,5vw,40px) 44px}.logo img{height:28px}}
+@media (max-width:480px){.big{font-size:17px;margin-bottom:20px}.go{font-size:15px;padding:18px 14px}}
+</style>
+<script>window.DOTY_PAGE='gift';
+/* Her Kit id and email come in the link. Keep them for the form and take them out of the address before PostHog and the Pixel read it. */
+(function(){try{var q=new URLSearchParams(location.search);window.GIFT_Q={s:q.get('s')||q.get('ck_subscriber_id')||'',e:q.get('e')||'',demo:q.get('demo')==='1',after:q.get('after')==='1',jan:q.get('jan')==='1'};
+['s','e','ck_subscriber_id'].forEach(function(k){q.delete(k);});var t=q.toString();history.replaceState(null,'',location.pathname+(t?'?'+t:''));}catch(x){window.GIFT_Q={s:'',e:''};}})();</script>
+<script src="/ph.js" defer></script>
+<script src="/px.js" defer></script>
+</head>
+<body>
+<section class="sec"><div class="in">
+<div class="logo"><img src="/images/logo-canvas.svg" alt="Dad of the Year"></div>
+<div class="grid">
+<div class="one">
+<div class="eb">A gift for him</div>
+<h1><span class="nw">Give him a year</span> <span class="l2"><span class="nw">of Saturday <em>mornings</em></span></span></h1>
+<p class="big" id="lead">Tell us who he is and when he gets it. We&rsquo;ll email him the playbook, the calendar and the audio cards. Then Set for Saturday comes to him every&nbsp;Monday.</p>
+
+<form id="f" novalidate>
+<label><span class="lb">Your first name</span><input type="text" id="from" name="from" maxlength="40" autocomplete="given-name" placeholder="Sarah"></label>
+<label><span class="lb">His first name</span><input type="text" id="name" name="name" maxlength="40" autocomplete="off" placeholder="Mike" required></label>
+<label><span class="lb">His email</span><input type="email" id="email" name="email" maxlength="254" autocomplete="off" inputmode="email" placeholder="his@email.com" required></label>
+<fieldset id="whenset">
+<legend class="lb">When should he get it?</legend>
+<div class="whens">
+<label class="when"><input type="radio" name="when" value="christmas" checked><span><b>Christmas morning</b><small>Friday, Dec 25 at 7am your&nbsp;time</small></span></label>
+<label class="when"><input type="radio" name="when" value="now"><span><b>Right now</b><small>We email him right&nbsp;away</small></span></label>
+</div>
+</fieldset>
+<p class="err" id="err" role="alert"></p>
+<button class="go" id="go" type="submit">Send it to him</button>
+<p class="fine">It comes from DOTY Team at howdy@doty.media. Make sure his email is right before you&nbsp;send.</p>
+</form>
+
+<div class="done" id="lost" aria-live="polite">
+<div class="eb">One more step</div>
+<h2>Tell us who gets the <em>gift</em></h2>
+<p>We&rsquo;ll send it for you. Tap below, or write to howdy@doty.media.</p>
+<a class="go" href="mailto:howdy@doty.media?subject=Gift%20for%20him&amp;body=His%20first%20name%3A%20%0AHis%20email%3A%20%0AChristmas%20morning%20or%20right%20now%3A%20">Email us his name</a>
+</div>
+<div class="done" id="done" aria-live="polite">
+<div class="eb" id="d-eb">All set</div>
+<h2 id="d-h"></h2>
+<p id="d-p"></p>
+<a class="go" id="d-print" href="/downloads/DOTY_52-Saturday-Mornings_Playbook.pdf" target="_blank" rel="noopener">Print the playbook</a>
+<button class="lnk" id="d-edit" type="button">Change his name or email</button>
+</div>
+</div>
+<figure class="photo"><a id="pha" target="_blank" rel="noopener"><img id="ph" src="/images/gift-xmas-record.webp" width="960" height="1200" alt="A dad and his two kids put a record on the record player by the Christmas tree."></a></figure>
+</div>
+</div></section>
+<footer class="sf"><div class="sf-in"><span>&copy; 2026 Dad of the Year, LLC.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div></footer>
+<script>(function(){
+var Q=window.GIFT_Q||{}, s=Q.s||'', e=Q.e||'';
+/* demo=1 shows the page for review with no call to our server. Nothing is saved or sent. */
+var demo=!!Q.demo;
+/* Christmas morning is 7am on Dec 25 where she is. Outside the world's 7am window, it falls back to 7am Mountain time. */
+var XMAS=new Date(2026,11,25,7,0,0).getTime();
+if(!(XMAS>=Date.UTC(2026,11,24,17,0,0)&&XMAS<=Date.UTC(2026,11,25,19,0,0)))XMAS=Date.UTC(2026,11,25,14,0,0);
+var $=function(id){return document.getElementById(id);};
+var f=$('f'), go=$('go'), err=$('err');
+function cap(n,p){try{if(window.posthog&&posthog.capture)posthog.capture(n,p||{});}catch(x){}}
+function noXmas(){
+  /* After Christmas morning, he gets it right away: the choice goes and the lead says so. */
+  $('whenset').style.display='none';
+  var n=document.querySelector('input[value=now]'); n.checked=true;
+  $('lead').textContent='Tell us who he is. We\u2019ll email him the playbook, the calendar and the audio cards right away. Then Set for Saturday comes to him every\u00a0Monday.';
+}
+if(Date.now()>=XMAS||Q.after||Q.jan)noXmas();
+/* From New Year's Day the page shows a photo for any time of year. */
+if(Date.now()>=new Date(2027,0,1).getTime()||Q.jan){var ph=$('ph');ph.src='/images/gift-yearround.webp';ph.width=960;ph.height=720;ph.style.aspectRatio='4/3';ph.alt='A dad and his two kids watch the sunrise from a rock above the clouds.';}
+function first(n){return String(n||'').split(' ')[0];}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
+var PH0=null;
+function showProduct(on){var ph=$('ph');if(!PH0)PH0={src:ph.getAttribute('src'),w:ph.width,h:ph.height,alt:ph.alt,ar:ph.style.aspectRatio,fit:ph.style.objectFit};
+  if(on){ph.src='/images/b52-product.webp';ph.width=1000;ph.height=800;ph.style.aspectRatio='5/4';ph.style.objectFit='contain';ph.alt='The 52 Saturday Mornings playbook, printed.';$('pha').href='/downloads/DOTY_52-Saturday-Mornings_Playbook.pdf';}
+  else{ph.src=PH0.src;ph.width=PH0.w;ph.height=PH0.h;ph.style.aspectRatio=PH0.ar;ph.style.objectFit=PH0.fit;ph.alt=PH0.alt;$('pha').removeAttribute('href');}
+  $('d-print').style.display=on?'block':'none';}
+function show(g){showProduct(g.status!=='blocked');
+  f.style.display='none'; $('lead').style.display='none'; $('done').style.display='block';
+  var who=first(g.name)||'He', whose=first(g.name)?esc(first(g.name))+'\u2019s':'His';
+  if(g.status==='sent'){
+    $('d-eb').textContent='Gift sent';
+    $('d-h').innerHTML='<span class="nw">'+whose+' gift</span> is on its <em>way</em>';
+    $('d-p').textContent='It went to '+g.email+' from DOTY Team. Want something to hand him too? Print the playbook.';
+    $('d-edit').style.display='none';
+  }else if(g.status==='blocked'){
+    $('d-eb').textContent='One more step';
+    $('d-h').innerHTML='<span class="nw">We can\u2019t email him</span> <span class="nw">at that <em>address</em></span>';
+    $('d-p').textContent='Add another email for him, and we\u2019ll send his gift.';
+    $('d-edit').textContent='Add another email';
+    $('d-edit').className='go';
+    $('d-edit').style.display='block';
+  }else if(g.when==='now'){
+    $('d-eb').textContent='Gift saved';
+    $('d-h').innerHTML='<span class="nw">'+whose+' gift</span> goes out <em>soon</em>';
+    $('d-p').textContent=(g.queued||g.status==='pending'?'It goes to '+g.email+' within a day. ':'It\u2019s going to '+g.email+'. ')+'Want something to hand him too? Print the playbook.';
+    $('d-edit').style.display='none';
+  }else{
+    $('d-eb').textContent='All set';
+    $('d-h').innerHTML='<span class="nw">'+esc(who)+' opens it</span> <span class="nw">on <em>Christmas</em></span>';
+    $('d-p').textContent='We\u2019ll email '+g.email+' at 7am your time on Friday, Dec 25. Want something to wrap? Print the playbook and put it under the tree.';
+    $('d-edit').textContent='Change his name or email';
+    $('d-edit').className='lnk';
+    $('d-edit').style.display='inline-block';
+  }
+  last=g.status;
+  cap('gift page done',{status:g.status,when:g.when});
+}
+var last='';
+$('d-edit').addEventListener('click',function(){showProduct(false);$('done').style.display='none';$('lead').style.display='';f.style.display='grid';if(last==='blocked'){$('email').value='';$('email').focus();}else $('name').focus();});
+function fail(t){err.textContent=t;go.disabled=false;go.textContent='Send it to him';}
+function lost(){f.style.display='none';$('lead').style.display='none';$('done').style.display='none';$('lost').style.display='block';}
+if(demo&&!$('from').value)$('from').value='Sarah';
+if(!demo){
+  if(!s||!e)lost();
+  else fetch('/api/gift?s='+encodeURIComponent(s)+'&e='+encodeURIComponent(e)).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(x){
+    if(!x.ok){if(x.j&&x.j.error==='kit')fail('That didn\u2019t go through. Reload the page to try again.');else lost();return;}
+    if(!x.j.xmas||Date.now()>=XMAS)noXmas();
+    if(x.j.from&&!$('from').value)$('from').value=x.j.from;
+    /* Past Christmas morning a gift still waiting goes out on the next run, so it reads as "within a day" with no edit. */
+    if(x.j.gift){if(x.j.gift.from)$('from').value=x.j.gift.from;if(x.j.gift.status==='pending'&&x.j.gift.when==='christmas'&&Date.now()>=(x.j.gift.at||XMAS))x.j.gift.when='now';$('name').value=x.j.gift.name;$('email').value=x.j.gift.email;show(x.j.gift);}
+  }).catch(function(){});
+}
+var warnedSame=false;
+f.addEventListener('submit',function(ev){
+  ev.preventDefault(); err.textContent='';
+  var name=$('name').value.trim(), email=$('email').value.trim();
+  var when=(document.querySelector('input[name=when]:checked')||{}).value||'now';
+  if(!$('from').value.trim()){fail('Add your first name.');$('from').focus();return;}
+  if(!name){fail('Add his first name.');$('name').focus();return;}
+  if(!warnedSame&&$('from').value.trim().toLowerCase()===name.toLowerCase()){warnedSame=true;fail('That\u2019s his name. Add your first name so he knows it\u2019s from you.');$('from').focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){fail('Check his email. That address won\u2019t work.');$('email').focus();return;}
+  if(e&&email.toLowerCase()===e.toLowerCase()){fail('That\u2019s your email. Add his email so the gift goes to him.');$('email').focus();return;}
+  go.disabled=true; go.textContent='Sending his gift';
+  cap('gift page submit',{when:when});
+  if(demo){setTimeout(function(){show({name:name,email:email,when:when,status:when==='now'?'sent':'pending'});go.disabled=false;go.textContent='Send it to him';},500);return;}
+  fetch('/api/gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({s:s,e:e,from:$('from').value.trim(),name:name,email:email,when:when,at:XMAS})})
+   .then(function(r){return r.json().then(function(j){return {ok:r.ok,st:r.status,j:j};});})
+   .then(function(x){
+     go.disabled=false; go.textContent='Send it to him';
+     if(x.ok&&x.j.ok){if(x.j.queued)x.j.gift.queued=true;show(x.j.gift);return;}
+     var c=x.j&&x.j.error;
+     if(c==='already-sent'){show(x.j.gift);return;}
+     if(c==='from')return fail('Add your first name.');
+     if(c==='name')return fail('Add his first name.');
+     if(c==='email')return fail('Check his email. That address won\u2019t work.');
+     if(c==='same-email')return fail('That\u2019s your email. Add his email so the gift goes to him.');
+     if(c==='not-found'||c==='bad-link'||c==='not-a-buyer')return lost();
+     fail('That didn\u2019t go through. Tap the button again, or reply to your order email and we\u2019ll send it for you.');
+   }).catch(function(){fail('That didn\u2019t go through. Tap the button again, or reply to your order email and we\u2019ll send it for you.');});
+});
+})();</script>
+</body>
+</html>

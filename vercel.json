@@ -18,6 +18,10 @@
   ],
   "rewrites": [
     {
+      "source": "/gift",
+      "destination": "/gift.html"
+    },
+    {
       "source": "/gear",
       "destination": "/gear.html"
     },
@@ -116,5 +120,27 @@
         }
       ]
     }
-  ]
+  ],
+  "crons": [
+    {
+      "path": "/api/gift-send",
+      "schedule": "15 2,8,14,20 * * *"
+    },
+    {
+      "path": "/api/gift-send",
+      "schedule": "0,30 17-23 24 12 *"
+    },
+    {
+      "path": "/api/gift-send",
+      "schedule": "0,30 0-19 25 12 *"
+    }
+  ],
+  "functions": {
+    "api/gift-send.js": {
+      "maxDuration": 60
+    },
+    "api/gift.js": {
+      "maxDuration": 30
+    }
+  }
 }
