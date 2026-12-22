@@ -65,6 +65,8 @@ export async function findGiver(key, sid, email) {
   const ids = ((t.j && t.j.tags) || []).map((x) => x.id);
   // Only full Saturday System buyers can give it: a playbook-only buyer also has BUYER_TAG but never bought Dad Shift or The Phone Talk.
   if (![GIFT.BUYER_TAG, ...GIFT.ALSO_TAGS].every((id) => ids.includes(id))) return { error: 'not-a-buyer' };
+  // A dad who got it as a gift can't pass it on.
+  if (ids.includes(GIFT.RECIPIENT_TAG)) return { error: 'not-a-buyer' };
   return { sub, fields: sub.fields || {}, tags: ids };
 }
 
