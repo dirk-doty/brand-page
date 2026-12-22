@@ -1,8 +1,8 @@
 // What a Stripe order holds, and the notes that keep it counted once in Meta (22 Dec 2026). Not a route: Vercel skips files in api/ that start with "_".
 // Meta joins two copies of a sale only when one comes from the page and the other from our server. Two copies from two pages count twice, and so do
 // two from the server. So the page may send a sale once and the server may send it once. The order itself remembers, in the metadata of its payment in Stripe:
-//   meta_server      when the server sent the order to Meta (api/stripe-webhook.js)
-//   meta_page        the key of the one browser that may send it from the page (api/ours.js)
+//   meta_server      when Meta took the order from our server (api/stripe-webhook.js)
+//   meta_page        the key of the one browser tab that may send its sales from the page (api/ours.js)
 //   sold_<offer>     when a one click offer was charged on this order (api/oto.js)
 
 export const PRICES = {
@@ -52,6 +52,7 @@ export async function note(stripeKey, payment, name, value) {
         method: 'POST',
         headers: { Authorization: `Bearer ${stripeKey}`, 'Content-Type': 'application/x-www-form-urlencoded', 'Idempotency-Key': `${name}-${payment}` },
         body: new URLSearchParams({ [`metadata[${name}]`]: value }).toString(),
+        signal: AbortSignal.timeout(3000), // a dad may be waiting on this
       });
       if (r.ok) return 'saved';
       status = r.status;

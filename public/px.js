@@ -24,9 +24,9 @@
   }
   /* Order pages: ask /api/ours about the order first, then start the Pixel with the buyer's details (hashed on our server) so Meta can match
      the Purchase to a person (11 Dec 2026: Meta flagged Purchases without email). The answer lists the sales this page may count: the order itself and
-     any one click offer charged on it. Each sale is handed to one browser, once, so a reload, a second phone or a shared link counts nothing
-     (22 Dec 2026). Our own test orders and free ones are left out. The server sends the same sales with the same ids, so Meta joins the two copies. */
-  var started = false;
+     any one click offer charged on it. Only the first tab to ask gets them, and it sends each one once, so a reload, a second phone or a shared link
+     counts nothing (22 Dec 2026). Our own test orders and free ones are left out. The server sends the same sales with the same ids, so Meta joins the two copies. */
+  var started = false, asked = Date.now();
   function start(ud) {
     if (started) return; started = true;
     var am = {};
@@ -37,6 +37,7 @@
   function go(j) {
     if (j.ours) { started = true; try { localStorage.setItem('doty-internal', '1'); } catch (e) {} return; }
     start(j.ud);
+    if (Date.now() - asked > 60000) return; /* the phone slept on it, and by now the server's copy counts alone */
     (j.sales || []).forEach(function (s) {
       var k = 'doty_fb_' + s.id;
       try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}

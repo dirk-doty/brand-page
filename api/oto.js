@@ -145,24 +145,20 @@ export default async function handler(req, res) {
   }
   // Server Purchase for Meta, same id as the Pixel event on /start?p=council (purchase_council_<session id>), so it counts once (11 Dec 2026).
   // The original session carries the buyer's details and the browser ids saved when the checkout opened.
-  // A second tap gets the first charge back from Stripe, so the sale is also noted on the order: noted means Meta has it already, and the
-  // note is how /api/ours knows the page he lands on next may count it (22 Dec 2026). Our own orders go to Test Events every time.
+  // The sale is noted on the order first (22 Dec 2026). A second tap gets the first charge back from Stripe, finds the note and sends nothing.
+  // The note also tells /api/ours that the page he lands on next may count this sale. Our own orders go to Test Events every time, with no note.
   const ours = OURS(email);
   const sold = 'sold_' + which;
-  if (ours || !pi.metadata?.[sold]) {
-    await Promise.all([
-      sendEvent({
-        event_name: 'Purchase',
-        event_time: Math.floor(Date.now() / 1000),
-        event_id: O.event + sid,
-        action_source: 'website',
-        event_source_url: O.url,
-        user_data: userData(cs),
-        custom_data: { currency: 'USD', value: O.cents / 100, content_name: O.name, order_id: paidId },
-      }, { test: ours }),
-      ours ? null : note(key, pi.id, sold, new Date().toISOString()),
-    ]);
-  }
+  const first = ours || (!pi.metadata?.[sold] && (await note(key, pi.id, sold, new Date().toISOString())) !== 'taken');
+  if (first) await sendEvent({
+    event_name: 'Purchase',
+    event_time: Math.floor(Date.now() / 1000),
+    event_id: O.event + sid,
+    action_source: 'website',
+    event_source_url: O.url,
+    user_data: userData(cs),
+    custom_data: { currency: 'USD', value: O.cents / 100, content_name: O.name, order_id: paidId },
+  }, { test: ours });
   return res.status(200).json({ ok: true, id: paidId });
 }
 

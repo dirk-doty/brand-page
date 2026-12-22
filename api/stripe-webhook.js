@@ -79,13 +79,17 @@ async function kit(path, key, body) {
   return { ok: r.ok, status: r.status, json: j };
 }
 
-// True when Meta already has this order from us. If Stripe can't answer, we send: losing an order is worse.
+// True when Meta must not get this order from us again (22 Dec 2026). Stripe can post an order here twice: a retry, or a resend by hand.
+// The order's payment keeps a note of our first send. Two more cases are too late to send: an order older than four days (Stripe stops its own
+// retries after three), and one the page counted about two days ago, because Meta only joins our copy with the page's within 48 hours.
+// If Stripe can't answer, we send: losing an order is worse.
 async function alreadySent(session, stripeKey) {
-  if (Date.now() / 1000 - session.created > 4 * 86400) return true;
+  const hours = (Date.now() / 1000 - session.created) / 3600;
+  if (hours > 96) return true;
   try {
-    const r = await fetch(`https://api.stripe.com/v1/payment_intents/${session.payment_intent}`, { headers: { Authorization: `Bearer ${stripeKey}` } });
-    const p = await r.json();
-    return Boolean(r.ok && p.metadata?.meta_server);
+    const r = await fetch(`https://api.stripe.com/v1/payment_intents/${session.payment_intent}`, { headers: { Authorization: `Bearer ${stripeKey}` }, signal: AbortSignal.timeout(3000) });
+    const notes = (r.ok && (await r.json()).metadata) || {};
+    return Boolean(notes.meta_server || (notes.meta_page && hours > 47));
   } catch (e) { return false; }
 }
 
@@ -107,7 +111,8 @@ export default async function handler(req, res) {
   const sr = await fetch(`https://api.stripe.com/v1/checkout/sessions/${id}?expand[]=line_items`, {
     headers: { Authorization: `Bearer ${stripeKey}` },
   });
-  if (!sr.ok) return res.status(200).json({ skipped: 'stripe', status: sr.status });
+  // Stripe down for a moment: answer 500, so Stripe posts the order again later (22 Dec 2026). A 200 here ended it, and the buyer got no email.
+  if (!sr.ok) return res.status(sr.status === 429 || sr.status >= 500 ? 500 : 200).json({ skipped: 'stripe', status: sr.status });
   const session = await sr.json();
   // 'no_payment_required' is an order made free by a 100 percent off promotion code (our test orders).
   if (session.payment_status !== 'paid' && session.payment_status !== 'no_payment_required') return res.status(200).json({ skipped: 'unpaid' });
@@ -161,8 +166,6 @@ export default async function handler(req, res) {
   // sent as real events (9 Dec 2026). Our own orders go to Meta's Test Events only, and only while META_TEST_CODE is set.
   const ours = OURS(email);
   const paid = session.payment_status === 'paid' && (session.amount_total || 0) > 0;
-  // Stripe can post the same order here again (a retry, or a resend by hand), and Meta would count it again (22 Dec 2026). So the order's payment keeps
-  // a note of the first send, and an order older than four days is never sent: Stripe gives up on its own retries after three.
   if (paid && !ours && (await alreadySent(session, stripeKey))) out.meta = 'already-sent';
   else if (paid || ours) {
     const sale = orderSale(session);

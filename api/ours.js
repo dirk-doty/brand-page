@@ -1,5 +1,5 @@
 // Vercel serverless function: POST /api/ours  { session_id: 'cs_...', key: '...' }
-// An order page asks which sales it may tell Meta about (public/px.js). Every sale is handed to one browser, once (22 Dec 2026):
+// An order page asks which sales it may tell Meta about (public/px.js). Only one browser tab ever gets them (22 Dec 2026):
 // before that, each new phone or computer that opened the order link sent the Purchase again, and Meta counted orders nobody placed.
 //   key    a random word the page keeps for its tab. The first one to ask owns the order, and the order remembers it (api/_sales.js).
 //   ours   one of our own test orders: any @doty.media address or dirk.watters@gmail.com (9 Dec 2026). The page sends nothing at all.
@@ -33,7 +33,7 @@ export default async function handler(req, res) {
   } catch (e) {}
   if (!s) return res.status(502).json(nothing);
   if (OURS(s.customer_details?.email || s.customer_email)) return res.status(200).json({ ours: true, sales: [] });
-  const pay = s.payment_intent;
+  const pay = s.payment_intent; // none on a subscription checkout. With nowhere to keep the note, the server's copy counts it alone.
   if (s.payment_status !== 'paid' || !(s.amount_total > 0) || !pay) return res.status(200).json(nothing);
 
   const now = Date.now() / 1000;
