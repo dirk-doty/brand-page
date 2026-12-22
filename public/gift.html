@@ -49,7 +49,7 @@ legend{padding:0;margin-bottom:8px}
 .go{display:block;width:100%;margin-top:6px;border:0;cursor:pointer;background:#FFB413;color:#022822;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:16px;letter-spacing:.14em;text-transform:uppercase;padding:20px 24px;text-wrap:balance}
 .go[disabled]{opacity:.6;cursor:wait}
 a.go{text-align:center;text-decoration:none;box-sizing:border-box}
-.done a.go{margin:22px 0 14px}
+.done a.go,.done button.go{margin:22px 0 14px}
 #pha{display:block}
 .go:focus-visible{outline:3px solid #F5F6E1;outline-offset:3px}
 .fine{font-size:15px;line-height:1.5;color:rgba(245,246,225,.72);margin:2px 0 0;text-wrap:pretty}
@@ -102,8 +102,8 @@ a.go{text-align:center;text-decoration:none;box-sizing:border-box}
 
 <div class="done" id="lost" aria-live="polite">
 <div class="eb">One more step</div>
-<h2>We can&rsquo;t find your <em>order</em></h2>
-<p>Send us his name and email, and we&rsquo;ll send his gift.</p>
+<h2>Send us his name and <em>email</em></h2>
+<p>We&rsquo;ll send the gift for you. Tap below to email us.</p>
 <a class="go" href="mailto:howdy@doty.media?subject=Gift%20for%20him">Email us his name</a>
 </div>
 <div class="done" id="done" aria-live="polite">
@@ -157,7 +157,8 @@ function show(g){showProduct(g.status!=='blocked');
     $('d-h').innerHTML='<span class="nw">We can\u2019t email him</span> <span class="nw">at that <em>address</em></span>';
     $('d-p').textContent='Add another email for him, and we\u2019ll send his gift.';
     $('d-edit').textContent='Add another email';
-    $('d-edit').style.display='inline-block';
+    $('d-edit').className='go';
+    $('d-edit').style.display='block';
   }else if(g.when==='now'){
     $('d-eb').textContent='Gift saved';
     $('d-h').innerHTML='<span class="nw">'+whose+' gift</span> goes out <em>soon</em>';
@@ -168,6 +169,7 @@ function show(g){showProduct(g.status!=='blocked');
     $('d-h').innerHTML='<span class="nw">'+esc(who)+' gets it</span> <span class="nw">on Christmas <em>morning</em></span>';
     $('d-p').textContent='We\u2019ll email '+g.email+' at 7am your time on Friday, Dec 25. Want something to wrap? Print the playbook and put it under the tree.';
     $('d-edit').textContent='Change his name or email';
+    $('d-edit').className='lnk';
     $('d-edit').style.display='inline-block';
   }
   last=g.status;
@@ -192,6 +194,7 @@ f.addEventListener('submit',function(ev){
   ev.preventDefault(); err.textContent='';
   var name=$('name').value.trim(), email=$('email').value.trim();
   var when=(document.querySelector('input[name=when]:checked')||{}).value||'now';
+  if(!$('from').value.trim()){fail('Add your first name.');$('from').focus();return;}
   if(!name){fail('Add his first name.');$('name').focus();return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){fail('Check his email. That address won\u2019t work.');$('email').focus();return;}
   if(e&&email.toLowerCase()===e.toLowerCase()){fail('That\u2019s your email. Add his email so the gift goes to him.');$('email').focus();return;}
@@ -205,6 +208,7 @@ f.addEventListener('submit',function(ev){
      if(x.ok&&x.j.ok){if(x.j.queued)x.j.gift.queued=true;show(x.j.gift);return;}
      var c=x.j&&x.j.error;
      if(c==='already-sent'){show(x.j.gift);return;}
+     if(c==='from')return fail('Add your first name.');
      if(c==='name')return fail('Add his first name.');
      if(c==='email')return fail('Check his email. That address won\u2019t work.');
      if(c==='same-email')return fail('That\u2019s your email. Add his email so the gift goes to him.');
