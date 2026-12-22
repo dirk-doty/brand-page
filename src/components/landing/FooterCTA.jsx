@@ -113,7 +113,7 @@ export default function FooterCTA() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className={`inline-block border border-doty-orange/40 py-4 ${unsubscribed ? 'px-5 sm:px-8' : 'px-8'}`}
+                className={`inline-block max-w-xl border border-doty-orange/40 py-4 ${unsubscribed ? 'px-4 min-[360px]:px-5 sm:px-8' : 'px-8'}`}
               >
                 {unsubscribed ? (
                   <p className="font-display text-white text-xl">

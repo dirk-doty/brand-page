@@ -21,21 +21,14 @@ export default function PrivacyPolicy() {
         <p>
           The Meta Pixel and PostHog set cookies on our pages. They show us which pages people visit and what
           they click. Stripe sets cookies on the pages with our card form, to stop fraud. You can block or clear
-          cookies in your browser settings.
+          cookies in your browser settings. These tools and our web host also get your IP address, device and
+          browser type.
         </p>
         <p>
           We keep a record of what you bought and any email you send us. We see which of our emails you open,
-          which links you click and when you first open some of our products. We also record visits to most of our
-          pages, so we can play them back.
-        </p>
-        <p>
-          We also use Vercel Web Analytics to count visits. It gives us anonymous totals, such as which pages
-          people view and which site sent them. Those totals include device, browser, city and country. It
-          doesn&rsquo;t use cookies, identify you or follow you to other websites.
-        </p>
-        <p>
-          Vercel is also our web host. It gets details such as your IP address and browser type to deliver pages
-          and keep the site secure.
+          which links you click and when you first open some of our products. Our site records visits to many of
+          its pages, so we can play them back. We can often tell your city and ZIP code. One of our tools uses
+          your email address to look up your job, photo and social media pages.
         </p>
       </LegalSection>
 
@@ -44,7 +37,7 @@ export default function PrivacyPolicy() {
           We use your email address to send you what you bought, our emails and our offers. We use your Dad Score
           answers to work out your score and send your results. We use the Meta Pixel to see how our ads do and to
           help Meta pick who sees them. We use PostHog and Vercel to see how people use the site, so we can make
-          it better.
+          it better. We keep a contact list so we know who our dads are.
         </p>
       </LegalSection>
 
@@ -73,11 +66,13 @@ export default function PrivacyPolicy() {
         <ul>
           <li>
             <strong>Kit</strong> stores your name, email address, Dad Score, answers and what you bought. It sends
-            our emails and shows us which ones you open and which links you click. It also notes when you first
-            open some of our products.
+            our emails. It records which emails you open, which links you click, your city and when you first open
+            some of our products.
           </li>
           <li>
-            <strong>Attio</strong> keeps our contact list, with those same details.
+            <strong>Attio</strong> keeps our contact list, with those same details. It uses your email address to
+            look up more about you, such as your city, job, photo, a short bio and your social media pages. It may
+            also hold emails between you and us.
           </li>
           <li>
             <strong>Stripe</strong> takes your payment and stores your card. We never see your full card number.
@@ -85,20 +80,25 @@ export default function PrivacyPolicy() {
             buy.
           </li>
           <li>
-            <strong>Meta</strong> owns Facebook and Instagram. Its Pixel sets cookies and gets your IP address and
-            browser type on each page. It sees which of our pages you visit, what you click and every Dad Score
-            answer you tap. When you start an order, it sees the product and the price. It may also take an email
-            address you type in our forms and scramble it. Meta uses that to look for a Facebook or Instagram
-            account. When you buy, the Pixel and our server tell Meta what you bought and the price. They also send
-            a scrambled copy of your name, email address, city, state, ZIP code and country. Meta uses this to
-            match orders to ads and to pick who sees our ads. You can limit that in your Facebook or Instagram
-            settings.
+            <p>
+              <strong>Meta</strong> owns Facebook and Instagram. Its Pixel sets cookies on our pages and gets your
+              IP address and browser type. It sees which of our pages you visit, what you click and every Dad Score
+              answer you tap. When you start an order, it sees the product and the price. It may also read the name
+              and email address you type in our forms. It may scramble that email address and look for a matching
+              account.
+            </p>
+            <p className="mt-2">
+              When you buy, the Pixel and our server tell Meta what you bought and the price. They also send a
+              scrambled copy of your name, email address, city, state, ZIP code and country. Meta uses these details
+              to match orders to ads and to pick who sees our ads. You can limit that in your Facebook or Instagram
+              settings.
+            </p>
           </li>
           <li>
-            <strong>PostHog</strong> records your visits to most of our pages, so we can play them back. It sees
-            what you click, how far you scroll, your Dad Score, your answers and the first name on your results
-            page. It also sees when you start an order, what you buy, what you pay and if a charge fails. PostHog
-            sets cookies, gets your IP address and hides what you type.
+            <strong>PostHog</strong> makes the recordings of your visits. It sees what you click, how far you
+            scroll, your Dad Score, your answers and the first name on your results page. It also sees when you
+            start an order, what you buy, what you pay and if a charge fails. PostHog sets cookies and hides what
+            you type. It uses your IP address to work out your city and ZIP code.
           </li>
           <li>
             <strong>Google</strong> hosts our howdy@doty.media inbox, so it holds any email you send us. It also
@@ -109,7 +109,10 @@ export default function PrivacyPolicy() {
             track&rdquo; setting. Vimeo still gets your IP address and browser details when the video loads.
           </li>
           <li>
-            <strong>Vercel</strong> hosts this website and provides the analytics described above.
+            <strong>Vercel</strong> hosts this website. It gets your IP address and browser type to deliver pages
+            and keep the site secure. Its Web Analytics tool counts visits and gives us anonymous totals, such as
+            which pages people view and which site sent them. Those totals include device, browser, city and
+            country. The tool doesn&rsquo;t use cookies, identify you or follow you to other websites.
           </li>
           <li>
             <strong>Formspree</strong> took sign ups on our home page until December 21, 2026. It may still have
@@ -155,8 +158,7 @@ export default function PrivacyPolicy() {
           The California Online Privacy Protection Act (CalOPPA) requires us to tell you this. &ldquo;What We
           Collect&rdquo; above lists the personal information we collect. &ldquo;Third Parties&rdquo; says who we
           share it with. To see your information or ask for changes, email{' '}
-          <a href="mailto:howdy@doty.media">howdy@doty.media</a>. We post changes to this policy on this page,
-          as described below.
+          <a href="mailto:howdy@doty.media">howdy@doty.media</a>.
         </p>
         <p>
           <strong>Do Not Track.</strong> Some browsers send a &ldquo;Do Not Track&rdquo; (DNT) signal. Our site
