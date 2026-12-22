@@ -70,9 +70,9 @@ export default function PrivacyPolicy() {
             some of our products.
           </li>
           <li>
-            <strong>Attio</strong> keeps our contact list, with those same details. It uses your email address to
-            look up more about you, such as your city, job, photo, a short bio and your social media pages. It may
-            also hold emails between you and us.
+            <strong>Attio</strong> keeps our contact list, with your name, email address, Dad Score, answers and
+            what you bought. It uses your email address to look up more about you, such as your city, job, photo, a
+            short bio and your social media pages. It may also hold emails between you and us.
           </li>
           <li>
             <strong>Stripe</strong> takes your payment and stores your card. We never see your full card number.
