@@ -133,7 +133,7 @@ function show(g){
   var who=first(g.name)||'He', whose=first(g.name)?esc(first(g.name))+'\u2019s':'His';
   if(g.status==='sent'){
     $('d-eb').textContent='Gift sent';
-    $('d-h').innerHTML=whose+' gift is on its <em>way</em>';
+    $('d-h').innerHTML='<span class="nw">'+whose+' gift</span> is on its <em>way</em>';
     $('d-p').textContent='It went to '+g.email+'. Tell him to look for an email from DOTY Team. If it\u2019s not in his inbox, it may be in his spam or promotions folder.';
     $('d-edit').style.display='none';
   }else if(g.status==='blocked'){
@@ -143,13 +143,13 @@ function show(g){
     $('d-edit').textContent='Add another email';
     $('d-edit').style.display='inline-block';
   }else if(g.when==='now'){
-    $('d-eb').textContent='Sending soon';
-    $('d-h').innerHTML=whose+' gift goes out <em>soon</em>';
+    $('d-eb').textContent='Gift saved';
+    $('d-h').innerHTML='<span class="nw">'+whose+' gift</span> goes out <em>soon</em>';
     $('d-p').textContent=(g.queued||g.status==='pending'?'It goes to '+g.email+' within a day. ':'It\u2019s going to '+g.email+'. ')+'Tell him to look for an email from DOTY Team.';
     $('d-edit').style.display='none';
   }else{
     $('d-eb').textContent='All set';
-    $('d-h').innerHTML=esc(who)+' gets it on Christmas <em>morning</em>';
+    $('d-h').innerHTML='<span class="nw">'+esc(who)+' gets it</span> <span class="nw">on Christmas <em>morning</em></span>';
     $('d-p').textContent='We\u2019ll email '+g.email+' at 7am your time on Friday, Dec 25. You can change his name or email here until then.';
     $('d-edit').textContent='Change his name or email';
     $('d-edit').style.display='inline-block';
