@@ -6,8 +6,8 @@ export default function PrivacyPolicy() {
       <LegalSection title="Who We Are">
         <p>
           Dad of the Year, LLC (&ldquo;DOTY,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) runs this website,
-          doty.media. This policy says what personal information we collect on this site, how we use it and what
-          choices you have.
+          doty.media, and our phone app, DOTY: Dad of the Year. This policy covers both. It says what personal
+          information we collect, how we use it and what choices you have.
         </p>
       </LegalSection>
 
@@ -29,6 +29,35 @@ export default function PrivacyPolicy() {
           which links you click and when you first open some of our products. Our site records visits to many of
           its pages, so we can play them back. We can often tell your city and ZIP code. One of our tools uses
           your email address to look up your job, photo and social media pages.
+        </p>
+      </LegalSection>
+
+      <LegalSection id="app" title="The DOTY&nbsp;App">
+        <p>
+          The app saves your daily lines, Saturday notes, photos and your kids&rsquo; names and birthdays on your
+          phone. We can&rsquo;t see any of it. Your phone&rsquo;s own backup may send a copy to Apple or Google.
+        </p>
+        <p>
+          You can also make a backup in the app. The app locks it before it leaves your phone, and only you have the
+          recovery code that opens it. You pick where to keep the file. You can keep a copy on our server too. We
+          can&rsquo;t open it.
+        </p>
+        <p>
+          You only need to sign in to use crews and challenges, to open what you bought or to keep a backup with us.
+          We email you a six digit code. Our server keeps your email address, your first name, your crews and your
+          challenges. It knows which days you marked done and what you bought from us or got as a gift. It also
+          holds any locked backup you keep with us. We use it to sign you in, run your crews and challenges, and
+          give you what you bought.
+        </p>
+        <p>
+          The dads in your crew see your first name. When your crew takes a challenge together, they also see which
+          days you marked done. They can&rsquo;t see your lines, your notes, your photos or anything about your kids.
+        </p>
+        <p>The app has no ads. It doesn&rsquo;t use the Meta Pixel or PostHog.</p>
+        <p>
+          Our server keeps your information until you <a href="/delete-account">delete your account</a>. You can do
+          that in the app, under Settings, or by email. If you bought from us or got a gift, we still keep your email
+          address and what you got. We need that for our taxes, and so the app opens it if you come back.
         </p>
       </LegalSection>
 
@@ -102,7 +131,13 @@ export default function PrivacyPolicy() {
           </li>
           <li>
             <strong>Google</strong> hosts our howdy@doty.media inbox, so it holds any email you send us. It also
-            supplies the fonts on some of our pages and gets your IP address when they load.
+            supplies the fonts on some of our pages and gets your IP address when they load. When you sign in to
+            our app, Google sends the email with your code, so it gets your email address.
+          </li>
+          <li>
+            <strong>Apple, Google and Expo</strong> deliver the app. iPhones get it from Apple. Android phones get
+            it from Google or Expo. The company you get it from can see that you downloaded it. Apple and Google may
+            tell us what phone you have, how often you open the app and if it crashes.
           </li>
           <li>
             <strong>Vimeo</strong> hosts the video on our home page. We load it with Vimeo&rsquo;s &ldquo;do not
@@ -148,16 +183,17 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="Children">
         <p>
-          This site isn&rsquo;t for children under 13. We don&rsquo;t knowingly collect personal information
-          from them. If we learn we have, we&rsquo;ll delete it.
+          This site and our app aren&rsquo;t for children under 13. We don&rsquo;t knowingly collect personal
+          information from them. If we learn we have, we&rsquo;ll delete it. &ldquo;The DOTY App&rdquo; above says
+          where the app keeps your kids&rsquo; names, birthdays and photos.
         </p>
       </LegalSection>
 
       <LegalSection title="California Residents">
         <p>
           The California Online Privacy Protection Act (CalOPPA) requires us to tell you this. &ldquo;What We
-          Collect&rdquo; above lists the personal information we collect. &ldquo;Third Parties&rdquo; says who we
-          share it with. To see your information or ask for changes, email{' '}
+          Collect&rdquo; and &ldquo;The DOTY App&rdquo; above list the personal information we collect.
+          &ldquo;Third Parties&rdquo; says who we share it with. To see your information or ask for changes, email{' '}
           <a href="mailto:howdy@doty.media">howdy@doty.media</a>.
         </p>
         <p>
