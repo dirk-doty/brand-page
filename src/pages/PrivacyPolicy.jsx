@@ -34,25 +34,32 @@ export default function PrivacyPolicy() {
 
       <LegalSection id="app" title="The DOTY&nbsp;App">
         <p>
-          The app saves your daily lines, Saturday notes, photos and your kids&rsquo; names and birthdays on your
-          phone. We can&rsquo;t see any of it. Your phone&rsquo;s own backup may send a copy to Apple or Google.
+          The app saves the notes you write, your photos and your kids&rsquo; names and birthdays on your phone. We
+          can&rsquo;t see any of it. Your phone&rsquo;s own backup may send a copy to Apple or Google.
         </p>
         <p>
           You can also make a backup in the app. The app locks it before it leaves your phone, and only you have the
           recovery code that opens it. You pick where to keep the file. You can keep a copy on our server too. We
-          can&rsquo;t open it.
+          can&rsquo;t open it, even if you lose the code.
         </p>
         <p>
           You can use the app without an account. You only sign in to use crews and challenges, to open what you
-          bought or to keep a backup with us. We email you a six digit code. Our server keeps your email address,
-          your first name, your crews and your challenges. It also has your IP address, your phone type and any
-          locked backup you keep with us. It knows which challenge days you marked done and what you bought from us
-          or got as a gift. We use your information to sign you in, run your crews and challenges, and give you
-          what you bought.
+          bought or to keep a backup with us. We email you a six digit code. Signing in doesn&rsquo;t put you on our
+          email list or our contact list.
+        </p>
+        <p>
+          Our server keeps your email address, your first name, your crews and your challenges. It also has your IP
+          address, your phone type and any locked backup you keep with us. It knows which challenge days you marked
+          done and what you bought from us or got as a gift. It saves dates and times too, like when you signed in,
+          joined a crew or marked a day done.
+        </p>
+        <p>
+          We use your information to sign you in, run your crews and challenges, and give you what you bought. The app
+          encrypts what it sends to our server, and the server keeps it encrypted. That helps keep other people out.
         </p>
         <p>
           The dads in your crew see your first name. When your crew takes a challenge together, they also see which
-          days you marked done. They can&rsquo;t see your lines, your notes, your photos or anything about your kids.
+          days you marked done. They can&rsquo;t see your notes, your photos or anything about your kids.
         </p>
         <p>The app has no ads. It doesn&rsquo;t use the Meta Pixel or PostHog.</p>
         <p>
@@ -132,9 +139,9 @@ export default function PrivacyPolicy() {
             you type. It uses your IP address to work out your city and ZIP code.
           </li>
           <li>
-            <strong>Google</strong> hosts our howdy@doty.media inbox. It holds the emails you send us and the ones we
-            send you from there. Google also supplies the fonts on some of our pages and gets your IP address when
-            they load. When you sign in to our app, Google sends the email with your code, so it gets your email
+            <strong>Google</strong> hosts our howdy@doty.media inbox. It keeps the emails between you and us until
+            you ask us to delete them. Google also supplies the fonts on some of our pages and gets your IP address
+            when they load. When you sign in to our app, Google sends the email with your code, so it gets your email
             address.
           </li>
           <li>
@@ -143,10 +150,9 @@ export default function PrivacyPolicy() {
             your email address and what you got. That&rsquo;s true even if you never open the app.
           </li>
           <li>
-            <strong>Apple, Google and Expo</strong> deliver the app. iPhones get it from Apple. Android phones get
-            it from Google or Expo. The company you get it from can see that you downloaded it. Apple and Google may
-            tell us what phone you have, how often you open the app and if it crashes. We use that to find and fix
-            problems in the app.
+            <strong>Apple, Google and Expo</strong> deliver the app. The company you get it from can see that you
+            downloaded it. Apple and Google may tell us what phone you have, how often you open the app and if it
+            crashes. We use that to find and fix problems in the app.
           </li>
           <li>
             <strong>Vimeo</strong> hosts the video on our home page. We load it with Vimeo&rsquo;s &ldquo;do not
@@ -173,7 +179,7 @@ export default function PrivacyPolicy() {
           protect it the way this policy says.
         </p>
         <p>
-          We also use other office software to do our work, and it may handle some of these details for us.
+          We also use other office software and AI tools in our work. They may handle some of your details for us.
         </p>
       </LegalSection>
 
@@ -187,7 +193,8 @@ export default function PrivacyPolicy() {
         <p>
           You can stop our emails at any time. Click the unsubscribe link in any email to our list. To see,
           correct or delete the information we have about you, email{' '}
-          <a href="mailto:howdy@doty.media">howdy@doty.media</a> and we&rsquo;ll take care of it.
+          <a href="mailto:howdy@doty.media">howdy@doty.media</a> and we&rsquo;ll take care of it. We keep our sales
+          records, because we need them for our taxes.
         </p>
         <p>
           <a href="/delete-account">Here&rsquo;s how to delete your app account.</a>
@@ -197,8 +204,8 @@ export default function PrivacyPolicy() {
       <LegalSection title="Children">
         <p>
           This site and our app aren&rsquo;t for children under 13. We don&rsquo;t knowingly collect personal
-          information from them. If we learn we have, we&rsquo;ll delete it. &ldquo;The DOTY App&rdquo; above says
-          where the app keeps your kids&rsquo; names, birthdays and photos.
+          information from them. If we learn we have, we&rsquo;ll delete it. The app keeps your kids&rsquo; names,
+          birthdays and photos on your phone. We can&rsquo;t see them.
         </p>
       </LegalSection>
 
