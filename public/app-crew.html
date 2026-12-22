@@ -37,12 +37,12 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--pine);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
-.nw{white-space:nowrap}
+.nw{display:inline-block;max-width:100%}
 .wrap{width:100%;max-width:1056px;margin:0 auto;padding:0 var(--pad)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.eb{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin:0;color:var(--rust)}
+.eb{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-wrap:balance;margin:0;color:var(--rust)}
 h1,h2,h3{margin:0;font-family:var(--serif);font-weight:700}
-.btn{display:block;text-align:center;background:var(--sun);color:var(--pine);text-decoration:none;font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:19px 18px;transition:background .15s}
+.btn{display:block;text-align:center;background:var(--sun);color:var(--pine);text-decoration:none;font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;padding:19px 18px;transition:background .15s}
 .btn:hover{background:var(--pine);color:var(--cream)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .hero a:focus-visible,.hero button:focus-visible{outline-color:var(--sun)}
@@ -59,21 +59,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offs
 .hero{--shot:min(56%,860px);--left:clamp(28px,6vw,96px);position:relative;border:8px solid var(--sun);background:var(--pine);color:var(--cream);overflow:hidden}
 .hero .eb{color:var(--sun)}
 .logo{position:absolute;z-index:2;top:0;left:0;right:0;padding:18px var(--pad) 34px;background:linear-gradient(180deg,rgba(2,40,34,.62),rgba(2,40,34,0))}
-.logo img{height:30px;display:block}
+.logo img{height:min(30px,9.4vw);display:block}
 .hero-v{margin:0;aspect-ratio:7/5}
 .hero-v img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
 .hero-t{position:relative;padding:6px var(--pad) 28px}
 .hero h1{font-size:clamp(25px,8.2vw,44px);line-height:1.12;margin-top:12px}
 .hero h1 em{font-style:italic;color:var(--sun)}
-.hero h1 span{display:block}
+/* Each half of the headline is one line. The 8px keeps it that way when a phone draws the letters a hair wider. */
+.hero h1 span{display:block;margin-right:-8px}
 .line{margin:14px 0 0;font-size:17px;line-height:1.55;color:rgba(245,246,225,.94);text-wrap:pretty}
 
 /* His crew code. */
 .hero .code .eb{color:var(--rust)}
 .code{margin-top:22px;background:var(--cream);color:var(--pine);padding:16px 16px 18px}
-.code-r{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
-.code-v{font-family:var(--mono);font-weight:500;font-size:clamp(30px,10.6vw,44px);line-height:1.15;letter-spacing:.08em;white-space:nowrap;-webkit-user-select:all;user-select:all}
-.copy{flex:none;border:0;border-radius:0;background:var(--pine);color:var(--cream);font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.12em;text-transform:uppercase;padding:0 16px;min-width:92px;height:50px;cursor:pointer}
+.code-r{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.code-v{font-family:var(--mono);font-weight:500;font-size:clamp(22px,10.6vw,44px);line-height:1.15;letter-spacing:.08em;white-space:nowrap;-webkit-user-select:all;user-select:all}
+.copy{flex:none;border:0;border-radius:0;background:var(--pine);color:var(--cream);font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.12em;text-transform:uppercase;padding:0 16px;min-width:98px;height:50px;cursor:pointer}
 .copy:hover{background:var(--green)}
 .code-w{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:16px;line-height:1.5;text-wrap:pretty}
 
@@ -92,13 +93,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offs
 /* The steps. */
 .do{background:#fff;padding:26px 0 34px}
 [data-phone] .tabs{display:grid}
-.tabs{grid-template-columns:1fr 1fr;border:2px solid var(--pine)}
+.tabs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--pine)}
 .tab{border:0;border-radius:0;background:#fff;color:var(--pine);font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;padding:0 8px;height:52px;cursor:pointer}
 [data-phone="iphone"] #tab-iphone,[data-phone="android"] #tab-android,[data-show="iphone"] #tab-iphone,[data-show="android"] #tab-android{background:var(--pine);color:var(--cream)}
 [data-phone][data-show="iphone"] #android,[data-phone][data-show="android"] #iphone{display:none}
 [data-phone="laptop"]:not([data-show]) .do{display:none}
 .which{font-size:24px;padding-top:26px}
-[data-phone] .which{display:none}
+/* The tabs say it to the eye. A screen reader still gets the title. */
+[data-phone] .which{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 .steps{list-style:none;margin:0;padding:0}
 .step{display:grid;grid-template-columns:42px minmax(0,1fr);padding:24px 0;border-bottom:1px solid var(--rule)}
 .n{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.08em;color:var(--rust);line-height:1;padding-top:8px}
@@ -111,7 +113,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offs
 .help{background:#fff;padding:0 0 40px;margin:0}
 [data-iphone="wait"][data-show="iphone"] .help,[data-android="wait"][data-show="android"] .help{display:none}
 .help p{margin:0;font-size:17px;line-height:1.55;color:var(--ink2);text-wrap:pretty}
-.help a{color:var(--green);font-weight:600;text-underline-offset:3px;white-space:nowrap}
+.help a{color:var(--green);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
 
 /* What's in it: real screens from the app, on yellow. */
 .in{padding:44px 0 56px}
@@ -128,6 +130,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offs
 main{display:flex;flex-direction:column}
 [data-phone="laptop"]:not([data-show]) .help,[data-app="open"] .help{order:2;background:var(--cream);text-align:center;padding-bottom:64px}
 
+@media (max-width:359px){.code-v{font-size:clamp(22px,9.6vw,44px)}}
+/* A dad who zooms the page in on his phone. */
+@media (max-width:299px){.btn,.tab{font-size:13px;letter-spacing:.06em}.btn{padding:17px 8px}.tab{padding:0 2px}.step{display:block}.n{display:block;padding:0 0 10px}}
 @media (min-width:520px){.step .btn{display:inline-block;padding:19px 30px}.stores{grid-template-columns:auto auto;justify-content:start}.stores .btn{padding:19px 30px}}
 @media (min-width:600px) and (max-width:799px){.hero-v{aspect-ratio:16/9}.hero-v img{object-position:50% 58%}}
 @media (min-width:600px){.hero h1{font-size:40px}.code{max-width:460px}.line{max-width:560px}}
@@ -146,14 +151,15 @@ main{display:flex;flex-direction:column}
   .step:first-child{padding-left:0;border-left:0}.step:last-child{padding-right:0}
   .n{display:block;padding:0 0 12px}
   .wait{padding:0}
+  .btn{white-space:nowrap}
   .do{padding:48px 0 44px}
   .tabs{max-width:420px;margin-bottom:26px}
   .in{padding:64px 0 72px}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}
 }
 
-.sf{background:#0D3B2E}.sf-in{max-width:1280px;margin:0 auto;padding:36px 24px 32px}.sf-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px}.sf-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex-wrap:wrap}.sf-links span,.sf-links a{font-family:'Inter',sans-serif;font-size:12px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;transition:color .15s;white-space:nowrap}.sf-links a:hover{color:#fff}.sf-bar{height:6px;background:#E07820}
-@media (min-width:768px){.sf-in{padding:40px 64px 40px}.sf-row{flex-direction:row;align-items:center}.sf-links{flex-direction:row;align-items:center;gap:32px}}
+.sf{background:#0D3B2E}.sf-in{max-width:1280px;margin:0 auto;padding:36px 24px 32px}.sf-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px}.sf-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex-wrap:wrap}.sf-links span,.sf-links a{font-family:'Inter',sans-serif;font-size:12px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;transition:color .15s}.sf-links a:hover{color:#fff}.sf-bar{height:6px;background:#E07820}
+@media (min-width:768px){.sf-links span,.sf-links a{white-space:nowrap}.sf-in{padding:40px 64px 40px}.sf-row{flex-direction:row;align-items:center}.sf-links{flex-direction:row;align-items:center;gap:32px}}
 </style>
 <script>
 /* Runs before the page is drawn and before PostHog and the Meta tag load. */
@@ -202,21 +208,21 @@ window.DOTY_PAGE = 'app';
 <body>
 <header class="hero">
   <a class="logo" href="/"><img src="/images/logo-canvas.svg" alt="Dad of the Year"></a>
-  <figure class="hero-v"><img src="/images/app/selfie-l.webp" srcset="/images/app/selfie-m.webp 1080w, /images/app/selfie-l.webp 1800w" sizes="(max-width:799px) 100vw, 56vw" width="1800" height="1688" fetchpriority="high" alt="A dad holds up his phone to take a picture with his two laughing kids next to a snowman."></figure>
+  <figure class="hero-v"><img src="/images/app/selfie-l.webp" srcset="/images/app/selfie-m.webp 1080w, /images/app/selfie-p.webp 1320w, /images/app/selfie-l.webp 1800w" sizes="(max-width:799px) calc(100vw - 16px), 56vw" width="1800" height="1688" fetchpriority="high" alt="A dad holds up his phone to take a picture with his two laughing kids next to a snowman."></figure>
   <div class="hero-t">
     <div class="for-all">
       <p class="eb">Built by dads</p>
-      <h1 class="reg"><span class="nw">Get the DOTY app</span> <span class="nw">on your <em>phone</em></span></h1><h1 class="late late-iphone"><span class="nw">DOTY is coming</span> <span class="nw">to your <em>iPhone</em></span></h1><h1 class="late late-android"><span class="nw">DOTY is coming</span> <span class="nw">to your <em>Android</em></span></h1>
+      <h1 class="reg"><span>Get the DOTY app</span> <span>on your <em>phone</em></span></h1><h1 class="late late-iphone"><span>DOTY is coming</span> <span>to your <em>iPhone</em></span></h1><h1 class="late late-android"><span>DOTY is coming</span> <span>to your <em>Android</em></span></h1>
       <p class="line if-early">You’re getting a free early look before we open it to&nbsp;everyone.</p>
     </div>
     <div class="for-crew">
       <p class="eb">The Dad of the Year app</p>
-      <h1><span class="nw">Your buddy wants</span> <span class="nw">you in his <em>crew</em></span></h1>
+      <h1><span>Your buddy wants</span> <span>you in his <em>crew</em></span></h1>
       <p class="line if-early">Get the DOTY app and join him. You’re getting a free early look before we open it to&nbsp;everyone.</p><p class="line reg not-early">Get the DOTY app and join&nbsp;him.</p><p class="line late late-iphone">We’re still getting DOTY ready for&nbsp;iPhone.</p><p class="line late late-android">We’re still getting DOTY ready for&nbsp;Android.</p>
     </div>
     <div class="code ph-no-capture">
-      <p class="eb" id="code-l">Your crew code</p>
-      <div class="code-r"><span class="code-v" id="code" aria-labelledby="code-l"></span><button class="copy" type="button" id="copy">Copy</button></div>
+      <p class="eb">Your crew code</p>
+      <div class="code-r"><span class="code-v" id="code"></span><button class="copy" type="button" id="copy">Copy</button></div>
       <p class="code-w">Once you’re in the app, <span class="nw">type it under</span> <span class="nw">“Got a code from a buddy?”</span></p>
       <span class="sr" role="status" id="said"></span>
     </div>
@@ -248,7 +254,7 @@ window.DOTY_PAGE = 'app';
   </div>
 </div></section>
 </main>
-<footer class="sf"><div class="sf-in"><div class="sf-row"> <div style="opacity:.4"><img src="/images/logo-dark.png" alt="Dad of the Year" width="140" style="display:block;max-width:100%;height:auto;filter:brightness(0) invert(1)"></div> <div class="sf-links"><span>&copy; 2026 Dad of the Year, LLC.</span><span>All Rights Reserved.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div> </div></div><div class="sf-bar"></div></footer>
+<footer class="sf"><div class="sf-in"><div class="sf-row"> <div style="opacity:.4"><img src="/images/logo-dark.png" alt="Dad of the Year" width="140" height="52" loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;filter:brightness(0) invert(1)"></div> <div class="sf-links"><span>&copy; 2026 Dad of the Year, LLC.</span><span>All Rights Reserved.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div> </div></div><div class="sf-bar"></div></footer>
 <script>
 (function () {
   var d = document.documentElement, code = window.dotyCrew ? window.dotyCrew() : '', $ = function (i) { return document.getElementById(i); };
@@ -274,6 +280,9 @@ window.DOTY_PAGE = 'app';
 
   if (!code) return;
   $('code').textContent = code;
+  /* With big text on his phone the code can be wider than its box. It has to read as one word, so it gets smaller until it fits. */
+  function fit() { var c = $('code'), s = 44; while (c.offsetWidth > c.parentNode.clientWidth && s > 12) { s -= 2; c.style.fontSize = s + 'px'; } }
+  fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
   /* Copy. */
   var b = $('copy'), was = b.textContent, t;
