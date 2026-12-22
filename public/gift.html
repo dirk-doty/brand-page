@@ -134,7 +134,7 @@ function show(g){
   if(g.status==='sent'){
     $('d-eb').textContent='Gift sent';
     $('d-h').innerHTML='<span class="nw">'+whose+' gift</span> is on its <em>way</em>';
-    $('d-p').textContent='It went to '+g.email+'. Tell him to look for an email from DOTY Team. If it\u2019s not in his inbox, it may be in his spam or promotions folder.';
+    $('d-p').textContent='It went to '+g.email+' from DOTY Team. Print the playbook from your order email, and pick your first Saturday together.';
     $('d-edit').style.display='none';
   }else if(g.status==='blocked'){
     $('d-eb').textContent='One more step';
@@ -145,12 +145,12 @@ function show(g){
   }else if(g.when==='now'){
     $('d-eb').textContent='Gift saved';
     $('d-h').innerHTML='<span class="nw">'+whose+' gift</span> goes out <em>soon</em>';
-    $('d-p').textContent=(g.queued||g.status==='pending'?'It goes to '+g.email+' within a day. ':'It\u2019s going to '+g.email+'. ')+'Tell him to look for an email from DOTY Team.';
+    $('d-p').textContent=(g.queued||g.status==='pending'?'It goes to '+g.email+' within a day. ':'It\u2019s going to '+g.email+'. ')+'Print the playbook from your order email, and pick your first Saturday together.';
     $('d-edit').style.display='none';
   }else{
     $('d-eb').textContent='All set';
     $('d-h').innerHTML='<span class="nw">'+esc(who)+' gets it</span> <span class="nw">on Christmas <em>morning</em></span>';
-    $('d-p').textContent='We\u2019ll email '+g.email+' at 7am your time on Friday, Dec 25. You can change his name or email here until then.';
+    $('d-p').textContent='We\u2019ll email '+g.email+' at 7am your time on Friday, Dec 25. Want something to wrap? Print the playbook from your order email and put it under the tree.';
     $('d-edit').textContent='Change his name or email';
     $('d-edit').style.display='inline-block';
   }
