@@ -55,7 +55,7 @@ export default function JoinWelcome({ unsubscribed }) {
         </p>
 
         <p className="font-display lining-nums [text-wrap:balance] text-white text-lg md:text-xl leading-relaxed max-w-xl mb-7 md:mb-8">
-          <strong className="font-bold italic lg:block">52 Saturday Mornings That Will Live Forever</strong> plans every Saturday of the year.
+          <strong className="font-bold italic lg:block">52 Saturday Mornings That Will Live Forever</strong> is the playbook that plans every Saturday of the&nbsp;year.
           {' '}<span className="md:block">Every page tells you what to pack and what to&nbsp;do.</span>
         </p>
 
