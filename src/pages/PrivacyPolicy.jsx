@@ -5,9 +5,9 @@ export default function PrivacyPolicy() {
     <LegalLayout title="Privacy Policy" effectiveDate="December 21, 2026">
       <LegalSection title="Who We Are">
         <p>
-          This website, doty.media, is operated by Dad of the Year, LLC (&ldquo;DOTY,&rdquo; &ldquo;we,&rdquo;
-          &ldquo;us&rdquo;). This policy explains what personal information we collect through the site, how we
-          use it, and the choices you have.
+          Dad of the Year, LLC (&ldquo;DOTY,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) runs this website,
+          doty.media. This policy says what personal information we collect on this site, how we use it and what
+          choices you have.
         </p>
       </LegalSection>
 
@@ -29,13 +29,13 @@ export default function PrivacyPolicy() {
           pages, so we can play them back.
         </p>
         <p>
-          We also collect anonymous, aggregated usage statistics through Vercel Web Analytics, such as which pages
-          are viewed, the referring site, and general device, browser, and country information. It does not use
-          cookies and does not identify you personally or follow you to other websites.
+          We also use Vercel Web Analytics to count visits. It gives us anonymous totals, such as which pages
+          people view and which site sent them. Those totals include device, browser and country. It doesn&rsquo;t
+          use cookies, identify you or follow you to other websites.
         </p>
         <p>
-          Like any website, our hosting provider processes standard technical information such as your IP address
-          and browser type in order to deliver pages and keep the service secure.
+          Vercel is also our web host. It gets details such as your IP address and browser type to deliver pages
+          and keep the site secure.
         </p>
       </LegalSection>
 
@@ -85,25 +85,28 @@ export default function PrivacyPolicy() {
             buy.
           </li>
           <li>
-            <strong>Meta</strong> owns Facebook and Instagram. Its Pixel sets cookies and sees which of our pages
-            you visit, when you take the Dad Score and when you start an order. When you buy, the Pixel and our
-            server send Meta what you bought, the price, your IP address and your browser type. They also send a
-            scrambled copy of your name, email address, city, state, ZIP code and country. Meta uses this to match
-            orders to ads and to pick who sees our ads. You can limit that in your Facebook or Instagram settings.
+            <strong>Meta</strong> owns Facebook and Instagram. Its Pixel sets cookies and gets your IP address and
+            browser type on each page. It sees which of our pages you visit, what you click and every Dad Score
+            answer you tap. When you start an order, it sees the product and the price. It may also take an email
+            address you type in our forms and scramble it. Meta uses that to look for a Facebook or Instagram
+            account. When you buy, the Pixel and our server tell Meta what you bought and the price. They also send
+            a scrambled copy of your name, email address, city, state, ZIP code and country. Meta uses this to
+            match orders to ads and to pick who sees our ads. You can limit that in your Facebook or Instagram
+            settings.
           </li>
           <li>
             <strong>PostHog</strong> records your visits to most of our pages, so we can play them back. It sees
             what you click, how far you scroll, your Dad Score, your answers and the first name on your results
-            page. PostHog sets cookies, gets your IP address and hides what you type.
+            page. It also sees when you start an order, what you buy, what you pay and if a charge fails. PostHog
+            sets cookies, gets your IP address and hides what you type.
           </li>
           <li>
             <strong>Google</strong> hosts our howdy@doty.media inbox, so it holds any email you send us. It also
             supplies the fonts on some of our pages and gets your IP address when they load.
           </li>
           <li>
-            <strong>Vimeo</strong> hosts the video embedded on our home page. We load it with Vimeo&rsquo;s
-            &ldquo;do not track&rdquo; setting, but Vimeo receives your IP address and browser information when the
-            video loads.
+            <strong>Vimeo</strong> hosts the video on our home page. We load it with Vimeo&rsquo;s &ldquo;do not
+            track&rdquo; setting. Vimeo still gets your IP address and browser details when the video loads.
           </li>
           <li>
             <strong>Vercel</strong> hosts this website and provides the analytics described above.
@@ -134,25 +137,24 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="Unsubscribing and Deleting Your&nbsp;Information">
         <p>
-          You can stop our emails at any time. Click the unsubscribe link in any email to our list. To review,
-          correct, or delete the information we hold about you, email{' '}
+          You can stop our emails at any time. Click the unsubscribe link in any email to our list. To see,
+          correct or delete the information we have about you, email{' '}
           <a href="mailto:howdy@doty.media">howdy@doty.media</a> and we&rsquo;ll take care of it.
         </p>
       </LegalSection>
 
       <LegalSection title="Children">
         <p>
-          This site is not directed at children under 13, and we do not knowingly collect personal information
-          from them. If we learn that we have collected information from a child under 13, we will delete it.
+          This site isn&rsquo;t for children under 13. We don&rsquo;t knowingly collect personal information
+          from them. If we learn we have, we&rsquo;ll delete it.
         </p>
       </LegalSection>
 
       <LegalSection title="California Residents">
         <p>
-          Under the California Online Privacy Protection Act (CalOPPA), we disclose the following.
-          &ldquo;What We Collect&rdquo; above lists the personal information we collect. &ldquo;Third
-          Parties&rdquo; says who we share it with. You can review or request changes to your
-          information by emailing{' '}
+          The California Online Privacy Protection Act (CalOPPA) requires us to tell you this. &ldquo;What We
+          Collect&rdquo; above lists the personal information we collect. &ldquo;Third Parties&rdquo; says who we
+          share it with. To see your information or ask for changes, email{' '}
           <a href="mailto:howdy@doty.media">howdy@doty.media</a>. We post changes to this policy on this page,
           as described below.
         </p>
@@ -165,8 +167,8 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="Changes to This Policy">
         <p>
-          We may update this policy from time to time. When we do, we will post the revised version on this page
-          and update the effective date above.
+          We may update this policy. When we do, we&rsquo;ll post the new version on this page and change the
+          effective date above.
         </p>
       </LegalSection>
 
