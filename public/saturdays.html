@@ -263,6 +263,16 @@ h2{font-size:clamp(24px,7vw,30px)}
 @media (max-width:374px){.mbar{gap:10px;padding-left:10px;padding-right:10px}.mbar a{font-size:12px;letter-spacing:.07em;padding:14px 4px}.mbar .mp{font-size:20px}}
 /* Phones: each included item's name runs full width above its picture, as the playbook's name does, so no word of a name sits alone. */
 @media (max-width:760px){.sub{row-gap:6px;align-items:start}.sub>div{display:contents}.sub .snm{grid-column:1/-1;grid-row:1;margin-bottom:0}.sub img{grid-column:1;grid-row:2}.sub p{grid-column:2;grid-row:2}}
+/* Rare widths. 981 to 1023: the included items' names get the same full width line as on phones. */
+@media (min-width:981px) and (max-width:1023px){.sub{row-gap:6px;align-items:start}.sub>div{display:contents}.sub .snm{grid-column:1/-1;grid-row:1;margin-bottom:0}.sub img{grid-column:1;grid-row:2}.sub p{grid-column:2;grid-row:2}}
+/* 981 to 1000: The Traditions Planner fits on one line. */
+@media (min-width:981px) and (max-width:1000px){.it .nm{font-size:16.5px}}
+/* The founding bonus's name fits its row just above 760 and just above 1180. */
+@media (min-width:761px) and (max-width:790px){.it.found .nm{font-size:17px}}@media (min-width:1181px) and (max-width:1210px){.it.found .nm{font-size:18px}}
+/* Small phones: the label, the system's name, the add on and the stakes headline each fit their line, and the page no longer scrolls sideways from 341 to 355. */
+@media (max-width:340px){.subl{letter-spacing:.08em}}@media (max-width:345px){.oname2{font-size:20px}}
+@media (min-width:341px) and (max-width:348px){.bump{gap:8px;padding:10px 8px}.bump input{width:18px;height:18px}.bump b{font-size:14px;white-space:nowrap}.bump-tag{font-size:11px;letter-spacing:.1em}}
+@media (min-width:341px) and (max-width:359px){.stk h2{font-size:21px}}
 </style>
 <script>window.DOTY_OFFER='b';window.DOTY_PAGE='saturdays';</script>
 <script src="/ph.js" defer></script>
