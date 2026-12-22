@@ -30,8 +30,8 @@ export default function PrivacyPolicy() {
         </p>
         <p>
           We also use Vercel Web Analytics to count visits. It gives us anonymous totals, such as which pages
-          people view and which site sent them. Those totals include device, browser and country. It doesn&rsquo;t
-          use cookies, identify you or follow you to other websites.
+          people view and which site sent them. Those totals include device, browser, city and country. It
+          doesn&rsquo;t use cookies, identify you or follow you to other websites.
         </p>
         <p>
           Vercel is also our web host. It gets details such as your IP address and browser type to deliver pages
