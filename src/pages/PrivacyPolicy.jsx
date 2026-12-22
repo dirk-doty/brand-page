@@ -135,6 +135,11 @@ export default function PrivacyPolicy() {
             our app, Google sends the email with your code, so it gets your email address.
           </li>
           <li>
+            <strong>Supabase</strong> runs the server for our app, so it has everything our server keeps. It gets
+            your IP address and phone type when the app connects. If you&rsquo;ve bought from us, it has your email
+            address and what you bought, even if you never open the app.
+          </li>
+          <li>
             <strong>Apple, Google and Expo</strong> deliver the app. iPhones get it from Apple. Android phones get
             it from Google or Expo. The company you get it from can see that you downloaded it. Apple and Google may
             tell us what phone you have, how often you open the app and if it crashes.
@@ -160,7 +165,8 @@ export default function PrivacyPolicy() {
         </ul>
         <p>
           Each of these companies handles information under its own privacy policy. So does any site we link to,
-          such as the shops on our gear page.
+          such as the shops on our gear page. When Supabase and Google handle your app account, they also have to
+          protect it the way this policy says.
         </p>
         <p>
           We also use other office software to do our work, and it may handle some of these details for us.
