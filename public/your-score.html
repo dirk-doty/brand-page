@@ -726,14 +726,17 @@ html:not(.offer-b) .ob{display:none!important}
     if (!PK || busy) return;
     busy = true;
     var want = B ? bump2.checked : bumpBox.checked;
-    loadStripe().then(function () {
+    /* Ask our server for the session first. If it can't open one, the button stays, as the note above says.
+       Before this, a failed answer left Stripe's own "Something went wrong" in the box and no button (found 22 Dec 2026). */
+    var secret = Promise.resolve().then(function () {
+      return fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(B ? { offer: 'b', rainy: want } : { bump: want }) });
+    }).then(function (r) { if (!r.ok) throw new Error('checkout'); return r.json(); })
+      .then(function (j) { if (!j || !j.clientSecret) throw new Error('checkout'); return j.clientSecret; });
+    secret.catch(function () {});
+    Promise.all([loadStripe(), secret]).then(function () {
       stripeObj = stripeObj || window.Stripe(PK);
       if (co) { try { co.destroy(); } catch (e) {} co = null; }
-      return stripeObj.initEmbeddedCheckout({ fetchClientSecret: function () {
-        return fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(B ? { offer: 'b', rainy: want } : { bump: want }) })
-          .then(function (r) { if (!r.ok) throw new Error('checkout'); return r.json(); })
-          .then(function (j) { return j.clientSecret; });
-      } });
+      return stripeObj.initEmbeddedCheckout({ fetchClientSecret: function () { return secret; } });
     }).then(function (c) {
       co = c;
       ocard.insertBefore(B ? bump2l : bumpLabel, paybox);   /* the add on sits above the form, so he sees it before he pays */
@@ -742,6 +745,7 @@ html:not(.offer-b) .ob{display:none!important}
       payOn = true; busy = false; mountedAt = Date.now();
       if ((B ? bump2.checked : bumpBox.checked) !== want) mountPay();
     }).catch(function () {
+      if (co) { try { co.destroy(); } catch (e) {} co = null; }   /* an old form would charge the wrong cart, or close on him */
       busy = false; payOn = false; paybox.hidden = true; go.classList.remove('is-off');
     });
   }
