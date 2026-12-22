@@ -7,6 +7,7 @@
 
 import { OURS, userData, sendEvent } from './_meta.js';
 import { buyerToAttio, mtDate } from './_attio.js';
+import { note } from './_sales.js';
 
 // Two one click offers after checkout (17 Dec 2026): The Dad Council, then the DOTY Summit founding year.
 const OFFERS = {
@@ -144,14 +145,25 @@ export default async function handler(req, res) {
   }
   // Server Purchase for Meta, same id as the Pixel event on /start?p=council (purchase_council_<session id>), so it counts once (11 Dec 2026).
   // The original session carries the buyer's details and the browser ids saved when the checkout opened.
-  await sendEvent({
-    event_name: 'Purchase',
-    event_time: Math.floor(Date.now() / 1000),
-    event_id: O.event + sid,
-    action_source: 'website',
-    event_source_url: O.url,
-    user_data: userData(cs),
-    custom_data: { currency: 'USD', value: O.cents / 100, content_name: O.name, order_id: paidId },
-  }, { test: OURS(email) });
+  // A second tap gets the first charge back from Stripe, so the sale is also noted on the order: noted means Meta has it already, and the
+  // note is how /api/ours knows the page he lands on next may count it (22 Dec 2026). Our own orders go to Test Events every time.
+  const ours = OURS(email);
+  const sold = 'sold_' + which;
+  if (ours || !pi.metadata?.[sold]) {
+    await Promise.all([
+      sendEvent({
+        event_name: 'Purchase',
+        event_time: Math.floor(Date.now() / 1000),
+        event_id: O.event + sid,
+        action_source: 'website',
+        event_source_url: O.url,
+        user_data: userData(cs),
+        custom_data: { currency: 'USD', value: O.cents / 100, content_name: O.name, order_id: paidId },
+      }, { test: ours }),
+      ours ? null : note(key, pi.id, sold, new Date().toISOString()),
+    ]);
+  }
   return res.status(200).json({ ok: true, id: paidId });
 }
+
+export { OFFERS }; // api/ours.js reads the names and prices from here

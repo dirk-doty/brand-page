@@ -2,24 +2,15 @@
 // Stripe sends checkout.session.completed here. We treat the event as a hint only:
 // we re-fetch the session from Stripe with our own key, so a forged post can't do anything.
 // Then: create or find the buyer in Kit, tag by product, and start the Dad Shift welcome sequence.
-// Needs in Vercel env: STRIPE_KEY (restricted key, read Checkout Sessions) and KIT_API_KEY.
+// Needs in Vercel env: STRIPE_KEY (restricted key, read Checkout Sessions, write PaymentIntents) and KIT_API_KEY.
 // Optional: META_CAPI_TOKEN (Events Manager > dataset > Conversions API token). When set, each paid order
 // is also sent to Meta as a server Purchase with event_id purchase_<session id>, matching the browser Pixel.
 // Optional: META_TEST_CODE (Events Manager > Test events). While set, our own orders show up there as test events.
 import { OURS, userData, sendEvent } from './_meta.js';
 import { buyerToAttio, mtDate } from './_attio.js';
+import { PRICES, cart, orderSale, note } from './_sales.js';
 // Optional: ATTIO_API_KEY. When set, every real paid order puts the buyer on the Attio Dads list as a Buyer (20 Dec 2026).
 
-const PRICES = {
-  price_1UUtpoRSkOmNEmoxmnO1G44Z: 'deck',   // Dad Shift $29
-  price_1UUtpxRSkOmNEmoxjumeVMCo: 'phone',  // The Phone Talk $19
-  price_1UVdfQRSkOmNEmoxE3vxHq7a: 'reset',  // The Reset $149
-  price_1Uccm1RSkOmNEmoxXwJRoG9D: 'both',   // Dad Shift and The Phone Talk $39 (the bundle tile)
-  price_1UhEquRSkOmNEmoxU1nwndPS: 'b52',    // 52 Saturday Mornings That Will Live Forever $29 (sold on its own)
-  price_1UiMjhRSkOmNEmox8j13oWIt: 'rainy',  // The Rainy Day $12 (add on to the 52 offer, 2 Dec 2026)
-  price_1UiMjiRSkOmNEmoxmJHx7tDz: 'council', // The Dad Council $39 (after checkout, 2 Dec 2026)
-  price_1UhveWRSkOmNEmoxYsf1xlSl: 'all',    // 52 Saturday Mornings, with Dad Shift and The Phone Talk $29 (offer B, 1 Dec 2026)
-};
 const TAGS = { deck: 25434786, phone: 25434787, reset: 25434788, b52: 26601154, rainy: 26905652, council: 26905653 };
 const WELCOME_SEQUENCE = 2958112; // Dad Shift welcome
 const PHONE_TALK_SEQUENCE = 2974405; // The Phone Talk welcome, for a dad who bought only The Phone Talk
@@ -88,6 +79,16 @@ async function kit(path, key, body) {
   return { ok: r.ok, status: r.status, json: j };
 }
 
+// True when Meta already has this order from us. If Stripe can't answer, we send: losing an order is worse.
+async function alreadySent(session, stripeKey) {
+  if (Date.now() / 1000 - session.created > 4 * 86400) return true;
+  try {
+    const r = await fetch(`https://api.stripe.com/v1/payment_intents/${session.payment_intent}`, { headers: { Authorization: `Bearer ${stripeKey}` } });
+    const p = await r.json();
+    return Boolean(r.ok && p.metadata?.meta_server);
+  } catch (e) { return false; }
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).end();
@@ -113,14 +114,7 @@ export default async function handler(req, res) {
   const email = session.customer_details?.email || session.customer_email;
   if (!email) return res.status(200).json({ skipped: 'no-email' });
   const name = (session.customer_details?.name || '').split(' ')[0] || undefined;
-  const bought = new Set();
-  let system = false;
-  for (const li of session.line_items?.data || []) {
-    const k = PRICES[li.price?.id];
-    if (k === 'both') { bought.add('deck'); bought.add('phone'); }
-    else if (k === 'all') { bought.add('b52'); bought.add('deck'); bought.add('phone'); system = true; }
-    else if (k) bought.add(k);
-  }
+  const { bought, system } = cart(session);
   if (!bought.size) return res.status(200).json({ skipped: 'no-known-product' });
 
   // Create or update the subscriber, then tag and sequence.
@@ -167,22 +161,24 @@ export default async function handler(req, res) {
   // sent as real events (9 Dec 2026). Our own orders go to Meta's Test Events only, and only while META_TEST_CODE is set.
   const ours = OURS(email);
   const paid = session.payment_status === 'paid' && (session.amount_total || 0) > 0;
-  if (paid || ours) {
-    const names = { deck: 'Dad Shift', phone: 'The Phone Talk', reset: 'The Reset', b52: '52 Saturday Mornings', rainy: 'The Rainy Day', council: 'The Dad Council' };
-    // A Dad Council card checkout lands on /thanks?p=council, whose Pixel event id is purchase_council_<session id>. Same id here, so Meta counts it once.
-    const councilOnly = bought.size === 1 && bought.has('council');
+  // Stripe can post the same order here again (a retry, or a resend by hand), and Meta would count it again (22 Dec 2026). So the order's payment keeps
+  // a note of the first send, and an order older than four days is never sent: Stripe gives up on its own retries after three.
+  if (paid && !ours && (await alreadySent(session, stripeKey))) out.meta = 'already-sent';
+  else if (paid || ours) {
+    const sale = orderSale(session);
     const sent = await sendEvent({
       event_name: 'Purchase',
       event_time: Math.floor(Date.now() / 1000),
-      event_id: (councilOnly ? 'purchase_council_' : 'purchase_') + id,
+      event_id: sale.id,
       action_source: 'website',
       event_source_url: (system ? 'https://doty.media/summit' : 'https://doty.media/thanks'),
       user_data: userData(session),
-      custom_data: { currency: 'USD', value: (session.amount_total || 0) / 100, content_name: system ? (bought.has('rainy') ? '52 Saturday Mornings with bonuses and The Rainy Day' : '52 Saturday Mornings with bonuses') : [...bought].map((k) => names[k]).join(' and '), order_id: id },
+      custom_data: { currency: 'USD', value: sale.value, content_name: sale.name, order_id: id },
     }, { test: ours || !paid });
     out.meta = sent.status;
     out.meta_keys = sent.keys;
     if (sent.error) out.meta_error = sent.error;
+    if (!ours && sent.status === 200) await note(stripeKey, session.payment_intent, 'meta_server', new Date().toISOString());
   }
   return res.status(200).json(out);
 }
