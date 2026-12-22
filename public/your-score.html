@@ -371,6 +371,16 @@ html:not(.offer-b) .ob{display:none!important}
 .ocard .go,.stakes .btn{text-wrap:balance}
 /* Small phones: the share headline keeps its last two words together, so it needs a smaller size to fit the screen. */
 @media(max-width:344px){.form-side h2{font-size:24px}}
+/* 85 and up: the headline reads "Dad of the / Year Territory", so no word of it sits alone. */
+.band .l2{display:block;white-space:nowrap}.band .l2 em{display:inline}
+/* Score tiles on a laptop: a label that doesn't fit its tile breaks in two, with two words on the last line. From 1100 to 1239 wide the tiles are too narrow for a label, so they take the phone look. */
+.fold .tier{white-space:normal;max-width:100%}.tier .nw{white-space:nowrap}
+@media (min-width:1100px) and (max-width:1239px){.hero-in.fold{gap:48px}.fold .card{padding:10px 8px}.fold .card h3{font-size:13px}.fold .card .pct{font-size:24px}.fold .tier{display:none}}
+/* Phones: a tile's name fits inside its tile. Up to 419 wide the tiles sit closer and the name shrinks a little. Under 360 the tiles stack, each with its name beside its number. */
+@media (max-width:419px){.fold .cards{gap:6px}.fold .card{padding:8px}.fold .card h3{font-size:clamp(12px,calc((88vw - 94px)/19.2),13px);white-space:nowrap}}
+@media (max-width:359px){.fold .cards{grid-template-columns:1fr}.fold .card{padding:8px 12px 10px}.fold .card-top{flex-direction:row;align-items:baseline;justify-content:space-between}.fold .card h3{font-size:15px}}
+/* "You told us" only shows when there's an answer under it. */
+.told[hidden]{display:none}
 </style>
 <script>
 /* Offer (2 Dec 2026): every dad gets B, 52 Saturday Mornings with Dad Shift and The Phone Talk as bonuses. Dirk's call, 2 Dec.
@@ -543,15 +553,15 @@ html:not(.offer-b) .ob{display:none!important}
   if (sc.t == null) { pg.className = 'no-score'; }
   else {
     var band = document.getElementById('band'), band2 = document.getElementById('band2');
-    if (sc.t >= 85) { band.innerHTML = 'Dad of the Year <em>Territory</em>'; band2.hidden = true; }
+    if (sc.t >= 85) { band.innerHTML = 'Dad\u00A0of\u00A0the <span class="l2">Year <em>Territory</em></span>'; band2.hidden = true; }
     else if (sc.t >= 61) { band.innerHTML = 'You’re a good\u00A0dad. <em>A few areas to improve.</em>'; band2.hidden = true; }
     else { band.innerHTML = 'Time to step\u00A0up. <em>We believe you will!</em>'; band2.textContent = 'You wouldn’t have finished the scorecard if you didn’t want to.'; }
     /* Dirk, 19 Nov: the yellow sentence sits on the second line, whole. Shrink the headline a little when it would not fit. */
     var fitBand = function () {
-      var em = band.querySelector('em'); if (!em) return;
+      var em = band.querySelector('.l2') || band.querySelector('em'); if (!em) return;
       band.style.fontSize = ''; em.style.whiteSpace = 'nowrap';
-      var fs = parseFloat(getComputedStyle(band).fontSize), n = 0;
-      while (em.scrollWidth > band.clientWidth + 1 && fs > 22 && n < 40) { fs -= 1; band.style.fontSize = fs + 'px'; n++; }
+      var fs = parseFloat(getComputedStyle(band).fontSize), n = 0, floor = em.className === 'l2' ? 17 : 22;
+      while (em.scrollWidth > band.clientWidth + 1 && fs > floor && n < 40) { fs -= 1; band.style.fontSize = fs + 'px'; n++; }
       if (em.scrollWidth > band.clientWidth + 1) em.style.whiteSpace = '';
     };
     fitBand(); addEventListener('resize', fitBand); addEventListener('load', fitBand);
@@ -569,7 +579,7 @@ html:not(.offer-b) .ob{display:none!important}
       var k = card.getAttribute('data-k'), v = sc[k];
       if (v == null) { card.style.display = 'none'; return; }
       card.querySelector('.pct').textContent = v + '%';
-      card.querySelector('.tier').textContent = v >= 85 ? 'Dad of the Year Territory' : v >= 61 ? 'You’re a good dad' : 'Time to step up';
+      card.querySelector('.tier').innerHTML = v >= 85 ? 'Dad of the <span class="nw">Year Territory</span>' : v >= 61 ? 'You’re a <span class="nw">good dad</span>' : 'Time to <span class="nw">step up</span>';
       if (k === low) card.classList.add('is-low');
       setTimeout(function () { card.querySelector('.bar i').style.width = v + '%'; }, 120);
     })(cards[i]);
