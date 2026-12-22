@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react';
 const CONSENT_RECORD = {
   consent: 'By joining, you agree to receive emails from Dad of the Year and to our Terms of Use. Unsubscribe anytime. See our Privacy Policy.',
   terms_effective: '2026-10-01',
-  privacy_effective: '2026-12-21',
+  privacy_effective: '2026-12-22',
 };
 
 export default function FooterCTA() {

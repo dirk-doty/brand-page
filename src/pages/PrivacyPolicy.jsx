@@ -2,7 +2,7 @@ import LegalLayout, { LegalSection } from '../components/legal/LegalLayout';
 
 export default function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" effectiveDate="December 21, 2026">
+    <LegalLayout title="Privacy Policy" effectiveDate="December 22, 2026">
       <LegalSection title="Who We Are">
         <p>
           Dad of the Year, LLC (&ldquo;DOTY,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) runs this website,
