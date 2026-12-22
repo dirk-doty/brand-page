@@ -48,6 +48,9 @@ legend{padding:0;margin-bottom:8px}
 .when input:focus-visible+span{outline:3px solid #FFB413;outline-offset:2px}
 .go{display:block;width:100%;margin-top:6px;border:0;cursor:pointer;background:#FFB413;color:#022822;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:16px;letter-spacing:.14em;text-transform:uppercase;padding:20px 24px;text-wrap:balance}
 .go[disabled]{opacity:.6;cursor:wait}
+a.go{text-align:center;text-decoration:none;box-sizing:border-box}
+.done a.go{margin:22px 0 14px}
+#pha{display:block}
 .go:focus-visible{outline:3px solid #F5F6E1;outline-offset:3px}
 .fine{font-size:15px;line-height:1.5;color:rgba(245,246,225,.72);margin:2px 0 0;text-wrap:pretty}
 .err{font-size:15px;line-height:1.5;color:#FFB413;margin:0;min-height:0}
@@ -101,10 +104,11 @@ legend{padding:0;margin-bottom:8px}
 <div class="eb" id="d-eb">All set</div>
 <h2 id="d-h"></h2>
 <p id="d-p"></p>
+<a class="go" id="d-print" href="/downloads/DOTY_52-Saturday-Mornings_Playbook.pdf" target="_blank" rel="noopener">Print the playbook</a>
 <button class="lnk" id="d-edit" type="button">Change his name or email</button>
 </div>
 </div>
-<figure class="photo"><img id="ph" src="/images/gift-xmas-record.webp" width="960" height="1200" alt="A dad and his two kids put a record on the record player by the Christmas tree."></figure>
+<figure class="photo"><a id="pha" target="_blank" rel="noopener"><img id="ph" src="/images/gift-xmas-record.webp" width="960" height="1200" alt="A dad and his two kids put a record on the record player by the Christmas tree."></a></figure>
 </div>
 </div></section>
 <footer class="sf"><div class="sf-in"><span>&copy; 2026 Dad of the Year, LLC.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div></footer>
@@ -131,15 +135,16 @@ function first(n){return String(n||'').split(' ')[0];}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
 var PH0=null;
 function showProduct(on){var ph=$('ph');if(!PH0)PH0={src:ph.getAttribute('src'),w:ph.width,h:ph.height,alt:ph.alt,ar:ph.style.aspectRatio,fit:ph.style.objectFit};
-  if(on){ph.src='/images/b52-product.webp';ph.width=1000;ph.height=800;ph.style.aspectRatio='5/4';ph.style.objectFit='contain';ph.alt='The 52 Saturday Mornings playbook, printed.';}
-  else{ph.src=PH0.src;ph.width=PH0.w;ph.height=PH0.h;ph.style.aspectRatio=PH0.ar;ph.style.objectFit=PH0.fit;ph.alt=PH0.alt;}}
+  if(on){ph.src='/images/b52-product.webp';ph.width=1000;ph.height=800;ph.style.aspectRatio='5/4';ph.style.objectFit='contain';ph.alt='The 52 Saturday Mornings playbook, printed.';$('pha').href='/downloads/DOTY_52-Saturday-Mornings_Playbook.pdf';}
+  else{ph.src=PH0.src;ph.width=PH0.w;ph.height=PH0.h;ph.style.aspectRatio=PH0.ar;ph.style.objectFit=PH0.fit;ph.alt=PH0.alt;$('pha').removeAttribute('href');}
+  $('d-print').style.display=on?'block':'none';}
 function show(g){showProduct(g.status!=='blocked');
   f.style.display='none'; $('lead').style.display='none'; $('done').style.display='block';
   var who=first(g.name)||'He', whose=first(g.name)?esc(first(g.name))+'\u2019s':'His';
   if(g.status==='sent'){
     $('d-eb').textContent='Gift sent';
     $('d-h').innerHTML='<span class="nw">'+whose+' gift</span> is on its <em>way</em>';
-    $('d-p').textContent='It went to '+g.email+' from DOTY Team. Want something to hand him too? Print the playbook from your order email.';
+    $('d-p').textContent='It went to '+g.email+' from DOTY Team. Want something to hand him too? Print the playbook.';
     $('d-edit').style.display='none';
   }else if(g.status==='blocked'){
     $('d-eb').textContent='One more step';
@@ -150,12 +155,12 @@ function show(g){showProduct(g.status!=='blocked');
   }else if(g.when==='now'){
     $('d-eb').textContent='Gift saved';
     $('d-h').innerHTML='<span class="nw">'+whose+' gift</span> goes out <em>soon</em>';
-    $('d-p').textContent=(g.queued||g.status==='pending'?'It goes to '+g.email+' within a day. ':'It\u2019s going to '+g.email+'. ')+'Want something to hand him too? Print the playbook from your order email.';
+    $('d-p').textContent=(g.queued||g.status==='pending'?'It goes to '+g.email+' within a day. ':'It\u2019s going to '+g.email+'. ')+'Want something to hand him too? Print the playbook.';
     $('d-edit').style.display='none';
   }else{
     $('d-eb').textContent='All set';
     $('d-h').innerHTML='<span class="nw">'+esc(who)+' gets it</span> <span class="nw">on Christmas <em>morning</em></span>';
-    $('d-p').textContent='We\u2019ll email '+g.email+' at 7am your time on Friday, Dec 25. Want something to wrap? Print the playbook from your order email and put it under the tree.';
+    $('d-p').textContent='We\u2019ll email '+g.email+' at 7am your time on Friday, Dec 25. Want something to wrap? Print the playbook and put it under the tree.';
     $('d-edit').textContent='Change his name or email';
     $('d-edit').style.display='inline-block';
   }
