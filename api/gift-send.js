@@ -15,7 +15,8 @@ export default async function handler(req, res) {
   const stopAt = Date.now() + 30000; // leave room inside the 60 second limit; the next run picks up the rest
   let after = '';
   for (let page = 0; page < 20; page++) {
-    const l = await kit('GET', `/tags/${GIFT.PENDING_TAG}/subscribers?per_page=500${after ? '&after=' + encodeURIComponent(after) : ''}`, key, null, true);
+    // status=all: Kit lists only active subscribers by default, and a buyer who unsubscribed after picking Christmas must still get her gift sent.
+    const l = await kit('GET', `/tags/${GIFT.PENDING_TAG}/subscribers?status=all&per_page=500${after ? '&after=' + encodeURIComponent(after) : ''}`, key, null, true);
     if (!l.ok) return res.status(502).json(Object.assign(out, { error: 'kit-list' }));
     for (const row of (l.j && l.j.subscribers) || []) {
       if (Date.now() > stopAt) { out.more = true; break; }

@@ -41,7 +41,14 @@ export default async function handler(req, res) {
   if (had && had.status === 'sent') return res.status(409).json({ error: 'already-' + had.status, gift: had });
 
   // An address that opted out before can't get the gift. Tell her now, on both paths, so a Christmas gift never fails quietly on the day.
-  if (await optedOut(key, email)) return res.status(200).json({ ok: true, gift: { name, email, when, status: 'blocked', sent_at: '' } });
+  if (await optedOut(key, email)) {
+    // She was changing a waiting gift: stop the old one too, so nothing goes out that her screen doesn't show.
+    if (had && had.status === 'pending') {
+      await kit('PUT', `/subscribers/${g.sub.id}`, key, { email_address: g.sub.email_address, fields: { gift_to_name: name, gift_to_email: email, gift_when: when, gift_at: '', gift_status: 'blocked', gift_sent_at: '' } });
+      await kit('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${g.sub.id}`, key);
+    }
+    return res.status(200).json({ ok: true, gift: { name, email, when, status: 'blocked', sent_at: '' } });
+  }
 
   // Save the gift on her record first, so a failure later still leaves it for the daily run to send.
   const save = await kit('PUT', `/subscribers/${g.sub.id}`, key, {
