@@ -56,7 +56,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offs
 [data-now="wait"]:not([data-phone="laptop"]) .reg{display:none}[data-now="wait"][data-phone="iphone"] .late-iphone,[data-now="wait"][data-phone="android"] .late-android{display:block}
 
 /* The top: the gear page's hero. The yellow frame, the photo to the edge, the fade into pine. Nothing sits on a face. */
-.hero{position:relative;border:8px solid var(--sun);background:var(--pine);color:var(--cream);overflow:hidden}
+.hero{--shot:min(56%,860px);--left:clamp(28px,6vw,96px);position:relative;border:8px solid var(--sun);background:var(--pine);color:var(--cream);overflow:hidden}
 .hero .eb{color:var(--sun)}
 .logo{position:absolute;z-index:2;top:0;left:0;right:0;padding:18px var(--pad) 34px;background:linear-gradient(180deg,rgba(2,40,34,.62),rgba(2,40,34,0))}
 .logo img{height:30px;display:block}
@@ -131,13 +131,14 @@ main{display:flex;flex-direction:column}
 @media (min-width:520px){.step .btn{display:inline-block;padding:19px 30px}.stores{grid-template-columns:auto auto;justify-content:start}.stores .btn{padding:19px 30px}}
 @media (min-width:600px) and (max-width:799px){.hero-v{aspect-ratio:16/9}.hero-v img{object-position:50% 58%}}
 @media (min-width:600px){.hero h1{font-size:40px}.code{max-width:460px}.line{max-width:560px}}
-@media (min-width:800px) and (max-width:1099px){.hero .hero-v img{object-position:30% 50%}.scan{grid-template-columns:132px minmax(0,1fr);gap:18px}.qr{width:132px;height:132px}.scan b{font-size:19px}.card h3,.step h3{font-size:20px}.step .btn{display:block;padding:19px 8px;letter-spacing:.08em}.stores{grid-template-columns:1fr 1fr;max-width:330px}.stores .btn{padding:19px 8px;letter-spacing:.1em}}
+@media (min-width:800px) and (max-width:1099px){.hero{--shot:50%;--left:5vw}.hero .hero-v img{object-position:21% 50%}[data-crew] .hero .hero-v img{object-position:28% 50%}.scan{grid-template-columns:132px minmax(0,1fr);gap:18px}.qr{width:132px;height:132px}.scan b{font-size:19px}.card h3,.step h3{font-size:20px}.step .btn{display:block;padding:19px 8px;letter-spacing:.08em}.stores{grid-template-columns:1fr 1fr;max-width:330px}.stores .btn{padding:19px 8px;letter-spacing:.1em}}
 @media (min-width:800px){
   .hero{min-height:clamp(560px,78vh,760px);display:flex;align-items:center}
-  .hero-v{position:absolute;top:0;right:0;bottom:0;width:min(56%,860px);aspect-ratio:auto}
+  .hero-v{position:absolute;top:0;right:0;bottom:0;width:var(--shot);aspect-ratio:auto}
   .hero-v img{object-position:50% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
-  .logo{background:none;padding:26px clamp(28px,6vw,96px) 0;right:auto}
-  .hero-t{padding:92px 0 48px clamp(28px,6vw,96px);width:calc(100% - min(56%,860px) + 10px);max-width:660px}
+  .logo{background:none;padding:26px var(--left) 0;right:auto}
+  /* the words stop 16px short of the photo */
+  .hero-t{padding:92px 0 48px var(--left);width:calc(100% - var(--shot) - 16px);max-width:660px}
   .hero h1{font-size:clamp(28px,3.35vw,50px);margin-top:16px}
   .line{font-size:18px;margin-top:18px;max-width:480px}
   .steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
