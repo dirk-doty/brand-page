@@ -45,10 +45,10 @@ export default function PrivacyPolicy() {
         <p>
           You can use the app without an account. You only sign in to use crews and challenges, to open what you
           bought or to keep a backup with us. We email you a six digit code. Our server keeps your email address,
-          your first name, your crews and your challenges. It also keeps your IP address and phone type. It knows
-          which challenge days you marked done and what you bought from us or got as a gift. It holds any locked
-          backup you keep with us. We use your information to sign you in, run your crews and challenges, and give
-          you what you bought.
+          your first name, your crews and your challenges. It also has your IP address, your phone type and any
+          locked backup you keep with us. It knows which challenge days you marked done and what you bought from us
+          or got as a gift. We use your information to sign you in, run your crews and challenges, and give you
+          what you bought.
         </p>
         <p>
           The dads in your crew see your first name. When your crew takes a challenge together, they also see which
