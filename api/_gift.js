@@ -63,7 +63,8 @@ export async function findGiver(key, sid, email) {
   const t = await kit('GET', `/subscribers/${sid}/tags?per_page=1000`, key);
   if (!t.ok) return { error: 'kit' };
   const ids = ((t.j && t.j.tags) || []).map((x) => x.id);
-  if (!ids.includes(GIFT.BUYER_TAG)) return { error: 'not-a-buyer' };
+  // Only full Saturday System buyers can give it: a playbook-only buyer also has BUYER_TAG but never bought Dad Shift or The Phone Talk.
+  if (![GIFT.BUYER_TAG, ...GIFT.ALSO_TAGS].every((id) => ids.includes(id))) return { error: 'not-a-buyer' };
   return { sub, fields: sub.fields || {}, tags: ids };
 }
 
