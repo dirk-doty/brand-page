@@ -14,6 +14,17 @@
       "source": "/share",
       "destination": "/your-score?go=share",
       "permanent": false
+    },
+    {
+      "source": "/crew",
+      "has": [
+        {
+          "type": "query",
+          "key": "c"
+        }
+      ],
+      "destination": "/app",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -52,6 +63,34 @@
     {
       "source": "/summit-monthly",
       "destination": "/summit-monthly.html"
+    },
+    {
+      "source": "/app",
+      "has": [
+        {
+          "type": "query",
+          "key": "c"
+        }
+      ],
+      "destination": "/app-crew.html"
+    },
+    {
+      "source": "/app/",
+      "has": [
+        {
+          "type": "query",
+          "key": "c"
+        }
+      ],
+      "destination": "/app-crew.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/",
+      "destination": "/app.html"
     },
     {
       "source": "/crew",
