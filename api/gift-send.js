@@ -1,4 +1,4 @@
-// Vercel cron: GET /api/gift-send, four times a day (02:00, 08:00, 14:00, 20:00 UTC) and every half hour across
+// Vercel cron (Pro plan, checked 21 Dec): GET /api/gift-send, four times a day (02:15, 08:15, 14:15, 20:15 UTC) and every half hour across
 // Christmas morning (Dec 24 17:00 to Dec 25 19:30 UTC). See api/_gift.js.
 // Sends every gift still pending whose day has come: Christmas gifts once Fri Dec 25 7am MT has passed, and any
 // "now" gift that Kit failed to send at the time. Vercel signs the call with CRON_SECRET; without it nothing runs.
