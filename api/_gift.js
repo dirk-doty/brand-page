@@ -30,7 +30,7 @@ export const XMAS_LAST = Date.UTC(2026, 11, 25, 19, 0, 0);
 export function xmasAt(v) { const n = Number(v); return Number.isFinite(n) && n >= XMAS_FIRST && n <= XMAS_LAST ? n : XMAS_AT; }
 export const ready = () => !!(GIFT.GIVER_TAG && GIFT.PENDING_TAG && GIFT.RECIPIENT_TAG && GIFT.STUCK_TAG && GIFT.SEQUENCE);
 
-// Also needs seven Kit custom fields: gift_to_name, gift_to_email, gift_when, gift_at, gift_status, gift_sent_at (on her), gift_from (on her: the name she typed; on him: who it is from; gift_when too).
+// Also needs eight Kit custom fields: gift_to_name, gift_to_email, gift_when, gift_at, gift_status, gift_sent_at, gift_claim (on her: which sender run holds the gift), gift_from (on her: the name she typed; on him: who it is from; gift_when too).
 const BASE = () => process.env.KIT_BASE || 'https://api.kit.com/v4';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // Kit allows about 120 calls a minute per key. On a 429 or a 5xx, wait and try again (three tries).

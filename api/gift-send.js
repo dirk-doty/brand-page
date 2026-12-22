@@ -1,13 +1,40 @@
 // Vercel cron (Pro plan, checked 21 Dec): GET /api/gift-send, four times a day (02:15, 08:15, 14:15, 20:15 UTC) and every half hour across
 // Christmas morning (Dec 24 17:00 to Dec 25 19:30 UTC). See api/_gift.js.
 // Sends every gift still pending whose day has come: Christmas gifts once Fri Dec 25 7am MT has passed, and any
-// "now" gift that Kit failed to send at the time. Vercel signs the call with CRON_SECRET; without it nothing runs.
+// "now" gift that Kit failed to send at the time.
+// Who may run it: with CRON_SECRET set, only a call signed with it (Vercel signs its own cron calls).
+// Without it (no one can add the secret before Dec 28), only a call that says it is Vercel's cron AND comes within
+// 3 minutes of one of the cron slots in vercel.json. Any other call returns at once and never touches Kit, so a
+// stranger can't use up our Kit limit (the order webhook shares the key). Inside a slot, each gift is claimed before
+// it is sent, so two runs at the same moment can't both send it.
 import { GIFT, ready, kit, giftOf, deliver } from './_gift.js';
+
+const SLACK = 3 * 60 * 1000;
+// The cron slots in vercel.json, in UTC: 02:15, 08:15, 14:15, 20:15 every day, and :00 and :30 from Dec 24 17:00 to Dec 25 19:30.
+export function inSlot(t) {
+  for (const d of [-1, 0, 1]) {
+    const day = new Date(t + d * 86400000);
+    const y = day.getUTCFullYear(), m = day.getUTCMonth(), dd = day.getUTCDate();
+    for (const h of [2, 8, 14, 20]) if (Math.abs(t - Date.UTC(y, m, dd, h, 15)) <= SLACK) return true;
+  }
+  const first = Date.UTC(2026, 11, 24, 17, 0), last = Date.UTC(2026, 11, 25, 19, 30);
+  for (let s = first; s <= last; s += 30 * 60000) if (Math.abs(t - s) <= SLACK) return true;
+  return false;
+}
+export function allowed(req, now) {
+  const secret = process.env.CRON_SECRET;
+  const h = req.headers || {};
+  if (secret) return h.authorization === `Bearer ${secret}`;
+  return /^vercel-cron\//i.test(String(h['user-agent'] || '')) && inSlot(now);
+}
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+const CLAIM_WAIT = () => Number(process.env.GIFT_CLAIM_WAIT_MS || 3000);
+const CLAIM_LIFE = 10 * 60 * 1000;
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  const secret = process.env.CRON_SECRET;
-  if (!secret || req.headers.authorization !== `Bearer ${secret}`) return res.status(401).end();
+  if (!allowed(req, Date.now())) return res.status(process.env.CRON_SECRET ? 401 : 204).end();
+  const run = Math.random().toString(36).slice(2, 10);
   const key = process.env.KIT_API_KEY;
   if (!key || !ready()) return res.status(503).json({ error: 'not-set-up' });
 
@@ -25,9 +52,23 @@ export default async function handler(req, res) {
       const gift = giver && giftOf(giver.fields);
       if (!gift || gift.status !== 'pending') { await kit('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${row.id}`, key, null, true); continue; }
       if (gift.when === 'christmas' && Date.now() < gift.at) { out.waiting++; continue; }
-      const d = await deliver(key, giver, gift, true);
+      // Claim it: skip a gift another run claimed in the last 10 minutes, write our run id, wait, read it back,
+      // and send only if our id is still the one on her record.
+      const held = String((giver.fields || {}).gift_claim || '').split(':');
+      if (held[0] && held[0] !== run && Date.now() - Number(held[1] || 0) < CLAIM_LIFE) { out.claimed = (out.claimed || 0) + 1; continue; }
+      const c = await kit('PUT', `/subscribers/${giver.id}`, key, { email_address: giver.email_address, fields: { gift_claim: `${run}:${Date.now()}` } }, true);
+      if (!c.ok) { out.failed.push({ id: row.id, step: 'claim', status: c.status }); continue; }
+      await pause(CLAIM_WAIT());
+      const again = await kit('GET', `/subscribers/${row.id}`, key, null, true);
+      const now2 = again.j && again.j.subscriber;
+      if (!now2 || String((now2.fields || {}).gift_claim || '').split(':')[0] !== run) { out.claimed = (out.claimed || 0) + 1; continue; }
+      const gift2 = giftOf(now2.fields);
+      if (!gift2 || gift2.status !== 'pending') continue;
+      const d = await deliver(key, now2, gift2, true);
       if (d.ok) out.sent.push(row.id); else if (d.blocked) out.blocked.push(row.id); else {
         out.failed.push({ id: row.id, step: d.step, status: d.status });
+        // Let go of it, so the next run can try at once.
+        await kit('PUT', `/subscribers/${giver.id}`, key, { email_address: giver.email_address, fields: { gift_claim: '' } }, true);
         // Still pending, so the next run tries again. The stuck tag lets the daily runs see it in the meantime.
         await kit('POST', `/tags/${GIFT.STUCK_TAG}/subscribers`, key, { email_address: giver.email_address }, true);
       }
