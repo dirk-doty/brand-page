@@ -21,7 +21,7 @@ export const GIFT = {
                             // The 8am and 2pm daily runs read this tag and report it. It comes off by itself once the gift is sent.
   SEQUENCE: null,           // "Gift: The Saturday System" (one email, sent at once)
 };
-// Christmas morning: Fri Dec 25 2026, 7am Mountain time (14:00 UTC). The daily cron at 14:00 UTC sends pending gifts once this has passed.
+// Christmas morning: Fri Dec 25 2026, 7am Mountain time (14:00 UTC). It is the fallback when her browser sends no time; the sender (vercel.json crons) picks up each gift once its time has passed.
 export const XMAS_AT = Date.UTC(2026, 11, 25, 14, 0, 0); // 7am Mountain time, the fallback when her browser gives no time
 // Christmas gifts go at 7am in her own time zone. Her page sends that moment; anything outside the world's
 // 7am window (UTC+14 to UTC-12) falls back to XMAS_AT.
