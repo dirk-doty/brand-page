@@ -382,6 +382,8 @@ html:not(.offer-b) .ob{display:none!important}
 @media (max-width:359px){.fold .cards{grid-template-columns:1fr}.fold .card{padding:8px 12px 10px}.fold .card-top{flex-direction:row;align-items:baseline;justify-content:space-between}.fold .card h3{font-size:15px}}
 /* "You told us" only shows when there's an answer under it. */
 .told[hidden]{display:none}
+/* Laptop: his score, what to work on first and the playbook stay beside the list while he scrolls it. The script sets --fltop. */
+@media (min-width:1100px){.offer-b .hero{overflow:clip}.offer-b .fold .fl{position:sticky;top:var(--fltop,24px)}}
 </style>
 <script>
 /* Offer (2 Dec 2026): every dad gets B, 52 Saturday Mornings with Dad Shift and The Phone Talk as bonuses. Dirk's call, 2 Dec.
@@ -787,6 +789,19 @@ window.addEventListener('load',function(){setTimeout(function(){
   if(k){document.getElementById('rxl').textContent=RX[k].join(', ')+'.';document.getElementById('rx').hidden=false;}
   }catch(e){}
 },50);});
+</script>
+<script>
+/* Laptop, Saturday System offer: the score column stays beside the list while he scrolls. When the column is taller than
+   the screen, it stays from "Work on this first" down, so the playbook under it is never cut off. */
+(function () {
+  var fl = document.querySelector('.fold .fl'), first = fl && fl.querySelector('.first'); if (!fl || !first) return;
+  function place() {
+    var h = fl.offsetHeight, vh = window.innerHeight, d = first.getBoundingClientRect().top - fl.getBoundingClientRect().top;
+    fl.style.setProperty('--fltop', (h + 48 <= vh ? 24 : Math.min(24 - d, vh - h - 16)) + 'px');
+  }
+  place(); addEventListener('resize', place); addEventListener('load', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+})();
 </script>
 <script>(function(){fetch("/api/f100").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||typeof j.left!=="number")return;var n=document.getElementById("f100n"),b=document.getElementById("f100b");if(n)n.textContent=j.left;if(b)b.style.width=Math.max(1,100-j.left)+"%";}).catch(function(){});})();</script>
 </body>
