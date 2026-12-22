@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-app="early" data-android="wait">
+<html lang="en" data-app="early" data-iphone="wait" data-android="wait" data-now="wait" data-first="iphone">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -23,13 +23,13 @@
 <!--
   doty.media/app: the page a dad opens on his phone to get the app.
   Two files, one page. app.html answers /app. app-crew.html answers /app?c=CODE, the link a dad texts a buddy. They differ only in the card
-  that shows under the link in a text. Built by app-page/build/build.py from template.html and config.json. Don't edit this file by hand.
+  that shows under the link in a text. Both are built by app-page/build/build.py. Don't edit them by hand.
 
-  Three switches on the first line:
-    data-app="early"      the steps for each phone (now)
-    data-app="open"       the App Store and Google Play buttons, for the day the app opens to everyone. Links already sent keep working.
-    data-android="play"   Google Play's early look steps, once Google clears us
-    data-android="wait"   "Android is coming next"
+  config.json there holds one line for Apple's address and one for Google's. The address decides what a dad with that phone sees:
+    wait    no address yet, so his phone is coming next
+    early   the steps for the early look
+    store   the App Store or Google Play button
+  With a store address for both, data-app is "open" and the page is the one for the day the app opens to everyone. Links already sent keep working.
 -->
 <style>
 :root{--pine:#022822;--cream:#F5F6E1;--sun:#FFB413;--green:#006C4C;--rust:#B03A0B;--ink2:rgba(2,40,34,.8);--rule:rgba(2,40,34,.16);
@@ -48,14 +48,13 @@ h1,h2,h3{margin:0;font-family:var(--serif);font-weight:700}
 a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .hero a:focus-visible,.hero button:focus-visible{outline-color:var(--sun)}
 
-/* Which words show. The script in the head sets data-crew (his link has a crew code) and data-phone (iphone, android or laptop) before anything is drawn. */
-.for-crew,.code,.scan,.tabs,.stores{display:none}
+/* Which words show. The script in the head sets data-crew (his link has a crew code), data-phone (iphone, android or laptop) and data-now
+   (where his phone stands: wait, early or store) before anything is drawn. */
+.for-crew,.code,.scan,.tabs,.if-early,.late{display:none}
 [data-crew] .for-crew{display:block}[data-crew] .for-all{display:none}
 [data-crew] .code{display:block}
-[data-app="open"] .early,[data-app="early"] .open{display:none!important}
-[data-app="open"] .stores{display:grid}
-.steps.android-play,.android-wait{display:none}
-[data-android="play"] .steps.android-play,[data-android="wait"] .android-wait{display:block}
+[data-now="early"] .if-early{display:block}[data-now="early"] .not-early{display:none}
+[data-now="wait"]:not([data-phone="laptop"]) .reg{display:none}[data-now="wait"][data-phone="iphone"] .late-iphone,[data-now="wait"][data-phone="android"] .late-android{display:block}
 
 /* The top: the gear page's hero. The yellow frame, the photo to the edge, the fade into pine. Nothing sits on a face. */
 .hero{position:relative;border:8px solid var(--sun);background:var(--pine);color:var(--cream);overflow:hidden}
@@ -88,7 +87,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offs
 .scan p{margin:8px 0 0;font-size:16px;line-height:1.5;color:rgba(245,246,225,.92);text-wrap:pretty}
 .see{appearance:none;background:none;border:0;border-bottom:1px solid var(--sun);border-radius:0;padding:0 0 3px;margin-top:14px;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);cursor:pointer;position:relative}
 .see::after{content:"";position:absolute;inset:-14px -10px}
-.stores{gap:12px;margin-top:24px}
+.stores{display:grid;gap:12px;margin-top:24px}
 .stores .btn:hover{background:var(--cream);color:var(--pine)}
 
 /* The steps. */
@@ -104,13 +103,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offs
 .steps{list-style:none;margin:0;padding:0}
 .step{display:grid;grid-template-columns:42px minmax(0,1fr);padding:24px 0;border-bottom:1px solid var(--rule)}
 .n{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.08em;color:var(--rust);line-height:1;padding-top:8px}
-.step h3,.android-wait h3{font-size:22px;line-height:1.25}
-.step p,.android-wait p{margin:6px 0 0;font-size:17px;line-height:1.5;color:var(--ink2);text-wrap:pretty}
+.step h3{font-size:22px;line-height:1.25}
+.step p{margin:6px 0 0;font-size:17px;line-height:1.5;color:var(--ink2);text-wrap:pretty}
 .step .btn{margin-top:16px}
-.android-wait{padding:26px 0 24px;border-bottom:1px solid var(--rule)}
-.android-wait p{margin-top:8px}
+.wait{padding:26px 0 0}
+[data-phone="iphone"] #iphone .lead,[data-phone="android"] #android .lead{display:none}
+.wait p{margin:0;max-width:620px;font-size:19px;line-height:1.5;text-wrap:pretty}
 .help{background:#fff;padding:0 0 40px;margin:0}
-[data-android="wait"][data-show="android"] .help{display:none}
+[data-iphone="wait"][data-show="iphone"] .help,[data-android="wait"][data-show="android"] .help{display:none}
 .help p{margin:0;font-size:17px;line-height:1.55;color:var(--ink2);text-wrap:pretty}
 .help a{color:var(--green);font-weight:600;text-underline-offset:3px;white-space:nowrap}
 
@@ -129,15 +129,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offs
 main{display:flex;flex-direction:column}
 [data-phone="laptop"]:not([data-show]) .help,[data-app="open"] .help{order:2;background:var(--cream);text-align:center;padding-bottom:64px}
 
-/* A link we don't have yet. The check in tools/ fails while one is left. */
-.gap{outline:3px dashed #D6246E;outline-offset:3px;position:relative}
-.gap::after{content:attr(data-gap);position:absolute;left:0;right:0;top:100%;margin-top:7px;font:500 12px/1.3 var(--mono);letter-spacing:.04em;text-transform:none;color:#D6246E;background:#fff;white-space:normal}
-.step .btn.gap{margin-bottom:30px}
-
 @media (min-width:520px){.step .btn{display:inline-block;padding:19px 30px}.stores{grid-template-columns:auto auto;justify-content:start}.stores .btn{padding:19px 30px}}
 @media (min-width:600px) and (max-width:799px){.hero-v{aspect-ratio:16/9}.hero-v img{object-position:50% 58%}}
 @media (min-width:600px){.hero h1{font-size:40px}.code{max-width:460px}.line{max-width:560px}}
-@media (min-width:800px) and (max-width:1099px){.hero .hero-v img{object-position:30% 50%}.scan{grid-template-columns:132px minmax(0,1fr);gap:18px}.qr{width:132px;height:132px}.scan b{font-size:19px}.card h3,.step h3{font-size:20px}.stores{grid-template-columns:1fr 1fr;max-width:330px}.stores .btn{padding:19px 8px;letter-spacing:.1em}}
+@media (min-width:800px) and (max-width:1099px){.hero .hero-v img{object-position:30% 50%}.scan{grid-template-columns:132px minmax(0,1fr);gap:18px}.qr{width:132px;height:132px}.scan b{font-size:19px}.card h3,.step h3{font-size:20px}.step .btn{display:block;padding:19px 8px;letter-spacing:.08em}.stores{grid-template-columns:1fr 1fr;max-width:330px}.stores .btn{padding:19px 8px;letter-spacing:.1em}}
 @media (min-width:800px){
   .hero{min-height:clamp(560px,78vh,760px);display:flex;align-items:center}
   .hero-v{position:absolute;top:0;right:0;bottom:0;width:min(56%,860px);aspect-ratio:auto}
@@ -146,10 +141,11 @@ main{display:flex;flex-direction:column}
   .hero-t{padding:92px 0 48px clamp(28px,6vw,96px);width:calc(100% - min(56%,860px) + 10px);max-width:660px}
   .hero h1{font-size:clamp(28px,3.35vw,50px);margin-top:16px}
   .line{font-size:18px;margin-top:18px;max-width:480px}
-  .steps,[data-android="play"] .steps.android-play{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
   .step{display:block;padding:26px 28px 10px;border-bottom:0;border-left:1px solid var(--rule)}
   .step:first-child{padding-left:0;border-left:0}.step:last-child{padding-right:0}
   .n{display:block;padding:0 0 12px}
+  .wait{padding:0}
   .do{padding:48px 0 44px}
   .tabs{max-width:420px;margin-bottom:26px}
   .in{padding:64px 0 72px}
@@ -166,7 +162,7 @@ main{display:flex;flex-direction:column}
   /* Which phone is he holding? An iPad or an Android tablet gets the laptop view: the app is for phones. */
   var phone = /iPhone|iPod/.test(ua) ? 'iphone' : /Android/.test(ua) && /Mobile/.test(ua) ? 'android' : 'laptop';
   d.setAttribute('data-phone', phone);
-  if (phone !== 'laptop') d.setAttribute('data-show', phone);
+  if (phone !== 'laptop') { d.setAttribute('data-show', phone); d.setAttribute('data-now', d.getAttribute('data-' + phone)); }
 
   /* His crew code lets a dad into a private crew, so nobody but us gets it. Take it out of the address before the trackers read it,
      and keep it in this tab so a reload still shows it. */
@@ -210,54 +206,36 @@ window.DOTY_PAGE = 'app';
   <div class="hero-t">
     <div class="for-all">
       <p class="eb">Built by dads</p>
-      <h1 class="early"><span class="nw">Get the DOTY app</span> <span class="nw">on your <em>phone</em></span></h1>
-      <p class="line early">You’re getting a free early look before we open it to&nbsp;everyone.</p>
-      <h1 class="open"><span class="nw">Every dad can</span> <span class="nw">get DOTY <em>now</em></span></h1>
-      <p class="line open">Tap the button for your phone and install the&nbsp;app.</p>
+      <h1 class="reg"><span class="nw">Get the DOTY app</span> <span class="nw">on your <em>phone</em></span></h1><h1 class="late late-iphone"><span class="nw">DOTY is coming</span> <span class="nw">to your <em>iPhone</em></span></h1><h1 class="late late-android"><span class="nw">DOTY is coming</span> <span class="nw">to your <em>Android</em></span></h1>
+      <p class="line if-early">You’re getting a free early look before we open it to&nbsp;everyone.</p>
     </div>
     <div class="for-crew">
       <p class="eb">The Dad of the Year app</p>
       <h1><span class="nw">Your buddy wants</span> <span class="nw">you in his <em>crew</em></span></h1>
-      <p class="line early">Get the DOTY app and join him. You’re getting a free early look before we open it to&nbsp;everyone.</p>
-      <p class="line open">Get the DOTY app and join&nbsp;him.</p>
-    </div>
-    <div class="stores">
-      <a class="btn gap" href="#steps" data-gap="Gap: the App Store link, on the day it opens" data-tap="app store">App Store</a>
-      <a class="btn gap" href="#steps" data-gap="Gap: the Google Play link, on the day it opens" data-tap="google play">Google Play</a>
+      <p class="line if-early">Get the DOTY app and join him. You’re getting a free early look before we open it to&nbsp;everyone.</p><p class="line reg not-early">Get the DOTY app and join&nbsp;him.</p><p class="line late late-iphone">We’re still getting DOTY ready for&nbsp;iPhone.</p><p class="line late late-android">We’re still getting DOTY ready for&nbsp;Android.</p>
     </div>
     <div class="code ph-no-capture">
       <p class="eb" id="code-l">Your crew code</p>
       <div class="code-r"><span class="code-v" id="code" aria-labelledby="code-l"></span><button class="copy" type="button" id="copy">Copy</button></div>
-      <p class="code-w">In the DOTY app, type it under <span class="nw">“Got a code from a buddy?”</span></p>
+      <p class="code-w">Once you’re in the app, <span class="nw">type it under</span> <span class="nw">“Got a code from a buddy?”</span></p>
       <span class="sr" role="status" id="said"></span>
     </div>
     <div class="scan ph-no-capture">
       <div class="qr" id="qr" role="img" aria-label="A square code that opens this page on your phone"><svg viewBox="0 0 37 37" shape-rendering="crispEdges" aria-hidden="true"><path fill="#022822" d="M4 4h7v1h-7zM12 4h1v1h-1zM14 4h5v1h-5zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM17 5h3v1h-3zM22 5h3v1h-3zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h3v1h-3zM18 6h1v1h-1zM21 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM15 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h2v1h-2zM16 8h1v1h-1zM21 8h2v1h-2zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM20 9h2v1h-2zM23 9h2v1h-2zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h1v1h-1zM14 11h1v1h-1zM17 11h1v1h-1zM19 11h2v1h-2zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h3v1h-3zM16 12h2v1h-2zM23 12h1v1h-1zM25 12h5v1h-5zM32 12h1v1h-1zM6 13h4v1h-4zM13 13h2v1h-2zM16 13h3v1h-3zM20 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM28 13h5v1h-5zM6 14h5v1h-5zM16 14h1v1h-1zM20 14h2v1h-2zM24 14h1v1h-1zM32 14h1v1h-1zM4 15h1v1h-1zM8 15h2v1h-2zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM21 15h2v1h-2zM25 15h1v1h-1zM27 15h3v1h-3zM31 15h2v1h-2zM4 16h1v1h-1zM7 16h4v1h-4zM15 16h1v1h-1zM17 16h4v1h-4zM22 16h4v1h-4zM27 16h1v1h-1zM31 16h1v1h-1zM4 17h4v1h-4zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h2v1h-2zM21 17h1v1h-1zM26 17h7v1h-7zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h2v1h-2zM14 18h1v1h-1zM17 18h3v1h-3zM22 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM32 18h1v1h-1zM4 19h4v1h-4zM12 19h2v1h-2zM17 19h1v1h-1zM19 19h2v1h-2zM23 19h2v1h-2zM26 19h1v1h-1zM31 19h2v1h-2zM8 20h3v1h-3zM16 20h2v1h-2zM24 20h2v1h-2zM27 20h1v1h-1zM31 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM14 21h2v1h-2zM17 21h2v1h-2zM20 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM26 21h4v1h-4zM31 21h2v1h-2zM6 22h5v1h-5zM13 22h1v1h-1zM15 22h1v1h-1zM20 22h2v1h-2zM24 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM32 22h1v1h-1zM6 23h4v1h-4zM12 23h5v1h-5zM18 23h1v1h-1zM21 23h2v1h-2zM26 23h1v1h-1zM28 23h1v1h-1zM31 23h2v1h-2zM4 24h3v1h-3zM10 24h3v1h-3zM14 24h1v1h-1zM16 24h5v1h-5zM22 24h8v1h-8zM32 24h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM21 25h1v1h-1zM23 25h2v1h-2zM28 25h1v1h-1zM32 25h1v1h-1zM4 26h7v1h-7zM12 26h2v1h-2zM15 26h1v1h-1zM17 26h3v1h-3zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h3v1h-3zM32 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM16 27h2v1h-2zM19 27h2v1h-2zM23 27h2v1h-2zM28 27h1v1h-1zM31 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h2v1h-2zM17 28h1v1h-1zM23 28h7v1h-7zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM13 29h3v1h-3zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM24 29h2v1h-2zM31 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM14 30h3v1h-3zM20 30h2v1h-2zM24 30h2v1h-2zM29 30h4v1h-4zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h4v1h-4zM21 31h2v1h-2zM24 31h1v1h-1zM26 31h2v1h-2zM29 31h1v1h-1zM31 31h2v1h-2zM4 32h7v1h-7zM12 32h3v1h-3zM16 32h5v1h-5zM22 32h1v1h-1zM24 32h1v1h-1zM27 32h3v1h-3zM31 32h1v1h-1z"/></svg></div>
-      <div><b>Grab your phone</b><p>Point the camera at this square and this page opens on your&nbsp;phone.</p><button class="see early" type="button" id="see">See the steps</button></div>
+      <div><b>Grab your phone</b><p>Point the camera at this square and this page opens on your&nbsp;phone.</p><button class="see" type="button" id="see">See the steps</button></div>
     </div>
   </div>
 </header>
 <main>
-<section class="do early" id="steps"><div class="wrap">
+<section class="do" id="steps"><div class="wrap">
   <div class="tabs" role="tablist" aria-label="Your phone"><button class="tab" type="button" role="tab" id="tab-iphone" aria-controls="iphone">iPhone</button><button class="tab" type="button" role="tab" id="tab-android" aria-controls="android">Android</button></div>
   <div id="iphone" role="tabpanel" aria-labelledby="tab-iphone">
     <h2 class="which">iPhone</h2>
-    <ol class="steps">
-      <li class="step"><span class="n" aria-hidden="true">01</span><div><h3>Get TestFlight</h3><p>TestFlight is Apple’s free app for trying new apps early. Get it from the App Store, then come back to this&nbsp;page.</p><a class="btn" href="https://apps.apple.com/app/testflight/id899247664" data-tap="testflight">Get TestFlight</a></div></li>
-      <li class="step"><span class="n" aria-hidden="true">02</span><div><h3>Install DOTY</h3><p>Now tap this button. Tap Accept, then tap&nbsp;Install.</p><a class="btn gap" href="#steps" data-gap="Gap: Apple’s link, from the app thread by Dec 26" data-tap="iphone app">Get the DOTY app</a></div></li>
-      <li class="step"><span class="n" aria-hidden="true">03</span><div><h3>Open DOTY</h3><p class="for-all">Type in your kids’ names. Then write one line about something they did&nbsp;today.</p><p class="for-crew">Type in your kids’ names. Write one line about something they did today. Then type in your crew code and tap JOIN HIS&nbsp;CREW.</p></div></li>
-    </ol>
+    <div class="wait"><p class="for-all"><span class="lead">We’re not on iPhone yet. </span>We’ll email you the day you can get&nbsp;it.</p><p class="for-crew"><span class="lead">We’re not on iPhone yet. </span>Hang on to your buddy’s text and try the link again later. Your code will still&nbsp;work.</p></div>
   </div>
   <div id="android" role="tabpanel" aria-labelledby="tab-android">
     <h2 class="which">Android</h2>
-    <ol class="steps android-play">
-      <li class="step"><span class="n" aria-hidden="true">01</span><div><h3>Get your early look</h3><p>Tap the button. On the page that opens, tap Become a&nbsp;tester.</p><a class="btn gap" href="#steps" data-gap="Gap: Google’s link and exact words, from the app thread" data-tap="android app">Open Google Play</a></div></li>
-      <li class="step"><span class="n" aria-hidden="true">02</span><div><h3>Install DOTY</h3><p>On that same page, tap the link to Google Play. Then tap&nbsp;Install.</p></div></li>
-      <li class="step"><span class="n" aria-hidden="true">03</span><div><h3>Open DOTY</h3><p class="for-all">Type in your kids’ names. Then write one line about something they did&nbsp;today.</p><p class="for-crew">Type in your kids’ names. Write one line about something they did today. Then type in your crew code and tap JOIN HIS&nbsp;CREW.</p></div></li>
-    </ol>
-    <div class="android-wait">
-      <h3>Android is coming next</h3><p class="for-all">We’re not on Google Play yet. We’ll email you the day we&nbsp;are.</p><p class="for-crew">We’re not on Google Play yet. Hang on to your buddy’s text and try the link again later. Your code will still&nbsp;work.</p>
-    </div>
+    <div class="wait"><p class="for-all">We’re not on Google Play yet. We’ll email you the day we&nbsp;are.</p><p class="for-crew"><span class="lead">We’re not on Google Play yet. </span>Hang on to your buddy’s text and try the link again later. Your code will still&nbsp;work.</p></div>
   </div>
 </div></section>
 <section class="help"><div class="wrap"><p>If you get stuck, write to <a href="mailto:howdy@doty.media">howdy@doty.media</a> and we’ll walk you through it.</p></div></section>
@@ -279,19 +257,19 @@ window.DOTY_PAGE = 'app';
     try { if (window.posthog && posthog.capture) { var p = { phone: d.getAttribute('data-phone'), from_a_buddy: !!code }; for (var k in more || {}) p[k] = more[k]; posthog.capture(name, p); } } catch (e) {}
   }
 
-  /* iPhone and Android tabs. */
-  function show(p, tapped) {
-    d.setAttribute('data-show', p);
-    ['iphone', 'android'].forEach(function (x) { var t = $('tab-' + x), on = x === p; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
-    if (tapped) tell('app page: phone picked', { picked: p });
+  /* iPhone and Android tabs. There are none on the day the app opens to everyone. */
+  var PHONES = ['iphone', 'android'];
+  function mark() { var p = d.getAttribute('data-show'); PHONES.forEach(function (x) { var t = $('tab-' + x), on = x === p; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; }); }
+  function show(p, tapped) { d.setAttribute('data-show', p); mark(); if (tapped) tell('app page: phone picked', { picked: p }); }
+  if ($('steps')) {
+    mark();
+    PHONES.forEach(function (x) {
+      $('tab-' + x).addEventListener('click', function () { show(x, true); });
+      $('tab-' + x).addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { var o = x === 'iphone' ? 'android' : 'iphone'; show(o, true); $('tab-' + o).focus(); e.preventDefault(); } });
+    });
+    /* On a laptop the steps open on the phone that has something to do. */
+    $('see').addEventListener('click', function () { var first = d.getAttribute('data-first'); show(first, false); tell('app page: steps opened on a laptop'); $('steps').scrollIntoView({ block: 'start' }); $('tab-' + first).focus({ preventScroll: true }); });
   }
-  function mark() { var p = d.getAttribute('data-show'); ['iphone', 'android'].forEach(function (x) { $('tab-' + x).setAttribute('aria-selected', x === p ? 'true' : 'false'); $('tab-' + x).tabIndex = x === p ? 0 : -1; }); }
-  mark();
-  ['iphone', 'android'].forEach(function (x) {
-    $('tab-' + x).addEventListener('click', function () { show(x, true); });
-    $('tab-' + x).addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { var o = x === 'iphone' ? 'android' : 'iphone'; show(o, true); $('tab-' + o).focus(); e.preventDefault(); } });
-  });
-  $('see').addEventListener('click', function () { show('iphone', false); tell('app page: steps opened on a laptop'); var s = $('steps'); s.scrollIntoView({ block: 'start' }); $('tab-iphone').focus({ preventScroll: true }); });
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-tap]'); if (a) tell('app page: button tapped', { button: a.getAttribute('data-tap') }); });
 
   if (!code) return;
