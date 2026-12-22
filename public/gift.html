@@ -125,7 +125,7 @@ function noXmas(){
 }
 if(Date.now()>=XMAS||Q.after||Q.jan)noXmas();
 /* From New Year's Day the page shows a photo for any time of year. */
-if(Date.now()>=new Date(2027,0,1).getTime()||Q.jan){var ph=$('ph');ph.src='/images/gift-yearround.webp';ph.width=800;ph.height=600;ph.style.aspectRatio='4/3';ph.alt='A dad and his daughter laugh together at a farmers market stand.';}
+if(Date.now()>=new Date(2027,0,1).getTime()||Q.jan){var ph=$('ph');ph.src='/images/gift-yearround.webp';ph.width=960;ph.height=720;ph.style.aspectRatio='4/3';ph.alt='A dad and his two kids watch the sunrise from a rock above the clouds.';}
 function first(n){return String(n||'').split(' ')[0];}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
 function show(g){
