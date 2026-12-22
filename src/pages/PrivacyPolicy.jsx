@@ -48,10 +48,10 @@ export default function PrivacyPolicy() {
           email list or our contact list.
         </p>
         <p>
-          Our server keeps your email address, your first name, your crews and your challenges. It also has your IP
-          address, your phone type and any locked backup you keep with us. It knows which challenge days you marked
-          done and what you bought from us or got as a gift. It saves dates and times too, like when you signed in,
-          joined a crew or marked a day done.
+          Our server keeps your email address, your first name, your crews and your challenges. It keeps the
+          challenge days you marked done and what you bought from us or got as a gift. It also has your IP address,
+          your phone type and any locked backup you keep with us. It saves dates and times too, like when you signed
+          in, joined a crew or marked a day done.
         </p>
         <p>
           We use your information to sign you in, run your crews and challenges, and give you what you bought. The app

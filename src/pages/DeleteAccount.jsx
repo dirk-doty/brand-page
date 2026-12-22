@@ -31,8 +31,9 @@ export default function DeleteAccount() {
       <LegalSection title="What We Delete From Our&nbsp;Server">
         <p>
           We delete your first name, your challenges and the challenge days you marked done. We also delete your IP
-          address, your phone type, any locked backup and the dates and times we saved with your account. We take you
-          out of your crews. We delete your email address too, unless you bought from us or got a gift.
+          address, your phone type and any locked backup. We delete the dates and times we saved, like when you
+          signed in. We take you out of your crews. We delete your email address too, unless you bought from us or
+          got a&nbsp;gift.
         </p>
         <p>
           If you do it in the app, it happens right away. Spare copies and logs on our server are gone within
