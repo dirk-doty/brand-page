@@ -366,24 +366,29 @@ h2{font-size:clamp(24px,7vw,30px)}
       var s = document.createElement('script'); s.src = 'https://js.stripe.com/v3/'; s.onload = ok; s.onerror = no; document.head.appendChild(s);
     });
   }
-  /* The card form opens inside the offer box (Stripe embedded Checkout). If it can't load, the button stays and sends him to the Stripe page. */
+  /* The card form opens inside the offer box (Stripe embedded Checkout). If it can't load, the button stays and sends him to the Stripe page.
+     Our server opens the order first, and Stripe's form starts only once it has. Before, when our server couldn't, Stripe's own "Something went
+     wrong" filled the box and the button was gone (found 22 Dec 2026). When he changes the add on, the old form goes at once, so he can't pay the
+     old price. If the new one takes over 5 seconds, the button comes back while he waits. */
+  function showButton() { paybox.hidden = true; go.classList.remove('is-off'); }
   function mountPay() {
     if (!PK || busy) return;
     busy = true;
-    var want = bump2.checked;
-    loadStripe().then(function () {
+    var want = bump2.checked, slow = setTimeout(showButton, 5000);
+    if (co) { try { co.destroy(); } catch (e) {} co = null; }
+    var secret = Promise.resolve().then(function () {
+      return fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ offer: 'b', rainy: want }) });
+    }).then(function (r) { if (!r.ok) throw new Error('checkout'); return r.json(); })
+      .then(function (j) { if (!j || !j.clientSecret) throw new Error('checkout'); return j.clientSecret; });
+    Promise.all([loadStripe(), secret]).then(function () {
       stripeObj = stripeObj || window.Stripe(PK);
-      if (co) { try { co.destroy(); } catch (e) {} co = null; }
-      return stripeObj.initEmbeddedCheckout({ fetchClientSecret: function () {
-        return fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ offer: 'b', rainy: want }) })
-          .then(function (r) { if (!r.ok) throw new Error('checkout'); return r.json(); })
-          .then(function (j) { return j.clientSecret; });
-      } });
+      return stripeObj.initEmbeddedCheckout({ fetchClientSecret: function () { return secret; } });
     }).then(function (c) {
+      clearTimeout(slow);
       co = c; paybox.hidden = false; go.classList.add('is-off');
       c.mount('#pay'); payOn = true; busy = false; mountedAt = Date.now();
       if (bump2.checked !== want) mountPay();
-    }).catch(function () { busy = false; payOn = false; paybox.hidden = true; go.classList.remove('is-off'); });
+    }).catch(function () { clearTimeout(slow); busy = false; payOn = false; showButton(); });
   }
   go.addEventListener('click', function () { if (icSent) return; icSent = true; if (window.fbq) { try { window.fbq('track', 'InitiateCheckout', { content_name: cname(), value: bump2.checked ? 41 : 29, currency: 'USD' }); } catch (e) {} } });
   /* Meta's InitiateCheckout fires once, the first time he taps into the card form. */
