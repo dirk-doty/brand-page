@@ -335,7 +335,7 @@ h2{font-size:clamp(24px,7vw,30px)}
 
 <p class="help">If the email isn&rsquo;t in your inbox in a few minutes, check your spam folder. If it&rsquo;s still not there, reply to your receipt and we&rsquo;ll send it again.</p>
 </div></section>
-<section class="share" id="who" hidden><div class="share-grid">
+<section class="share" id="who"><div class="share-grid">
   <div class="gift-photo">
     <picture><source media="(min-width:1220px)" srcset="/images/thanks-gift-wide.webp"><img src="/images/gift-52-photo.webp" width="1000" height="1210" loading="lazy" decoding="async" alt="A dad and his kid sit on a rock above a valley"></picture>
     <div class="gift-copy">
@@ -358,7 +358,8 @@ h2{font-size:clamp(24px,7vw,30px)}
 <footer class="sf"><div class="sf-in"><div class="sf-row"> <div style="opacity:.4"><img src="/images/logo-dark.png" alt="Dad of the Year" width="140" style="display:block;max-width:100%;height:auto;filter:brightness(0) invert(1)"></div> <div class="sf-links"><span>&copy; 2026 Dad of the Year, LLC.</span><span>All Rights Reserved.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div> </div></div><div class="sf-bar"></div></footer><script>(function(){var q=new URLSearchParams(location.search);var ey=document.querySelector('.gift-copy .eyebrow');if(ey)ey.textContent='Your playbook';
 if(q.get('m')==='1'){var sx=document.getElementById('summitm');if(sx)sx.hidden=false;var bx=document.getElementById('bonus');if(bx)bx.hidden=true;}
 if(q.get('s')==='1'){var sm=document.getElementById('summit');if(sm)sm.hidden=false;var bn=document.getElementById('bonus');if(bn)bn.hidden=true;}
-/* The Dad Council comes with every order, so its card always shows. */
+/* The Dad Council comes with every order, so its card always shows. A buyer who paid for it still sees no share box, as before. */
+if(q.get('p')==='council'){var wh=document.getElementById('who');if(wh)wh.hidden=true;}
 
 if(q.get('r')==='1'){var rd=document.getElementById('rainy');if(rd)rd.hidden=false;}
 })();</script><script>(function(){
