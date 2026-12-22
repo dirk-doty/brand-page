@@ -110,9 +110,9 @@ export default function PrivacyPolicy() {
           </li>
           <li>
             <strong>Vercel</strong> hosts this website. It gets your IP address and browser type to deliver pages
-            and keep the site secure. Its Web Analytics tool counts visits and gives us anonymous totals, such as
-            which pages people view and which site sent them. Those totals include device, browser, city and
-            country. The tool doesn&rsquo;t use cookies, identify you or follow you to other websites.
+            and keep the site secure. Its Web Analytics tool counts visits. We get anonymous totals, such as which
+            pages people view and which site sent them. Those totals include device, browser, city and country.
+            The tool doesn&rsquo;t use cookies, identify you or follow you to other websites.
           </li>
           <li>
             <strong>Formspree</strong> took sign ups on our home page until December 21, 2026. It may still have
