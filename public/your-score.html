@@ -688,7 +688,7 @@ html:not(.offer-b) .ob{display:none!important}
      the button stays and sends him to the Stripe page as before. */
   var PK = 'pk_live_51QbpzxRSkOmNEmox1rTmAqyBXmlkitOB95mKoYkFklYOS7EmQCvVQpTShwI9wlU6jiPQNBGrKZu6hPtSkpgwlAct003qsPQO4q';
   var paybox = document.getElementById('paybox'), ocard = paybox.parentNode, bumpLabel = bumpBox.parentNode;
-  var payOn = false, busy = false, co = null, stripeObj = null;
+  var payOn = false, busy = false, co = null, stripeObj = null, mountedAt = 0;
   function loadStripe() {
     return new Promise(function (ok, no) {
       if (window.Stripe) return ok();
@@ -712,7 +712,7 @@ html:not(.offer-b) .ob{display:none!important}
       ocard.insertBefore(B ? bump2l : bumpLabel, paybox);   /* the add on sits above the form, so he sees it before he pays */
       paybox.hidden = false; go.classList.add('is-off');
       c.mount('#pay');
-      payOn = true; busy = false;
+      payOn = true; busy = false; mountedAt = Date.now();
       if ((B ? bump2.checked : bumpBox.checked) !== want) mountPay();
     }).catch(function () {
       busy = false; payOn = false; paybox.hidden = true; go.classList.remove('is-off');
@@ -732,6 +732,12 @@ html:not(.offer-b) .ob{display:none!important}
   }
   window.addEventListener('blur', function () { setTimeout(icCheck, 0); });
   icT = setInterval(function () { if (icSent || ++icN > 1300) { clearInterval(icT); return; } icCheck(); }, 700);
+  /* Each Saturday System card form closes after 30 minutes unpaid (checkout recovery, 21 Dec 2026). Open a fresh one at 25 minutes
+     when he hasn't started typing, or when he comes back to this tab, so a slow reader never meets a closed form. The sales page
+     does the same. The Dad Shift form stays open for a day, so it's left alone. */
+  function freshPay(back) { if (B && payOn && !busy && mountedAt && Date.now() - mountedAt > 25 * 60 * 1000 && (back || !icSent) && !document.hidden) mountPay(); }
+  document.addEventListener('visibilitychange', function () { freshPay(true); });
+  setInterval(function () { freshPay(false); }, 30000);
   bumpBox.addEventListener('change', offer); bump2.addEventListener('change', offer); offer();
   if (PK && sc.t != null) {
     if ('IntersectionObserver' in window) {
