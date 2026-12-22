@@ -190,12 +190,14 @@ if(!demo){
     if(x.j.gift){if(x.j.gift.from)$('from').value=x.j.gift.from;if(x.j.gift.status==='pending'&&x.j.gift.when==='christmas'&&Date.now()>=(x.j.gift.at||XMAS))x.j.gift.when='now';$('name').value=x.j.gift.name;$('email').value=x.j.gift.email;show(x.j.gift);}
   }).catch(function(){});
 }
+var warnedSame=false;
 f.addEventListener('submit',function(ev){
   ev.preventDefault(); err.textContent='';
   var name=$('name').value.trim(), email=$('email').value.trim();
   var when=(document.querySelector('input[name=when]:checked')||{}).value||'now';
   if(!$('from').value.trim()){fail('Add your first name.');$('from').focus();return;}
   if(!name){fail('Add his first name.');$('name').focus();return;}
+  if(!warnedSame&&$('from').value.trim().toLowerCase()===name.toLowerCase()){warnedSame=true;fail('That\u2019s his name. Add your first name so he knows it\u2019s from you.');$('from').focus();return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){fail('Check his email. That address won\u2019t work.');$('email').focus();return;}
   if(e&&email.toLowerCase()===e.toLowerCase()){fail('That\u2019s your email. Add his email so the gift goes to him.');$('email').focus();return;}
   go.disabled=true; go.textContent='Sending his gift';
