@@ -204,10 +204,9 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="California Residents">
         <p>
-          The California Online Privacy Protection Act (CalOPPA) requires us to tell you this. &ldquo;What We
-          Collect,&rdquo; &ldquo;The DOTY App&rdquo; and &ldquo;Third Parties&rdquo; above list the personal
-          information we collect. &ldquo;Third Parties&rdquo; also says who we share it with. To see your information
-          or ask for changes, email{' '}
+          The California Online Privacy Protection Act (CalOPPA) requires us to tell you this. The sections above
+          list the personal information we collect. &ldquo;Third Parties&rdquo; says who we share it with. To see
+          your information or ask for changes, email{' '}
           <a href="mailto:howdy@doty.media">howdy@doty.media</a>.
         </p>
         <p>
