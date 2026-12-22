@@ -77,6 +77,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offs
 .copy{flex:none;border:0;border-radius:0;background:var(--pine);color:var(--cream);font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:.12em;text-transform:uppercase;padding:0 16px;min-width:98px;height:50px;cursor:pointer}
 .copy:hover{background:var(--green)}
 .code-w{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:16px;line-height:1.5;text-wrap:pretty}
+[data-now="wait"] .code-w{display:none}
 
 /* On a laptop: a square code for his phone's camera. */
 [data-phone="laptop"] .scan{display:grid}
@@ -223,7 +224,7 @@ window.DOTY_PAGE = 'app';
     <div class="code ph-no-capture">
       <p class="eb">Your crew code</p>
       <div class="code-r"><span class="code-v" id="code"></span><button class="copy" type="button" id="copy">Copy</button></div>
-      <p class="code-w">Once you’re in the app, <span class="nw">type it under</span> <span class="nw">“Got a code from a buddy?”</span></p>
+      <p class="code-w">You’ll type this code into the&nbsp;app.</p>
       <span class="sr" role="status" id="said"></span>
     </div>
     <div class="scan ph-no-capture">
