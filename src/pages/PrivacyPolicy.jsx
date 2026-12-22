@@ -139,8 +139,8 @@ export default function PrivacyPolicy() {
           </li>
           <li>
             <strong>Supabase</strong> runs the server for our app, so it has everything our server keeps. It gets
-            your IP address and phone type when the app connects. If you&rsquo;ve bought from us, it has your email
-            address and what you bought, even if you never open the app.
+            your IP address and phone type when the app connects. If you&rsquo;ve bought from us or got a gift, it has
+            your email address and what you got. That&rsquo;s true even if you never open the app.
           </li>
           <li>
             <strong>Apple, Google and Expo</strong> deliver the app. iPhones get it from Apple. Android phones get
