@@ -376,6 +376,7 @@ html:not(.offer-b) .ob{display:none!important}
 .band .l2{display:block;white-space:nowrap}.band .l2 em{display:inline}
 /* Score tiles on a laptop: a label that doesn't fit its tile breaks in two, with two words on the last line. From 1100 to 1239 wide the tiles are too narrow for a label, so they take the phone look. */
 .fold .tier{white-space:normal;max-width:100%}.tier .nw{white-space:nowrap}
+@media (min-width:1240px) and (max-width:1459px){.fold .tier .nw{display:block}}
 @media (min-width:1100px) and (max-width:1239px){.hero-in.fold{gap:48px}.fold .card{padding:10px 8px}.fold .card h3{font-size:13px}.fold .card .pct{font-size:24px}.fold .tier{display:none}}
 /* Phones: a tile's name fits inside its tile. Up to 419 wide the tiles sit closer and the name shrinks a little. Under 360 the tiles stack, each with its name beside its number. */
 @media (max-width:419px){.fold .cards{gap:6px}.fold .card{padding:8px}.fold .card h3{font-size:clamp(12px,calc((88vw - 94px)/19.2),13px);white-space:nowrap}}
