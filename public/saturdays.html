@@ -261,6 +261,8 @@ h2{font-size:clamp(24px,7vw,30px)}
 .mbar a{flex:1;display:block;background:#FF6B01;color:#fff;text-decoration:none;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:14px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:15px 8px;white-space:nowrap}
 }
 @media (max-width:374px){.mbar{gap:10px;padding-left:10px;padding-right:10px}.mbar a{font-size:12px;letter-spacing:.07em;padding:14px 4px}.mbar .mp{font-size:20px}}
+/* Phones: each included item's name runs full width above its picture, as the playbook's name does, so no word of a name sits alone. */
+@media (max-width:760px){.sub{row-gap:6px;align-items:start}.sub>div{display:contents}.sub .snm{grid-column:1/-1;grid-row:1;margin-bottom:0}.sub img{grid-column:1;grid-row:2}.sub p{grid-column:2;grid-row:2}}
 </style>
 <script>window.DOTY_OFFER='b';window.DOTY_PAGE='saturdays';</script>
 <script src="/ph.js" defer></script>
