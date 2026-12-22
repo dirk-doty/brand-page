@@ -75,10 +75,13 @@ export function giftOf(fields) {
 
 // Has this address opted out of our email before (unsubscribed, bounced, complained)? Asked the moment she taps the
 // button, so she can fix it on the spot. Unknown (Kit didn't answer) counts as no; delivery checks again before sending.
+// Only these Kit states mean he told us no (or his inbox did). 'inactive' only means he never confirmed a form, so he can still get it.
+const NO = ['cancelled', 'bounced', 'complained'];
+export const optedOutState = (had) => !!(had && NO.includes(had.state));
 export async function optedOut(key, email) {
   const look = await kit('GET', `/subscribers?email_address=${encodeURIComponent(email)}&status=all`, key);
   const had = look.ok && look.j && (look.j.subscribers || [])[0];
-  return !!(had && had.state && had.state !== 'active');
+  return optedOutState(had);
 }
 
 // Send one gift. Safe to run twice: the tags and the sequence ignore a repeat, and the giver is marked sent last.
@@ -91,7 +94,7 @@ export async function deliver(key, giver, gift, patient) {
   const had = look.j && (look.j.subscribers || [])[0];
   // He once unsubscribed, bounced or complained: we don't sign him back up. Her gift is marked blocked and gets the
   // gift-stuck tag. Her page shows the blocked screen, where she adds another email for him.
-  if (had && had.state && had.state !== 'active') {
+  if (optedOutState(had)) {
     const b = await K('PUT', `/subscribers/${giver.id}`, { email_address: giver.email_address, fields: { gift_status: 'blocked' } });
     if (!b.ok) return { ok: false, step: 'block-mark', status: b.status }; // still pending and tagged: the next run tries again
     await K('DELETE', `/tags/${GIFT.PENDING_TAG}/subscribers/${giver.id}`);
