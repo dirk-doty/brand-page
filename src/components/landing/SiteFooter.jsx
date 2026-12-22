@@ -11,12 +11,17 @@ export default function SiteFooter() {
               style={{ filter: 'brightness(0) invert(1)' }}
             />
           </div>
-          <div className="flex flex-col md:flex-row gap-2 md:gap-8 items-start md:items-center">
-            <span className="font-body text-white/60 text-xs tracking-widest uppercase">© 2026 Dad of the Year, LLC.</span>
-            <span className="font-body text-white/60 text-xs tracking-widest uppercase">All Rights Reserved.</span>
-            <a href="/terms" className="font-body text-white/60 text-xs tracking-widest uppercase hover:text-white transition-colors">Terms of Use</a>
-            <a href="/privacy" className="font-body text-white/60 text-xs tracking-widest uppercase hover:text-white transition-colors">Privacy Policy</a>
-            <a href="/accessibility" className="font-body text-white/60 text-xs tracking-widest uppercase hover:text-white transition-colors">Accessibility</a>
+          {/* Two groups, so a narrow row breaks between them and never inside a label */}
+          <div className="flex flex-col md:flex-row md:flex-wrap md:justify-end gap-2 md:gap-x-8 items-start md:items-center whitespace-nowrap">
+            <div className="flex flex-col md:flex-row gap-2 md:gap-8">
+              <span className="font-body text-white/60 text-xs tracking-widest uppercase">© 2026 Dad of the Year, LLC.</span>
+              <span className="font-body text-white/60 text-xs tracking-widest uppercase">All Rights Reserved.</span>
+            </div>
+            <div className="flex flex-col md:flex-row gap-2 md:gap-8">
+              <a href="/terms" className="font-body text-white/60 text-xs tracking-widest uppercase hover:text-white transition-colors">Terms of Use</a>
+              <a href="/privacy" className="font-body text-white/60 text-xs tracking-widest uppercase hover:text-white transition-colors">Privacy Policy</a>
+              <a href="/accessibility" className="font-body text-white/60 text-xs tracking-widest uppercase hover:text-white transition-colors">Accessibility</a>
+            </div>
           </div>
         </div>
       </div>
