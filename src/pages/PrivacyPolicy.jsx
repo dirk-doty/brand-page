@@ -46,8 +46,8 @@ export default function PrivacyPolicy() {
           You only need to sign in to use crews and challenges, to open what you bought or to keep a backup with us.
           We email you a six digit code. Our server keeps your email address, your first name, your crews and your
           challenges. It knows which days you marked done and what you bought from us or got as a gift. It also
-          holds any locked backup you keep with us. We use it to sign you in, run your crews and challenges, and
-          give you what you bought.
+          holds any locked backup you keep with us. We use your information to sign you in, run your crews and
+          challenges, and give you what you bought.
         </p>
         <p>
           The dads in your crew see your first name. When your crew takes a challenge together, they also see which
