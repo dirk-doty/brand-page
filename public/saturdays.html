@@ -413,11 +413,12 @@ h2{font-size:clamp(24px,7vw,30px)}
   /* When he comes back to the page, the browser puts his check mark back and doesn't say so (found 22 Dec 2026: a $41 form under a $29 price).
      The price, the button and the form follow it, here and each time a form opens. */
   window.addEventListener('pageshow', offer);
-  /* Each card form closes after 30 minutes unpaid (checkout recovery, 21 Dec 2026). Open a fresh one at 25 minutes when he
-     hasn't started typing, or when he comes back to this tab, so a slow reader never meets a closed form. */
-  function freshPay(back) { if (payOn && !busy && mountedAt && Date.now() - mountedAt > 25 * 60 * 1000 && (back || !icSent) && !document.hidden) mountPay(); }
-  document.addEventListener('visibilitychange', function () { freshPay(true); });
-  setInterval(function () { freshPay(false); }, 30000);
+  /* Each card form closes after 31 minutes unpaid (checkout recovery, 21 Dec 2026). Open a fresh one at 25 minutes, so a slow reader never
+     meets a closed form. Once he has tapped into the form it stays while it's still good, even if he goes to his bank's app and comes back,
+     and he gets a fresh one after it has closed. */
+  function freshPay() { if (payOn && !busy && mountedAt && Date.now() - mountedAt > (icSent ? 32 : 25) * 60 * 1000 && !document.hidden) mountPay(); }
+  document.addEventListener('visibilitychange', freshPay);
+  setInterval(freshPay, 30000);
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); mountPay(); } }, { rootMargin: '900px 0px' });
     io.observe(ocard);
