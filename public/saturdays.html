@@ -134,7 +134,7 @@ h2 em,h3 em{font-style:italic;color:#006C4C}.pine h2 em,.pine h1 em,.pine h3 em{
 .bump input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#FF6B01}
 .paybox{background:#fff;border:2px solid #022822;min-height:120px;padding:6px 0}
 /* Our own email field above the card form, for the 50/50 test (preview only, Dec 2026). It copies the look of Stripe's own fields under it. */
-.ef{padding:14px 12px 4px}
+.ef{padding:16px 15px 2px}
 .ef label{display:block;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.3;color:#30313d;margin:0 0 6px}
 .ef input{display:block;width:100%;box-sizing:border-box;font:16px/1.3 Inter,system-ui,sans-serif;color:#30313d;background:#fff;border:1px solid #e6e6e6;border-radius:5px;padding:11px 12px;box-shadow:0 1px 1px rgba(0,0,0,.03),0 3px 6px rgba(0,0,0,.02)}
 .ef input:focus{outline:0;border-color:#0570de;box-shadow:0 0 0 3px rgba(5,112,222,.25)}
@@ -362,7 +362,7 @@ h2{font-size:clamp(24px,7vw,30px)}
      typed into its own form unless he presses Pay, so half the dads get our own field above the card form. When he fills it in, his email rides
      on the order, and if he walks away the recovery emails can reach him. EF_TEST false puts every dad back on today's page. */
   var EF_TEST = true, ef = 'a', efMail = '', efSaved = '', efSecret = '', efBid = '';
-  function efPrev(v) { try { if (v === undefined) return localStorage.getItem('doty_ef_open') || ''; localStorage.setItem('doty_ef_open', v); } catch (e) {} return ''; }
+  function efPrev(v) { try { if (v === undefined) return localStorage.getItem('doty_ef_open') || ''; if (v) localStorage.setItem('doty_ef_open', v); else localStorage.removeItem('doty_ef_open'); } catch (e) {} return ''; } /* set only while an order holds his email, so a dad who typed nothing waits for nothing */
   var efBox = document.getElementById('ef'), efIn = document.getElementById('efin');
   (function () {
     var m = /[?&]ef=([ab])(&|$)/.exec(location.search), v = null;
@@ -403,7 +403,7 @@ h2{font-size:clamp(24px,7vw,30px)}
       late = setTimeout(noForm, 10000); mountedAt = Date.now();
       order = fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ef === 'b' ? { offer: 'b', rainy: want, ef: ef, email: efMail || undefined, bid: efBid || undefined, prev: efPrev() || undefined } : { offer: 'b', rainy: want, ef: ef }) })
         .then(function (r) { if (!r.ok) throw new Error('checkout'); return r.json(); })
-        .then(function (j) { if (!j || !j.clientSecret) throw new Error('checkout'); if (mine === turn) { efSecret = j.clientSecret; if (ef === 'b') efPrev(j.clientSecret); } return j.clientSecret; });
+        .then(function (j) { if (!j || !j.clientSecret) throw new Error('checkout'); if (mine === turn) { efSecret = j.clientSecret; if (ef === 'b') efPrev(j.held ? j.clientSecret : ''); } return j.clientSecret; });
       order.catch(function () {});
       return stripeObj.initEmbeddedCheckout({ fetchClientSecret: function () { return order; } });
     }).then(function (c) {
@@ -445,9 +445,13 @@ h2{font-size:clamp(24px,7vw,30px)}
     efSaved = v.toLowerCase(); efMail = v;
     if (!efSecret) return; /* no order open yet: the next one carries it */
     try { fetch('/api/checkout', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ offer: 'b', action: 'email', secret: efSecret, email: v }) }).catch(function () {}); } catch (e) {}
+    efPrev(efSecret);
   }
   if (efIn) {
     efIn.addEventListener('change', efSave);
+    /* A dad who types his email and just leaves (Back, closes the tab, opens another app) never fires change: save it as the page goes away. */
+    window.addEventListener('pagehide', efSave);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) efSave(); });
     efIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); efIn.blur(); } });
   }
   /* He left the page and pressed Back (both found 22 Dec 2026). Chrome can load the page again and put his check mark back without saying so, a

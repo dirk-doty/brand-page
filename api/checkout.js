@@ -32,6 +32,7 @@ export default async function handler(req, res) {
   if (body && body.action === 'email') return saveEmail(body, key, origin, res);
 
   const p = new URLSearchParams();
+  let moving = null, held = false; // the email box test: the old note coming off, and whether the new order holds his email
   p.set('mode', 'payment');
   p.set('ui_mode', 'embedded');
   p.set('line_items[0][price]', PRICE[cart]);
@@ -67,10 +68,11 @@ export default async function handler(req, res) {
       const bid = typeof body.bid === 'string' && /^[a-z0-9]{16}$/.test(body.bid) ? body.bid : '';
       if (bid) { p.set('metadata[ef_bid]', bid); p.set('payment_intent_data[metadata][ef_bid]', bid); }
       // Only his newest order holds the note: take it over from the order this browser had open before, and take it off that one.
+      // When the page already sends his email, the old note comes off while the new order is made; otherwise the new order waits for it.
       let email = efEmail(body.email);
-      const moved = await moveNote(body.prev, bid, key);
-      if (!email && moved) email = moved;
-      if (email) p.set('metadata[ef_email]', email);
+      if (email) moving = moveNote(body.prev, bid, key);
+      else email = await moveNote(body.prev, bid, key);
+      if (email) { p.set('metadata[ef_email]', email); held = true; }
     }
   } else {
     p.set('return_url', 'https://doty.media/thanks?' + (cart === 'both' ? 'p=both&' : cart === 'council' ? 'p=council&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
@@ -89,12 +91,14 @@ export default async function handler(req, res) {
     });
     j = await r.json();
   } catch (e) {
+    if (moving) await moving;
     return res.status(502).json({ error: 'stripe-unreachable' });
   }
+  if (moving) await moving;
   if (!r.ok || !j || !j.client_secret) {
     return res.status(502).json({ error: 'stripe', type: j && j.error ? j.error.type : null, code: j && j.error ? (j.error.code || null) : null });
   }
-  return res.status(200).json({ clientSecret: j.client_secret });
+  return res.status(200).json(held ? { clientSecret: j.client_secret, held: true } : { clientSecret: j.client_secret });
 }
 
 function efEmail(v) {
