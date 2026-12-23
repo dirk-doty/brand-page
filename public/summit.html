@@ -41,6 +41,7 @@ em{font-style:italic;color:#FFB413}
 .fine.ymsg{color:#F5F6E1;font-weight:600}
 .ymsg[hidden]{display:none}
 .fine b{color:#F5F6E1;font-weight:600}
+.fine>span{display:block}
 .sub{font-family:'Libre Baskerville',Georgia,serif;font-size:18px;line-height:1.55;margin:0 0 20px;max-width:560px;text-wrap:pretty}
 .sub b{font-style:italic}
 .sub strong{font-weight:700}
@@ -57,7 +58,7 @@ em{font-style:italic;color:#FFB413}
 .hero .yes{letter-spacing:.1em}
 .yes[disabled]{opacity:.6;cursor:wait}
 .yes:focus-visible,.no:focus-visible{outline:3px solid #FFB413;outline-offset:3px}
-.fine{font-size:15px;line-height:1.5;color:rgba(245,246,225,.72);margin:12px 0 0;max-width:520px}
+.fine{font-size:15px;line-height:1.5;color:rgba(245,246,225,.72);margin:12px 0 0;max-width:520px;text-wrap:balance}
 .opts{max-width:520px}
 .opt+.opt{margin-top:14px}
 .price .per,.price2 .per{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#BFF3D3;white-space:nowrap}
@@ -145,7 +146,7 @@ em{font-style:italic;color:#FFB413}
 .lb-you .lb-rounds i{border-color:#022822}
 .lb-you .lb-rounds .on{background:#022822}
 /* squad */
-.squad{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:center;max-width:980px;margin:0 auto}
+.squad{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:start;max-width:980px;margin:0 auto}
 .squad .ph{display:flex;flex-direction:column;gap:18px;align-items:center}
 .squad .ph .lb{max-width:360px}
 .squad h2{font-size:clamp(28px,3.4vw,44px);line-height:1.15;margin:12px 0 20px}
@@ -214,7 +215,7 @@ em{font-style:italic;color:#FFB413}
  .hero-v{height:44vw}
  /* A taller phone gets a taller photo, up to 52vw, and the $47 button still ends above the first scroll (everything under the photo is at most 492px tall). */
  .hero-v{height:clamp(44vw,calc(100svh - 504px),52vw)}
- .hero-v img{object-position:50% 41.5%;-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 90%,transparent 100%)}
+ .hero-v img{object-position:50% 41.5%;-webkit-mask-image:linear-gradient(180deg,#000 97%,transparent 100%);mask-image:linear-gradient(180deg,#000 97%,transparent 100%)}
  .okbar{padding:7px 12px}
  .hero h1{margin:6px 0 10px}
  .sub{font-size:16px;line-height:1.45;margin-bottom:8px}
@@ -228,7 +229,7 @@ em{font-style:italic;color:#FFB413}
  .hero .price2 b{font-size:26px}
 }
 /* 360 wide phones (many Galaxy phones show about 360 by 640): a few pixels tighter so the whole Yes button shows before the first scroll. */
-@media (max-width:370px){.hero h1{margin:4px 0 8px}.sub{margin-bottom:7px}.hero .yes{padding:14px 10px}.hero .yes.alt{padding:10px 10px}}
+@media (max-width:370px){.hero h1{margin:4px 0 8px}.sub{line-height:1.4;margin-bottom:7px}.hero .yes{padding:14px 10px}.hero .yes.alt{padding:10px 10px}}
 /* The line about 2027 sits on one line where the phone is wide enough for it at 15px. */
 @container (min-width:330px) and (max-width:480px){.sub .asp{white-space:nowrap;font-size:min(16px,4.5cqw)}}
 @container (max-width:329.98px){.sub .asp{display:inline}}
@@ -273,7 +274,7 @@ em{font-style:italic;color:#FFB413}
 <button class="yes alt" type="button" data-offer="monthly">Yes, one challenge at a time</button></div>
 </div>
 <p class="fine ymsg" role="status" hidden></p>
-<p class="fine">One click charges the card you just&nbsp;used.<br><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.<br><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks. Cancel any time at&nbsp;doty.media/manage.</p>
+<p class="fine"><span>One click charges the card you just&nbsp;used.</span><span><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.</span><span><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks.</span><span>Cancel any time at&nbsp;doty.media/manage.</span></p>
 <p class="why">At $47 every four weeks, the year is $611. Founding members pay $197 once. This page is the only place we offer&nbsp;it.</p>
 </div>
 </div>
@@ -313,7 +314,7 @@ em{font-style:italic;color:#FFB413}
 
 <section class="sec year"><div class="wrap">
 <div class="head"><div class="eb">We set every date</div><h2><span class="nw">156 days</span> <span class="nw">of challenges,</span> <span class="nw">planned for <em>you</em></span></h2></div>
-<div class="seasons"><div class="season"><img src="/images/summit/s-winter.webp" width="800" height="600" alt="A dad takes a selfie with his daughter and son beside their snowman." loading="lazy"><div class="sh"><span class="eb">Winter &middot; Challenges 1 to 3</span><h3>Show up at home.</h3><p>The first challenge is the easiest of the year.</p></div><ol class="cal"><li><span class="dt"><b>1</b>Jan 9</span><div><h4>Ten Minutes Each</h4><p>Every day you spend ten minutes alone with each kid, and they pick what you do.</p></div></li><li><span class="dt"><b>2</b>Feb 6</span><div><h4>Phone Down</h4><p>From dinner to bedtime your phone stays in a drawer.</p></div></li><li><span class="dt"><b>3</b>Mar 6</span><div><h4>Teach Them Tools</h4><p>Every day you hand them one real tool, show them how it works, and they use it.</p></div></li></ol></div><div class="season"><img src="/images/summit/s-spring.webp" width="800" height="600" alt="A dad and his son plant seeds in the garden." loading="lazy"><div class="sh"><span class="eb">Spring &middot; Challenges 4 to 6</span><h3>Get outside and work.</h3><p>Your build starts on Memorial Day weekend.</p></div><ol class="cal"><li><span class="dt"><b>4</b>Apr 3</span><div><h4>Outside Before Dinner</h4><p>Every day you get them outside for twenty minutes before dinner, rain or sun.</p></div></li><li><span class="dt"><b>5</b>May 1</span><div><h4>Move Together</h4><p>Every day you and the kids do one hard physical thing together.</p></div></li><li><span class="dt"><b>6</b>May 29</span><div><h4>Build One Thing</h4><p>You build one thing with them, a little every day, until it&rsquo;s done.</p></div></li></ol></div><div class="season"><img src="/images/summit/s-summer.webp" width="800" height="600" alt="A dad and his son stand by their tent at sunset." loading="lazy"><div class="sh"><span class="eb">Summer &middot; Challenges 7 to 9</span><h3>Slow down and talk.</h3><p>You end the warmest nights of the year outside.</p></div><ol class="cal"><li><span class="dt"><b>7</b>Jun 26</span><div><h4>Call the Guys</h4><p>Every day you and the kids pick one man who matters to you and call him.</p></div></li><li><span class="dt"><b>8</b>Jul 24</span><div><h4>Fire and Stars</h4><p>Every day ends outside with them, at sunset, around a fire or under the stars.</p></div></li><li><span class="dt"><b>9</b>Aug 21</span><div><h4>Walk and Talk</h4><p>Every day you take one of your kids on a walk, ask one question and listen.</p></div></li></ol></div><div class="season"><img src="/images/summit/s-fall.webp" width="800" height="600" alt="A dad and his daughter laugh at a farmers market stand." loading="lazy"><div class="sh"><span class="eb">Fall &middot; Challenges 10 to 13</span><h3>Give to other people.</h3><p>The year ends with a tradition your family keeps.</p></div><ol class="cal"><li><span class="dt"><b>10</b>Sep 18</span><div><h4>Feed the Family</h4><p>Every day you make part of a meal with them, and they do the real work.</p></div></li><li><span class="dt"><b>11</b>Oct 16</span><div><h4>Lend a Hand</h4><p>Every day you and the kids do one thing to help someone outside your house.</p></div></li><li><span class="dt"><b>12</b>Nov 13</span><div><h4>Say Thanks</h4><p>Every day you and the kids thank one person, out loud or with a note.</p></div></li><li><span class="dt"><b>13</b>Dec 11</span><div><h4>Start a Tradition</h4><p>Every day you do one small Christmas thing with them that you&rsquo;ll do again next year.</p></div></li></ol></div></div>
+<div class="seasons"><div class="season"><img src="/images/summit/s-winter.webp" width="800" height="600" alt="A dad takes a selfie with his daughter and son beside their snowman." loading="lazy"><div class="sh"><span class="eb">Winter &middot; Challenges 1 to 3</span><h3>Show up at home.</h3><p>The first challenge is the easiest of the&nbsp;year.</p></div><ol class="cal"><li><span class="dt"><b>1</b>Jan 9</span><div><h4>Ten Minutes Each</h4><p>Every day you spend ten minutes alone with each kid, and they pick what you do.</p></div></li><li><span class="dt"><b>2</b>Feb 6</span><div><h4>Phone Down</h4><p>From dinner to bedtime your phone stays in a drawer.</p></div></li><li><span class="dt"><b>3</b>Mar 6</span><div><h4>Teach Them Tools</h4><p>Every day you hand them one real tool, show them how it works, and they use it.</p></div></li></ol></div><div class="season"><img src="/images/summit/s-spring.webp" width="800" height="600" alt="A dad and his son plant seeds in the garden." loading="lazy"><div class="sh"><span class="eb">Spring &middot; Challenges 4 to 6</span><h3>Get outside and work.</h3><p>Your build starts on Memorial Day&nbsp;weekend.</p></div><ol class="cal"><li><span class="dt"><b>4</b>Apr 3</span><div><h4>Outside Before Dinner</h4><p>Every day you get them outside for twenty minutes before dinner, rain or sun.</p></div></li><li><span class="dt"><b>5</b>May 1</span><div><h4>Move Together</h4><p>Every day you and the kids do one hard physical thing together.</p></div></li><li><span class="dt"><b>6</b>May 29</span><div><h4>Build One Thing</h4><p>You build one thing with them, a little every day, until it&rsquo;s done.</p></div></li></ol></div><div class="season"><img src="/images/summit/s-summer.webp" width="800" height="600" alt="A dad and his son stand by their tent at sunset." loading="lazy"><div class="sh"><span class="eb">Summer &middot; Challenges 7 to 9</span><h3>Slow down and talk.</h3><p>You end the warmest nights of the year&nbsp;outside.</p></div><ol class="cal"><li><span class="dt"><b>7</b>Jun 26</span><div><h4>Call the Guys</h4><p>Every day you and the kids pick one man who matters to you and call him.</p></div></li><li><span class="dt"><b>8</b>Jul 24</span><div><h4>Fire and Stars</h4><p>Every day ends outside with them, at sunset, around a fire or under the stars.</p></div></li><li><span class="dt"><b>9</b>Aug 21</span><div><h4>Walk and Talk</h4><p>Every day you take one of your kids on a walk, ask one question and listen.</p></div></li></ol></div><div class="season"><img src="/images/summit/s-fall.webp" width="800" height="600" alt="A dad and his daughter laugh at a farmers market stand." loading="lazy"><div class="sh"><span class="eb">Fall &middot; Challenges 10 to 13</span><h3>Give to other people.</h3><p>The year ends with a tradition your family&nbsp;keeps.</p></div><ol class="cal"><li><span class="dt"><b>10</b>Sep 18</span><div><h4>Feed the Family</h4><p>Every day you make part of a meal with them, and they do the real work.</p></div></li><li><span class="dt"><b>11</b>Oct 16</span><div><h4>Lend a Hand</h4><p>Every day you and the kids do one thing to help someone outside your house.</p></div></li><li><span class="dt"><b>12</b>Nov 13</span><div><h4>Say Thanks</h4><p>Every day you and the kids thank one person, out loud or with a note.</p></div></li><li><span class="dt"><b>13</b>Dec 11</span><div><h4>Start a Tradition</h4><p>Every day you do one small Christmas thing with them that you&rsquo;ll do again next year.</p></div></li></ol></div></div>
 <p class="under">Every challenge starts on a Saturday and runs 12 days. Then you get 16 days off. Sign ups close the Thursday before each&nbsp;start.</p>
 <p class="under">This list will change as we go. Some challenges will be for you, and some will be with your&nbsp;guys.</p>
 </div></section>
@@ -359,7 +360,7 @@ em{font-style:italic;color:#FFB413}
 <div class="price2"><b>$47</b><span class="per">every four weeks</span></div>
 <button class="yes alt" type="button" data-offer="monthly">Yes, one challenge at a time</button>
 <p class="fine ymsg" role="status" hidden></p>
-<p class="fine">One click charges the card you just&nbsp;used.<br><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.<br><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks. Cancel any time at&nbsp;doty.media/manage.</p>
+<p class="fine"><span>One click charges the card you just&nbsp;used.</span><span><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.</span><span><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks.</span><span>Cancel any time at&nbsp;doty.media/manage.</span></p>
 <a class="no" id="no" href="/start?p=all">No thanks, take me to my&nbsp;order</a>
 <p class="fine">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re&nbsp;happy.</p>
 </div>
@@ -392,6 +393,8 @@ all.forEach(function(y){var offer=y.getAttribute('data-offer'); y.addEventListen
      if(x.ok&&x.j.ok){cap('summit added',{offer:offer});done(offer);return;}
      /* He already took DOTY Summit on this order (a yes, then Back, then the other button). Nothing is charged, and he goes on to his order. */
      if(x.j&&x.j.error==='already'&&O[x.j.has]){cap('summit already has',{offer:offer,has:x.j.has});done(x.j.has);return;}
+     /* Another yes on this order is still on its way. Nothing is charged here, and a second tap sorts it out. */
+     if(x.j&&x.j.error==='busy'){cap('summit charge failed',{offer:offer,error:'busy'}); open(); say(y,'That didn\u2019t go through. Your order is safe. Tap the button again, or r'+O[offer].help); return;}
      failed(offer,x); open();
      /* No saved card or a decline: say so plainly and let him go on to his order. */
      say(y,'That didn\u2019t go through, and we didn\u2019t charge you. Your order is safe. R'+O[offer].help);

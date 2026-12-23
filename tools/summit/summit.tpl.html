@@ -41,6 +41,7 @@ em{font-style:italic;color:#FFB413}
 .fine.ymsg{color:#F5F6E1;font-weight:600}
 .ymsg[hidden]{display:none}
 .fine b{color:#F5F6E1;font-weight:600}
+.fine>span{display:block}
 .sub{font-family:'Libre Baskerville',Georgia,serif;font-size:18px;line-height:1.55;margin:0 0 20px;max-width:560px;text-wrap:pretty}
 .sub b{font-style:italic}
 .sub strong{font-weight:700}
@@ -57,7 +58,7 @@ em{font-style:italic;color:#FFB413}
 .hero .yes{letter-spacing:.1em}
 .yes[disabled]{opacity:.6;cursor:wait}
 .yes:focus-visible,.no:focus-visible{outline:3px solid #FFB413;outline-offset:3px}
-.fine{font-size:15px;line-height:1.5;color:rgba(245,246,225,.72);margin:12px 0 0;max-width:520px}
+.fine{font-size:15px;line-height:1.5;color:rgba(245,246,225,.72);margin:12px 0 0;max-width:520px;text-wrap:balance}
 .opts{max-width:520px}
 .opt+.opt{margin-top:14px}
 .price .per,.price2 .per{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#BFF3D3;white-space:nowrap}
@@ -145,7 +146,7 @@ em{font-style:italic;color:#FFB413}
 .lb-you .lb-rounds i{border-color:#022822}
 .lb-you .lb-rounds .on{background:#022822}
 /* squad */
-.squad{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:center;max-width:980px;margin:0 auto}
+.squad{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:start;max-width:980px;margin:0 auto}
 .squad .ph{display:flex;flex-direction:column;gap:18px;align-items:center}
 .squad .ph .lb{max-width:360px}
 .squad h2{font-size:clamp(28px,3.4vw,44px);line-height:1.15;margin:12px 0 20px}
@@ -214,7 +215,7 @@ em{font-style:italic;color:#FFB413}
  .hero-v{height:44vw}
  /* A taller phone gets a taller photo, up to 52vw, and the $47 button still ends above the first scroll (everything under the photo is at most 492px tall). */
  .hero-v{height:clamp(44vw,calc(100svh - 504px),52vw)}
- .hero-v img{object-position:50% 41.5%;-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 90%,transparent 100%)}
+ .hero-v img{object-position:50% 41.5%;-webkit-mask-image:linear-gradient(180deg,#000 97%,transparent 100%);mask-image:linear-gradient(180deg,#000 97%,transparent 100%)}
  .okbar{padding:7px 12px}
  .hero h1{margin:6px 0 10px}
  .sub{font-size:16px;line-height:1.45;margin-bottom:8px}
@@ -228,7 +229,7 @@ em{font-style:italic;color:#FFB413}
  .hero .price2 b{font-size:26px}
 }
 /* 360 wide phones (many Galaxy phones show about 360 by 640): a few pixels tighter so the whole Yes button shows before the first scroll. */
-@media (max-width:370px){.hero h1{margin:4px 0 8px}.sub{margin-bottom:7px}.hero .yes{padding:14px 10px}.hero .yes.alt{padding:10px 10px}}
+@media (max-width:370px){.hero h1{margin:4px 0 8px}.sub{line-height:1.4;margin-bottom:7px}.hero .yes{padding:14px 10px}.hero .yes.alt{padding:10px 10px}}
 /* The line about 2027 sits on one line where the phone is wide enough for it at 15px. */
 @container (min-width:330px) and (max-width:480px){.sub .asp{white-space:nowrap;font-size:min(16px,4.5cqw)}}
 @container (max-width:329.98px){.sub .asp{display:inline}}
@@ -273,7 +274,7 @@ em{font-style:italic;color:#FFB413}
 <button class="yes alt" type="button" data-offer="monthly">Yes, one challenge at a time</button></div>
 </div>
 <p class="fine ymsg" role="status" hidden></p>
-<p class="fine">One click charges the card you just&nbsp;used.<br><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.<br><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks. Cancel any time at&nbsp;doty.media/manage.</p>
+<p class="fine"><span>One click charges the card you just&nbsp;used.</span><span><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.</span><span><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks.</span><span>Cancel any time at&nbsp;doty.media/manage.</span></p>
 <p class="why">At $47 every four weeks, the year is $611. Founding members pay $197 once. This page is the only place we offer&nbsp;it.</p>
 </div>
 </div>
@@ -359,7 +360,7 @@ em{font-style:italic;color:#FFB413}
 <div class="price2"><b>$47</b><span class="per">every four weeks</span></div>
 <button class="yes alt" type="button" data-offer="monthly">Yes, one challenge at a time</button>
 <p class="fine ymsg" role="status" hidden></p>
-<p class="fine">One click charges the card you just&nbsp;used.<br><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.<br><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks. Cancel any time at&nbsp;doty.media/manage.</p>
+<p class="fine"><span>One click charges the card you just&nbsp;used.</span><span><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.</span><span><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks.</span><span>Cancel any time at&nbsp;doty.media/manage.</span></p>
 <a class="no" id="no" href="/start?p=all">No thanks, take me to my&nbsp;order</a>
 <p class="fine">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re&nbsp;happy.</p>
 </div>
@@ -392,6 +393,8 @@ all.forEach(function(y){var offer=y.getAttribute('data-offer'); y.addEventListen
      if(x.ok&&x.j.ok){cap('summit added',{offer:offer});done(offer);return;}
      /* He already took DOTY Summit on this order (a yes, then Back, then the other button). Nothing is charged, and he goes on to his order. */
      if(x.j&&x.j.error==='already'&&O[x.j.has]){cap('summit already has',{offer:offer,has:x.j.has});done(x.j.has);return;}
+     /* Another yes on this order is still on its way. Nothing is charged here, and a second tap sorts it out. */
+     if(x.j&&x.j.error==='busy'){cap('summit charge failed',{offer:offer,error:'busy'}); open(); say(y,'That didn\u2019t go through. Your order is safe. Tap the button again, or r'+O[offer].help); return;}
      failed(offer,x); open();
      /* No saved card or a decline: say so plainly and let him go on to his order. */
      say(y,'That didn\u2019t go through, and we didn\u2019t charge you. Your order is safe. R'+O[offer].help);

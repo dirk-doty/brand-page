@@ -90,7 +90,12 @@ export default async function handler(req, res) {
       // Someone holds this pick. Read who: the same offer from another tab may go on, the other offer may not.
       const held = await stripe(`/payment_intents/${pi.id}`, key);
       const who = held.ok && held.j && held.j.metadata ? held.j.metadata['summit_pick_' + tries] : null;
-      if (who !== which) return res.status(409).json(SUMMIT_OTHER[who] ? { error: 'already', has: who } : { error: 'busy' });
+      if (who !== which) {
+        // He has the other one only once its charge went through (sold_). Until then that yes is still on its way, or it never finished:
+        // nothing is his yet, so his page is never told that it is.
+        const has = SUMMIT_OTHER[who] && held.j.metadata['sold_' + who] ? who : null;
+        return res.status(409).json(has ? { error: 'already', has } : { error: 'busy' });
+      }
     }
   }
   const reopen = async () => { if (other && !notesDown) await note(key, pi.id, 'summit_open_' + tries, '1'); };
