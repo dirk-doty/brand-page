@@ -108,10 +108,33 @@ em{font-style:italic;color:#FFB413}
 .quotes li{padding:16px 0;border-top:1px solid rgba(2,40,34,.14)}
 .quotes q{display:block;font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-size:clamp(20px,2vw,24px);line-height:1.4;quotes:'\201C' '\201D'}
 .quotes span{display:block;font-family:'DM Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#006C4C;margin-top:6px}
+/* the boards (drawn by the chief of staff desk, 22 Dec 2026: summit-board/board.html). Made up dads, so the word Example stays on each. */
+.lb{margin:0;background:#022822;color:#F5F6E1;border:1px solid rgba(245,246,225,.28);font-family:Inter,sans-serif;text-align:left;width:100%;min-width:248px;box-sizing:border-box}
+.lb *{box-sizing:border-box}
+.lb-top{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px 10px}
+.lb-title{font-family:"Libre Baskerville",serif;font-weight:700;font-size:18px;line-height:1.2}
+.lb-label{font-family:"DM Mono",monospace;font-weight:500;font-size:12px;line-height:1.3;letter-spacing:.05em;text-transform:uppercase;color:#FFB413;white-space:nowrap}
+.lb-rows{list-style:none;margin:0;padding:0}
+.lb-row{display:flex;align-items:center;gap:8px;padding:10px 14px;margin:0;border-top:1px solid rgba(245,246,225,.16)}
+.lb-place{flex:0 0 24px;font-family:"DM Mono",monospace;font-weight:500;font-size:17px;color:#FFB413}
+.lb-who{flex:1 1 0;min-width:0;display:block}
+.lb-who b{display:block;font-weight:600;font-size:16px;line-height:21px}
+.lb-names{display:block;margin-top:3px;font-size:15px;line-height:20px;color:rgba(245,246,225,.82)}
+.lb-rounds{display:flex;gap:3px;margin-top:6px;max-width:177px}
+.lb-rounds i{flex:1 1 0;max-width:11px;aspect-ratio:1;border:1px solid #F5F6E1}
+.lb-rounds .on{background:#F5F6E1}
+.lb-rounds .ahead{opacity:.35}
+.lb-score{font-family:"Libre Baskerville",serif;font-weight:700;font-size:20px;line-height:1.2}
+.lb-you{background:#FFB413;color:#022822;border-top-color:#FFB413}
+.lb-you+.lb-row{border-top-color:transparent}
+.lb-you .lb-place{color:#022822}
+.lb-you .lb-names{color:#022822}
+.lb-you .lb-rounds i{border-color:#022822}
+.lb-you .lb-rounds .on{background:#022822}
 /* squad */
 .squad{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:center;max-width:980px;margin:0 auto}
-.squad .ph{display:flex;justify-content:center}
-.squad .ph img{width:min(300px,70vw);filter:drop-shadow(0 22px 40px rgba(0,0,0,.45))}
+.squad .ph{display:flex;flex-direction:column;gap:18px;align-items:center}
+.squad .ph .lb{max-width:360px}
 .squad h2{font-size:clamp(28px,3.4vw,44px);line-height:1.15;margin:12px 0 20px}
 .squad p{font-size:17px;line-height:1.6;margin:0 0 16px;color:rgba(245,246,225,.9)}
 .squad p.big{font-family:'Libre Baskerville',Georgia,serif;font-size:21px;line-height:1.5;color:#F5F6E1}
@@ -132,7 +155,7 @@ em{font-style:italic;color:#FFB413}
 @container (max-width:312px){.facts li{padding:0 9px}.facts span{font-size:10px;letter-spacing:.06em}}
 @media (min-width:1180px){
  /* The real challenge screen stands on the seam between the words and the photo, clear of the dad and the kids. */
- .hero{--ph:clamp(160px,14.5vw,220px)}
+ .hero{--ph:clamp(248px,21vw,290px)}
  .hero-p{display:block;position:absolute;z-index:2;left:calc(100% - var(--pv) - var(--ph)*.3);bottom:36px;width:var(--ph);margin:0;filter:drop-shadow(0 18px 28px rgba(0,0,0,.5))}
  .hero-p img{width:100%;height:auto;display:block}
 }
@@ -151,6 +174,9 @@ em{font-style:italic;color:#FFB413}
  .sub{font-size:17px;margin-bottom:16px;text-wrap:wrap}
  .facts{margin-bottom:16px}
  .hero .why{order:9;margin:14px 0 0}
+ .hero-p{display:block;padding:0 var(--pad) 36px}
+ .hero-p .lb{max-width:420px}
+ .hero-t{padding-bottom:26px}
 }
 @media (max-width:900px){
  .twice,.seasons,.rem,.squad{grid-template-columns:minmax(0,1fr)}
@@ -193,8 +219,8 @@ em{font-style:italic;color:#FFB413}
 <div class="logo"><img src="/images/logo-canvas.svg" alt="Dad of the Year"></div>
 <div class="hero-c">
 <div class="eb">You just planned 52&nbsp;Saturdays</div>
-<h1><span class="nw">Now take on</span> <span class="nw">13 Dad Challenges</span> <span class="nw">with a squad of <em>dads</em></span></h1>
-<p class="sub">With <b>DOTY Summit</b>, you get <strong>one small thing to do every&nbsp;day</strong> of a challenge, most with your&nbsp;kids. <strong>Your squad sees if you did&nbsp;it.</strong></p>
+<h1><span class="nw">Now go for</span> <span class="nw"><em>Dad of the Year</em></span></h1>
+<p class="sub"><b>DOTY Summit</b> is 13 Dad Challenges a year, most with your&nbsp;kids. <strong>We plan every day for&nbsp;you.</strong> <strong>You score points for every day you&nbsp;finish.</strong></p>
 <ul class="facts"><li><b>13</b><span>challenges</span></li><li><b>12</b><span>days each</span></li><li><b>Jan&nbsp;9</b><span>start date</span></li></ul>
 <div class="price"><s>$611</s><b>$197</b></div>
 <p class="why">At $47 every four weeks, the year is $611. Founding members pay $197 once. This page is the only place we offer&nbsp;it.</p>
@@ -203,7 +229,7 @@ em{font-style:italic;color:#FFB413}
 </div>
 </div>
 <figure class="hero-v"><img src="/images/summit/hero-door.webp" width="960" height="1200" alt="A dad walks in the front door and his daughter and son run to him." fetchpriority="high"></figure>
-<figure class="hero-p"><img src="/images/summit/c2.webp" width="540" height="1114" alt="Day 4 of a Dad Challenge in the Dad of the Year app, with three of five dads in the squad done."></figure>
+<div class="hero-p"><figure class="lb" role="group" aria-label="An example of the dads&rsquo; board after 5 of 13 challenges. You are 2nd with 670 points."><figcaption class="lb-top"><span class="lb-title">Dads</span><span class="lb-label">Example · after 5 challenges</span></figcaption><ol class="lb-rows"><li class="lb-row"><span class="lb-place">1</span><span class="lb-who"><b>Ben R.</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">710</span></li><li class="lb-row lb-you"><span class="lb-place">2</span><span class="lb-who"><b>You</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">670</span></li><li class="lb-row"><span class="lb-place">3</span><span class="lb-who"><b>Ray C.</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">630</span></li><li class="lb-row"><span class="lb-place">4</span><span class="lb-who"><b>Kyle V.</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">620</span></li><li class="lb-row"><span class="lb-place">5</span><span class="lb-who"><b>Tom B.</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="off"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">610</span></li></ol></figure></div>
 </header>
 
 <section class="lt sec days"><div class="wrap">
@@ -213,24 +239,24 @@ em{font-style:italic;color:#FFB413}
 <li><span class="dn">Day 2 &middot; Sun, Jan 10</span><b>Say what you see</b><p>Put your phone in another room. Say out loud what they&rsquo;re doing as they do it. Hold your&nbsp;questions.</p></li>
 <li><span class="dn">Day 3 &middot; Mon, Jan 11</span><b>Copy what they do</b><p>Do what they do and play by their rules. They&rsquo;re the boss for ten&nbsp;minutes.</p></li>
 </ol>
-<p class="under2">Each day takes about ten minutes a kid. You mark it done, and your squad sees&nbsp;it.</p>
+<p class="under2">Each day takes about ten minutes a kid. You mark it done, and your points go on the&nbsp;board.</p>
 </div></section>
 
 <section class="lt sec twsec"><div class="wrap">
 <div class="head"><div class="eb">6:50pm</div><h2><span class="nw">The same Monday night</span> <span class="nw">at your house, <em>twice</em></span></h2></div>
 <div class="twice">
-<div class="card off"><div class="lab">Without a squad</div>
+<div class="card off"><div class="lab">Without DOTY Summit</div>
 <ol class="tl">
 <li><span class="tm">6:10pm</span>Your kids: &ldquo;Dad, will you play with us?&rdquo; You: &ldquo;After dinner, bud.&rdquo;</li>
 <li><span class="tm">6:50pm</span>You&rsquo;re doing the dishes. Your phone is on the counter, and you pick it up.</li>
 <li><span class="tm">7:15pm</span>Your kids: &ldquo;Dad, you said after dinner.&rdquo; You: &ldquo;Five more minutes.&rdquo;</li>
 <li><span class="tm">8:30pm</span>They&rsquo;re asleep. You tell yourself you&rsquo;ll play tomorrow.</li>
 </ol></div>
-<div class="card on"><div class="lab">With your squad</div><div class="lab2">Day 3 of Ten Minutes Each</div>
+<div class="card on"><div class="lab">With DOTY Summit</div><div class="lab2">Day 3 of Ten Minutes Each</div>
 <ol class="tl">
 <li><span class="tm">4:30pm</span>Day 3 shows up on your phone. It&rsquo;s ten minutes alone with each kid, and they pick what you do.</li>
 <li><span class="tm">6:30pm</span>It&rsquo;s your daughter&rsquo;s ten minutes. She picks the floor is lava. Your foot touches the rug and she yells, &ldquo;You&rsquo;re OUT!&rdquo;</li>
-<li><span class="tm">6:50pm</span>You mark it done. Other dads in your squad finished&nbsp;too.<span class="msg"><b>Goose</b>Day 3 done. My boy picked hide and seek. Took me ten minutes to find him.</span></li>
+<li><span class="tm">6:50pm</span>You mark it done and your points go up. Your buddy Goose finished&nbsp;too.<span class="msg"><b>Goose</b>Day 3 done. My boy picked hide and seek. Took me ten minutes to find him.</span></li>
 <li><span class="tm">8:30pm</span>Your kids: &ldquo;Do we get our ten minutes tomorrow?&rdquo; You: &ldquo;You bet.&rdquo;</li>
 </ol></div>
 </div>
@@ -247,10 +273,10 @@ em{font-style:italic;color:#FFB413}
 <div>
 <div class="head"><div class="eb">Years from now</div><h2><span class="nw">If you show up,</span> <span class="nw">this is what</span> <span class="nw">they&rsquo;ll <em>remember</em></span></h2></div>
 <ul class="quotes">
-<li><q>I got Dad all to myself, and I got to pick what we did.</q><span>Ten Minutes Each</span></li>
-<li><q>My dad taught me how to check the tires.</q><span>Teach Them Tools</span></li>
+<li><q>I got Dad all to myself, and I got to pick what we&nbsp;did.</q><span>Ten Minutes Each</span></li>
+<li><q>My dad taught me how to check the&nbsp;tires.</q><span>Teach Them Tools</span></li>
 <li><q>We built that.</q><span>Build One Thing</span></li>
-<li><q>He walked me around the block and asked me stuff.</q><span>Walk and Talk</span></li>
+<li><q>He walked me around the block and asked me&nbsp;stuff.</q><span>Walk and Talk</span></li>
 </ul>
 </div>
 </div></section>
@@ -258,18 +284,20 @@ em{font-style:italic;color:#FFB413}
 <section class="sec"><div class="wrap squad">
 <div>
 <div class="eb">What keeps you accountable</div>
-<h2><span class="nw">Your squad sees</span> <span class="nw">if you did it <em>today</em></span></h2>
+<h2><span class="nw">Where do you</span> <span class="nw"><em>stack up?</em></span></h2>
 <p class="big">When you do it alone, nobody knows if you skip&nbsp;Tuesday.</p>
-<p>Your squad is every dad who joined Summit too, and you all do the same challenge on the same days. You mark each day done when you finish, and your squad sees it. You see who else finished, and you can trade a&nbsp;line.</p>
-<p>Have buddies you&rsquo;d pick? Once they join, reply to your welcome email and we&rsquo;ll put you&nbsp;together.</p>
+<p>Every Summit dad does the same challenge on the same days. You score points for every day you finish, and the board shows where every dad stands. Finish 10 of the 12 days and you earn that challenge&rsquo;s mark. Finish all 12 and you score&nbsp;more.</p>
+<p>Want your buddies on your team? Once they join, reply to your welcome email and we&rsquo;ll put you together. Your team gets its own spot on the team&nbsp;board.</p>
+<p>The board runs all year. Every dad who finishes his challenges earns the title Dad&nbsp;of&nbsp;the&nbsp;Year.</p>
 <p>We start Challenge 1 on Saturday, January&nbsp;9.</p>
 </div>
-<div class="ph"><img src="/images/summit/c2.webp" width="540" height="1114" alt="A challenge day in the Dad of the Year app: day 4 of 12, and three of five dads in the squad are done." loading="lazy"></div>
+<div class="ph"><figure class="lb" role="group" aria-label="An example of the dads&rsquo; board after 5 of 13 challenges. You are 2nd with 670 points."><figcaption class="lb-top"><span class="lb-title">Dads</span><span class="lb-label">Example · after 5 challenges</span></figcaption><ol class="lb-rows"><li class="lb-row"><span class="lb-place">1</span><span class="lb-who"><b>Ben R.</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">710</span></li><li class="lb-row lb-you"><span class="lb-place">2</span><span class="lb-who"><b>You</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">670</span></li><li class="lb-row"><span class="lb-place">3</span><span class="lb-who"><b>Ray C.</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">630</span></li><li class="lb-row"><span class="lb-place">4</span><span class="lb-who"><b>Kyle V.</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">620</span></li><li class="lb-row"><span class="lb-place">5</span><span class="lb-who"><b>Tom B.</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="off"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">610</span></li></ol></figure><figure class="lb" role="group" aria-label="An example of the teams&rsquo; board after 5 of 13 challenges. Saturday Dads, your team, is 2nd with 616 points."><figcaption class="lb-top"><span class="lb-title">Teams</span><span class="lb-label">Example · after 5 challenges</span></figcaption><ol class="lb-rows"><li class="lb-row"><span class="lb-place">1</span><span class="lb-who"><b>Dawn Patrol</b><span class="lb-names">Ben&nbsp;R., Carlos&nbsp;M.,&nbsp;Nate&nbsp;G.</span></span><span class="lb-score">617</span></li><li class="lb-row lb-you"><span class="lb-place">2</span><span class="lb-who"><b>Saturday Dads</b><span class="lb-names">You, Tom&nbsp;B., Ray&nbsp;C., Chris&nbsp;D.,&nbsp;Luis&nbsp;G.</span></span><span class="lb-score">616</span></li><li class="lb-row"><span class="lb-place">3</span><span class="lb-who"><b>Trail Crew</b><span class="lb-names">Dave&nbsp;K., Sam&nbsp;P., Will&nbsp;T.,&nbsp;Josh&nbsp;F.</span></span><span class="lb-score">550</span></li><li class="lb-row"><span class="lb-place">4</span><span class="lb-who"><b>The Grill Club</b><span class="lb-names">Andre&nbsp;W.,&nbsp;Luke&nbsp;H.</span></span><span class="lb-score">545</span></li></ol></figure></div>
 </div></section>
 
 <section class="lt sec"><div class="wrap buy">
 <div class="head"><div class="eb">Founding member</div><h2><span class="nw">Your kids are watching.</span> <span class="nw"><em>Be the one</em></span> <span class="nw"><em>they count on.</em></span></h2></div>
 <ul class="gets">
+<li><b>The title Dad of the Year.</b>Finish your challenges and you earn&nbsp;it.</li>
 <li><b>A year of showing up for your kids.</b>You get all 13 Dad Challenges of 2027, 12 days each, with every day planned for you.</li>
 <li><b>Dads who hold you to it.</b>You take every challenge with the other Summit dads, and you all see who finished each&nbsp;day.</li>
 <li><b>A new start every four weeks.</b>If you have a bad January, you start again on February&nbsp;6.</li>
@@ -277,7 +305,7 @@ em{font-style:italic;color:#FFB413}
 <li><b>You never have to remember a start date.</b>One file puts all 13 starts on your phone calendar, with a reminder the night before.</li>
 </ul>
 <div class="box">
-<p class="stake">Without other dads in it with you, you&rsquo;ll probably be back to the old routine by February.</p>
+<p class="stake">Without other dads in it with you, you&rsquo;ll probably be back to the old routine by&nbsp;February.</p>
 <div class="price"><s>$611</s><b>$197</b></div>
 <button class="yes" id="yes" type="button">Yes, make me a founding member</button>
 <p class="fine" id="msg">One click charges the card you just used $197, one time. It doesn&rsquo;t&nbsp;renew.</p>

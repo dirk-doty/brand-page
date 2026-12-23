@@ -35,7 +35,7 @@ ev=[]
 for i,(d,n,t) in enumerate(CH):
     s=D(d); end=s+datetime.timedelta(days=12); close=s-datetime.timedelta(days=2)
     tt=t.replace(",","\\,").replace(";","\\;")
-    desc=f"{tt} 12 days\\, one small thing a day\\, and your squad of dads does it too. Sign ups close {close.strftime('%a %b')} {close.day}."
+    desc=f"{tt} 12 days\\, one small thing a day\\, and other dads do it too. Sign ups close {close.strftime('%a %b')} {close.day}."
     ev.append("\r\n".join(["BEGIN:VEVENT",f"UID:doty-summit-2027-{i+1:02d}@doty.media","DTSTAMP:20261217T000000Z",
       f"DTSTART;VALUE=DATE:{s:%Y%m%d}",f"DTEND;VALUE=DATE:{end:%Y%m%d}",f"SUMMARY:Dad Challenge {i+1}: 12 Days\\, {n}",
       f"DESCRIPTION:{desc}","TRANSP:TRANSPARENT","BEGIN:VALARM","ACTION:DISPLAY",f"DESCRIPTION:Tomorrow: 12 Days\\, {n}","TRIGGER:-PT6H","END:VALARM","END:VEVENT"]))
