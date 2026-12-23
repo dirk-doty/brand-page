@@ -390,7 +390,11 @@ html.paying{overflow:hidden}
 .pay-pr span{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#BFF3D3;white-space:nowrap}
 .pay .fine{max-width:none;margin:12px 0 0;padding:0 20px;text-wrap:pretty}
 .pay .fine>span{display:inline}
-.paybox{background:#fff;min-height:360px;margin-top:18px;padding:6px 0}
+.paybox{background:#fff;min-height:360px;margin-top:18px;padding:6px 0;position:relative;overflow:hidden}
+#payform:empty::before{content:"";position:absolute;top:0;left:0;height:4px;width:34%;background:#006C4C;animation:payload 1.2s ease-in-out infinite}
+@keyframes payload{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@media (prefers-reduced-motion:reduce){#payform:empty::before{animation:none;width:100%;opacity:.45}}
+.ymsg a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .pay-stand{font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;color:#52605b;text-align:center;margin:0;padding:150px 28px}
 .pay-pv{font-family:'DM Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-align:center;color:#022822;background:#FFB413;padding:10px 12px;margin:0 0 14px}
 @media (min-width:520px){.pay-in{padding-top:36px}.paybox{border:2px solid #FFB413}.pay-top,.pay-pick,.pay .fine{padding-left:0;padding-right:0}}
@@ -574,9 +578,20 @@ if(PREVIEW){var pv=d.createElement('p');pv.className='pay-pv';pv.textContent='Pr
 var all=d.querySelectorAll('.yes[data-offer]'), pay=d.getElementById('pay');
 var co=null, stripeObj=null, turn=0, pushed=false, from=null;
 /* A note goes right under the buttons he tapped, top or bottom. */
-function say(y,text){var box=y.closest('.hero-c,.box'), m=box&&box.querySelector('.ymsg'); if(!m)return; m.textContent=text; m.hidden=false; m.scrollIntoView({block:'center'});}
+var MAIL='howdy@doty.media';
+function say(y,parts){var box=y.closest('.hero-c,.box'), m=box&&box.querySelector('.ymsg'); if(!m)return; m.textContent='';
+  parts.forEach(function(t){if(t===MAIL){var a=d.createElement('a');a.href='mailto:'+MAIL;a.textContent=MAIL;m.appendChild(a);}else m.appendChild(d.createTextNode(t));});
+  m.hidden=false; m.scrollIntoView({block:'center'});}
 function quiet(){d.querySelectorAll('.ymsg').forEach(function(m){m.hidden=true;});}
-function loadStripe(){return new Promise(function(ok,no){if(window.Stripe)return ok();var s=d.createElement('script');s.src='https://js.stripe.com/v3/';s.onload=ok;s.onerror=no;d.head.appendChild(s);});}
+/* Stripe's script is asked for once, and every tap waits on that one request: a browser holds a second request for the same address behind the
+   first (seen in Chromium, 23 Dec 2026), so asking twice gains nothing. If the browser gives up on it, the next tap asks again. */
+var sLoad=null;
+function loadStripe(){
+  if(window.Stripe)return Promise.resolve();
+  if(sLoad)return sLoad;
+  sLoad=new Promise(function(ok,no){var s=d.createElement('script');s.src='https://js.stripe.com/v3/';s.onload=function(){ok();};s.onerror=function(){sLoad=null;try{s.remove();}catch(e){}no(new Error('stripe'));};d.head.appendChild(s);});
+  return sLoad;
+}
 function hide(){
   turn++;
   if(co){try{co.destroy();}catch(e){}co=null;}
@@ -606,7 +621,8 @@ function show(y){
   try{d.getElementById('payx').focus({preventScroll:true});}catch(e){}
   cap('summit form opened',{offer:offer});
   /* Stripe doesn't tell the page when our server couldn't open the order: it fills the box with "Something went wrong" (found on the sales page,
-     22 Dec 2026). So the page watches too. When our server or Stripe can't start a form in 10 seconds, the sheet closes and he gets a plain note. */
+     22 Dec 2026). So the page watches too. When our server or Stripe can't start a form in 10 seconds, the sheet closes and he gets a plain note.
+     The 10 seconds count from his tap, so a Stripe script that never arrives (a weak signal) can't leave him on an empty sheet. */
   var failed=false;
   function noForm(){
     clearTimeout(late); if(mine!==turn||failed)return; failed=true;
@@ -614,23 +630,28 @@ function show(y){
     if(PREVIEW){if(co){try{co.destroy();}catch(e){}co=null;}var st=d.createElement('p');st.className='pay-stand';st.textContent='Stripe\u2019s order form opens here on the live page. A preview can\u2019t open it.';var pf=d.getElementById('payform');pf.textContent='';pf.appendChild(st);return;}
     cap('summit form failed',{offer:offer});
     shut();
-    setTimeout(function(){say(y,'The order form didn\u2019t open, and we didn\u2019t charge you. Tap the button again, or email howdy@doty.media and we\u2019ll make you a founding member.');},60);
+    setTimeout(function(){say(y,['The order form didn\u2019t open, and we didn\u2019t charge you. Tap the button again, or email ',MAIL,' and we\u2019ll make you a founding member.']);},60);
   }
+  late=setTimeout(noForm,10000);
   loadStripe().then(function(){
+    if(mine!==turn)return null; /* the script came after the sheet closed: no order is opened for a sheet nobody is looking at */
     stripeObj=stripeObj||window.Stripe(PK);
-    late=setTimeout(noForm,10000);
     order=fetch('/api/summit-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({offer:offer})})
       .then(function(r){if(!r.ok)throw new Error('checkout');return r.json();})
       .then(function(j){if(!j||!j.clientSecret)throw new Error('checkout');return j.clientSecret;});
     order.catch(noForm); /* our own server said no: tell him now, without waiting on Stripe */
     return stripeObj.initEmbeddedCheckout({fetchClientSecret:function(){return order;}});
   }).then(function(c){
+    if(!c)return;
     if(mine!==turn){try{c.destroy();}catch(e){}return;} /* too late: the sheet is closed */
     co=c;c.mount('#payform');
     return order.then(function(){clearTimeout(late);});
   }).catch(noForm);
 }
 all.forEach(function(y){y.addEventListener('click',function(){if(pay.hidden)show(y);});});
+/* Stripe's script is fetched while he reads, so the form opens sooner after his tap. Not on his last screen, and not on a preview. */
+function early(){if(shown&&!H.classList.contains('done')&&!PREVIEW&&pay.hidden)loadStripe().catch(function(){});}
+if(d.readyState==='complete')setTimeout(early,1500);else window.addEventListener('load',function(){setTimeout(early,1500);});
 })();
 </script>
 </body>

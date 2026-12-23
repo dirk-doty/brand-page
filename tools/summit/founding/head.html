@@ -32,7 +32,11 @@ html.paying{overflow:hidden}
 .pay-pr span{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#BFF3D3;white-space:nowrap}
 .pay .fine{max-width:none;margin:12px 0 0;padding:0 20px;text-wrap:pretty}
 .pay .fine>span{display:inline}
-.paybox{background:#fff;min-height:360px;margin-top:18px;padding:6px 0}
+.paybox{background:#fff;min-height:360px;margin-top:18px;padding:6px 0;position:relative;overflow:hidden}
+#payform:empty::before{content:"";position:absolute;top:0;left:0;height:4px;width:34%;background:#006C4C;animation:payload 1.2s ease-in-out infinite}
+@keyframes payload{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@media (prefers-reduced-motion:reduce){#payform:empty::before{animation:none;width:100%;opacity:.45}}
+.ymsg a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .pay-stand{font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;color:#52605b;text-align:center;margin:0;padding:150px 28px}
 .pay-pv{font-family:'DM Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-align:center;color:#022822;background:#FFB413;padding:10px 12px;margin:0 0 14px}
 @media (min-width:520px){.pay-in{padding-top:36px}.paybox{border:2px solid #FFB413}.pay-top,.pay-pick,.pay .fine{padding-left:0;padding-right:0}}
