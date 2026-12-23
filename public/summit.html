@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
 <link rel="preload" as="image" href="/images/summit/hero-door.webp">
+<script>/* A phone's layout for its height (short, tall, or the band between) is chosen once, when the page loads, and again only when the width changes (a turned phone). Safari's bar shrinks as he scrolls and the window gets taller; the page must not move then (23 Dec 2026). The rules that read these classes are near the end of the style block. */
+(function(){var d=document.documentElement,w=-1,real=false;function pick(){var W=window.innerWidth;if(real&&W===w)return;w=W;real=window.innerHeight>=200;var m=function(q){return window.matchMedia(q).matches;};d.classList.toggle('h-tall',m('(min-height:660px)'));d.classList.toggle('h-short',m('(max-height:659px)'));d.classList.toggle('h-mid',m('(min-height:660px) and (max-height:699px)'));}pick();window.addEventListener('resize',pick);})();</script>
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -303,7 +305,8 @@ em{font-style:italic;color:#FFB413}
  .opts .opt .yes.alt{padding:11px 2px}
 }
 /* A phone with room to spare (660 tall and up) gets more air between the photo, the small line and the headline. Both Yes buttons still end on the first screen. */
-@media (max-width:480px) and (min-height:660px){.hero-c{margin-top:11px}.hero h1{margin-top:8px}}
+/* The three phone rules that depend on the height read a class the script in the head sets once at load (h-tall: 660 and up, h-short: 659 and under, h-mid: 660 to 699). :where() keeps each rule's weight what it was. */
+@media (max-width:480px){:where(.h-tall) .hero-c{margin-top:11px}:where(.h-tall) .hero h1{margin-top:8px}}
 @media (max-width:370px){
  .opts{gap:6px}
  .opts .opt{padding:9px 8px 8px}
@@ -333,14 +336,14 @@ em{font-style:italic;color:#FFB413}
 /* Short screens. The photo gives up height so both Yes buttons end on the first screen. As it gets shorter it also stands narrower so the dad and both kids still show. On a phone the narrow photo stands at the right, in line with the cards' right edge, and the logo keeps the left.
    Phones under 660 tall (an iPhone SE or 8 in Safari is about 375 by 553). */
 @supports (height:100svh){
-@media (min-width:341px) and (max-width:480px) and (max-height:659px){
- .hero-v{--bh:clamp(22vw,calc(100svh - 492px),41.4vw);height:var(--bh)}
- .hero-v img{width:min(80%,calc(var(--bh)*1.74));margin:0 var(--pad) 0 auto}
+@media (min-width:341px) and (max-width:480px){
+ :where(.h-short) .hero-v{--bh:clamp(22vw,calc(100svh - 492px),41.4vw);height:var(--bh)}
+ :where(.h-short) .hero-v img{width:min(80%,calc(var(--bh)*1.74));margin:0 var(--pad) 0 auto}
 }
 /* Reviewer round 2. Wide phones 660 to 699 tall (older Android, 412 wide and up): the same narrower photo, so the buttons stay on the first screen. */
-@media (min-width:412px) and (max-width:480px) and (min-height:660px) and (max-height:699px){
- .hero-v{--bh:clamp(30vw,calc(100svh - 514px),41.4vw);height:var(--bh)}
- .hero-v img{width:min(80%,calc(var(--bh)*1.74));margin:0 var(--pad) 0 auto}
+@media (min-width:412px) and (max-width:480px){
+ :where(.h-mid) .hero-v{--bh:clamp(30vw,calc(100svh - 514px),41.4vw);height:var(--bh)}
+ :where(.h-mid) .hero-v img{width:min(80%,calc(var(--bh)*1.74));margin:0 var(--pad) 0 auto}
 }
 /* 481 to 759 wide (a small tablet, a narrow window). On a tall screen the photo runs edge to edge, as before. On a short one its sides fade into the pine. */
 @media (min-width:481px) and (max-width:759px){
