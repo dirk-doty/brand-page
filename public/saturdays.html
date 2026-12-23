@@ -361,14 +361,16 @@ h2{font-size:clamp(24px,7vw,30px)}
   /* The email field test (Dirk, 21 Dec 2026: "I want to email any walkaways who enter their info. No checkbox."). Stripe throws away an email
      typed into its own form unless he presses Pay, so half the dads get our own field above the card form. When he fills it in, his email rides
      on the order, and if he walks away the recovery emails can reach him. EF_TEST false puts every dad back on today's page. */
-  var EF_TEST = true, ef = 'a', efMail = '', efSaved = '';
+  var EF_TEST = true, ef = 'a', efMail = '', efSaved = '', efSecret = '', efBid = '';
+  function efPrev(v) { try { if (v === undefined) return localStorage.getItem('doty_ef_open') || ''; localStorage.setItem('doty_ef_open', v); } catch (e) {} return ''; }
   var efBox = document.getElementById('ef'), efIn = document.getElementById('efin');
   (function () {
     var m = /[?&]ef=([ab])(&|$)/.exec(location.search), v = null;
     try { v = localStorage.getItem('doty_ef'); } catch (e) {}
     if (m) v = m[1]; else if (v !== 'a' && v !== 'b') v = Math.random() < 0.5 ? 'a' : 'b';
     try { localStorage.setItem('doty_ef', v); } catch (e) {}
-    ef = EF_TEST || m ? v : 'a'; window.DOTY_EF = ef; /* ph.js puts it on every PostHog event, and the order carries it in Stripe */
+    ef = EF_TEST || m ? v : 'a'; window.DOTY_EF = ef;
+    if (ef === 'b') { try { efBid = localStorage.getItem('doty_ef_bid') || ''; if (!/^[a-z0-9]{16}$/.test(efBid)) { efBid = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + '0000000000000000').slice(0, 16); localStorage.setItem('doty_ef_bid', efBid); } } catch (e) { efBid = ''; } } /* ph.js puts it on every PostHog event, and the order carries it in Stripe */
     if (ef === 'b') efBox.hidden = false;
   })();
   function cname() { return bump2.checked ? '52 Saturday Mornings with bonuses and The Rainy Day' : '52 Saturday Mornings with bonuses'; }
@@ -399,9 +401,9 @@ h2{font-size:clamp(24px,7vw,30px)}
       stripeObj = stripeObj || window.Stripe(PK);
       if (co) { try { co.destroy(); } catch (e) {} co = null; }
       late = setTimeout(noForm, 10000); mountedAt = Date.now();
-      order = fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ offer: 'b', rainy: want, ef: ef, email: efMail || undefined }) })
+      order = fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ef === 'b' ? { offer: 'b', rainy: want, ef: ef, email: efMail || undefined, bid: efBid || undefined, prev: efPrev() || undefined } : { offer: 'b', rainy: want, ef: ef }) })
         .then(function (r) { if (!r.ok) throw new Error('checkout'); return r.json(); })
-        .then(function (j) { if (!j || !j.clientSecret) throw new Error('checkout'); return j.clientSecret; });
+        .then(function (j) { if (!j || !j.clientSecret) throw new Error('checkout'); if (mine === turn) { efSecret = j.clientSecret; if (ef === 'b') efPrev(j.clientSecret); } return j.clientSecret; });
       order.catch(function () {});
       return stripeObj.initEmbeddedCheckout({ fetchClientSecret: function () { return order; } });
     }).then(function (c) {
@@ -430,19 +432,19 @@ h2{font-size:clamp(24px,7vw,30px)}
   window.addEventListener('blur', function () { setTimeout(icCheck, 0); });
   icT = setInterval(function () { if (icSent || ++icN > 1300) { clearInterval(icT); return; } icCheck(); }, 700);
   bump2.addEventListener('change', offer); offer();
-  /* He filled in our field. If he hasn't started on Stripe's form, it opens again with his email already in it, so he never types it twice. If he
-     is already in Stripe's form (or on his way to Apple Pay), we leave that form alone and save his email on a second order that only waits:
-     if he pays, it closes on its own and sends nothing, because he's a buyer; if he walks away, it starts the recovery emails. */
+  /* He filled in our box. Stripe's form is never touched: his email is saved as a note on the order that's already open, so Apple Pay, Link
+     and anything he's typed in Stripe's form stay just as they are. He can fix a typo and it saves again. A form that opens later (the Rainy
+     Day tick, the 25 minute refresh) gets the note from the start. If he walks away, api/stripe-webhook.js reads the note when the order
+     closes and starts the recovery emails. If he pays, the order never closes unpaid, so nothing is sent. */
   function efOk(v) { return v.length <= 254 && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v); }
+  /* Only his newest order holds the note: each new form (the Rainy Day tick, the 25 minute refresh, the page opened again, a second tab) takes
+     it over from the last one. And the webhook skips the note if any order from this browser was paid, whatever email paid it. */
   function efSave() {
     var v = efIn.value.trim();
     if (!efOk(v) || v.toLowerCase() === efSaved) return;
     efSaved = v.toLowerCase(); efMail = v;
-    setTimeout(function () {
-      var a = document.activeElement, inForm = a && a.tagName === 'IFRAME' && paybox.contains(a);
-      if (!icSent && !inForm && !busy && payOn) return mountPay();
-      try { fetch('/api/checkout', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ offer: 'b', rainy: bump2.checked, ef: ef, email: v, keep: true }) }).catch(function () {}); } catch (e) {}
-    }, 150);
+    if (!efSecret) return; /* no order open yet: the next one carries it */
+    try { fetch('/api/checkout', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ offer: 'b', action: 'email', secret: efSecret, email: v }) }).catch(function () {}); } catch (e) {}
   }
   if (efIn) {
     efIn.addEventListener('change', efSave);

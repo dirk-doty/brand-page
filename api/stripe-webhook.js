@@ -41,8 +41,10 @@ async function recover(id, stripeKey, kitKey, res) {
   const s = await sr.json();
   if (s.status !== 'expired') return res.status(200).json({ skipped: 'not-expired' });
   const url = s.after_expiration?.recovery?.url;
-  const email = (s.customer_details?.email || s.customer_email || '').trim();
+  const email = (s.customer_details?.email || s.customer_email || s.metadata?.ef_email || '').trim(); // ef_email: our own email box on /saturdays (Dec 2026)
   if (!url || !email) return res.status(200).json({ skipped: 'no-email-or-link' });
+  // Our email box's note is used only when Stripe has no email. If any order from the same browser was paid, with any email, he bought: skip.
+  if (!s.customer_details?.email && !s.customer_email && s.metadata?.ef_bid && (await paidFromBrowser(s.metadata.ef_bid, stripeKey))) return res.status(200).json({ skipped: 'bought-in-this-browser' });
   // No opt in box on checkout (Dirk, 21 Dec 12:16pm MT): any walkaway who typed his email gets the emails. Every Kit email has an unsubscribe link.
   if (OURS(email) && !/\+recoverytest\d*@doty\.media$/i.test(email)) return res.status(200).json({ skipped: 'ours' });
   const items = (s.line_items?.data || []).map((li) => PRICES[li.price?.id]);
@@ -66,6 +68,17 @@ async function recover(id, stripeKey, kitKey, res) {
   if (tags.includes(ABANDON_TAG)) return res.status(200).json({ recovery: 'link-updated', subscriber: sub.status });
   const tg = await kit(`/tags/${ABANDON_TAG}/subscribers`, kitKey, { email_address: email });
   return res.status(200).json({ recovery: 'started', subscriber: sub.status, tag: tg.status });
+}
+
+// True when a paid order carries this browser's id (set on the payment by api/checkout.js). If Stripe can't answer, we treat it as paid and send nothing.
+async function paidFromBrowser(bid, stripeKey) {
+  if (!/^[a-z0-9]{16}$/.test(bid)) return true;
+  try {
+    const q = encodeURIComponent(`metadata['ef_bid']:'${bid}' AND status:'succeeded'`);
+    const r = await fetch(`https://api.stripe.com/v1/payment_intents/search?query=${q}&limit=1`, { headers: { Authorization: `Bearer ${stripeKey}` }, signal: AbortSignal.timeout(4000) });
+    if (!r.ok) return true;
+    return ((await r.json()).data || []).length > 0;
+  } catch (e) { return true; }
 }
 
 async function kit(path, key, body) {

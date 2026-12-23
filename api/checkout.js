@@ -27,6 +27,10 @@ export default async function handler(req, res) {
   const cart = body && body.offer === 'council' ? 'council' : body && body.offer === 'b' ? 'all' : body && body.bump === true ? 'both' : 'deck';
   const rainy = cart === 'all' && body.rainy === true;
 
+  // He typed his email in our box after the card form opened: save it as a note on that open order. Only on an order from our box's half,
+  // still open, at most 5 times, so nobody can use this to change other orders.
+  if (body && body.action === 'email') return saveEmail(body, key, origin, res);
+
   const p = new URLSearchParams();
   p.set('mode', 'payment');
   p.set('ui_mode', 'embedded');
@@ -55,16 +59,18 @@ export default async function handler(req, res) {
     p.set('after_expiration[recovery][enabled]', 'true');
     p.set('after_expiration[recovery][allow_promotion_codes]', 'false');
     p.set('expires_at', String(Math.floor(Date.now() / 1000) + 31 * 60));
-    // The email field test (preview, Dec 2026). Half the dads get our own email field above the card form (ef 'b'); the order notes which half.
-    // His email goes on the order, so Stripe's form shows it filled in, and if he walks away api/stripe-webhook.js finds it and starts the
-    // recovery emails (it already reads customer_email). keep: he was already in Stripe's form, so this order is never shown; it only waits
-    // with his email and closes in 31 minutes. If he bought, the webhook skips him: he has the buyer tag by then.
+    // The email box test (preview, Dec 2026). Half the dads get our own email box at the top of the card form (ef 'b'); the order notes which
+    // half. His email rides on the order as a note (ef_email), never as customer_email, so Stripe's own form doesn't change at all. If he walks
+    // away, api/stripe-webhook.js reads the note when the order closes and starts the recovery emails.
     if (body.ef === 'a' || body.ef === 'b') p.set('metadata[ef]', body.ef);
-    const email = typeof body.email === 'string' ? body.email.trim() : '';
-    if (email && email.length <= 254 && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) p.set('customer_email', email);
-    if (body.keep === true) {
-      if (!p.has('customer_email') || !origin) return res.status(400).json({ error: 'email' });
-      p.set('metadata[ef_keep]', '1');
+    if (body.ef === 'b') {
+      const bid = typeof body.bid === 'string' && /^[a-z0-9]{16}$/.test(body.bid) ? body.bid : '';
+      if (bid) { p.set('metadata[ef_bid]', bid); p.set('payment_intent_data[metadata][ef_bid]', bid); }
+      // Only his newest order holds the note: take it over from the order this browser had open before, and take it off that one.
+      let email = efEmail(body.email);
+      const moved = await moveNote(body.prev, bid, key);
+      if (!email && moved) email = moved;
+      if (email) p.set('metadata[ef_email]', email);
     }
   } else {
     p.set('return_url', 'https://doty.media/thanks?' + (cart === 'both' ? 'p=both&' : cart === 'council' ? 'p=council&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
@@ -88,6 +94,47 @@ export default async function handler(req, res) {
   if (!r.ok || !j || !j.client_secret) {
     return res.status(502).json({ error: 'stripe', type: j && j.error ? j.error.type : null, code: j && j.error ? (j.error.code || null) : null });
   }
-  if (body.keep === true) return res.status(200).json({ saved: true });
   return res.status(200).json({ clientSecret: j.client_secret });
+}
+
+function efEmail(v) {
+  const e = typeof v === 'string' ? v.trim() : '';
+  return e && e.length <= 254 && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e) ? e : '';
+}
+
+async function saveEmail(body, key, origin, res) {
+  const email = efEmail(body.email);
+  const secret = typeof body.secret === 'string' ? body.secret : '';
+  const id = /^cs_(live|test)_[A-Za-z0-9]+(?=_secret_)/.exec(secret);
+  if (!origin || !email || !id) return res.status(400).json({ error: 'email' });
+  const H = { Authorization: `Bearer ${key}`, 'Stripe-Version': '2024-06-20' };
+  try {
+    const g = await fetch(`https://api.stripe.com/v1/checkout/sessions/${id[0]}`, { headers: H });
+    const s = g.ok ? await g.json() : null;
+    const n = Number(s?.metadata?.ef_n || 0);
+    if (!s || s.status !== 'open' || s.metadata?.ef !== 'b' || (s.client_secret && s.client_secret !== secret) || n >= 5) return res.status(409).json({ error: 'order' });
+    const p = new URLSearchParams();
+    p.set('metadata[ef_email]', email);
+    p.set('metadata[ef_n]', String(n + 1));
+    const u = await fetch(`https://api.stripe.com/v1/checkout/sessions/${id[0]}`, { method: 'POST', headers: { ...H, 'Content-Type': 'application/x-www-form-urlencoded' }, body: p.toString() });
+    if (!u.ok) return res.status(502).json({ error: 'stripe' });
+  } catch (e) {
+    return res.status(502).json({ error: 'stripe-unreachable' });
+  }
+  return res.status(200).json({ saved: true });
+}
+
+// The order this browser opened before. If it's still open, from the same browser and holds a note, the note comes off it and its email is
+// handed to the new order. Anything that doesn't check out is left alone.
+async function moveNote(prev, bid, key) {
+  const id = typeof prev === 'string' ? /^cs_(live|test)_[A-Za-z0-9]+(?=_secret_)/.exec(prev) : null;
+  if (!id || !bid) return '';
+  const H = { Authorization: `Bearer ${key}`, 'Stripe-Version': '2024-06-20' };
+  try {
+    const g = await fetch(`https://api.stripe.com/v1/checkout/sessions/${id[0]}`, { headers: H, signal: AbortSignal.timeout(2500) });
+    const s = g.ok ? await g.json() : null;
+    if (!s || s.status !== 'open' || s.metadata?.ef_bid !== bid || !s.metadata?.ef_email || (s.client_secret && s.client_secret !== prev)) return '';
+    const u = await fetch(`https://api.stripe.com/v1/checkout/sessions/${id[0]}`, { method: 'POST', headers: { ...H, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'metadata[ef_email]=', signal: AbortSignal.timeout(2500) });
+    return u.ok ? efEmail(s.metadata.ef_email) : '';
+  } catch (e) { return ''; }
 }
