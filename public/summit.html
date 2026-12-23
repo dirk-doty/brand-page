@@ -330,12 +330,17 @@ em{font-style:italic;color:#FFB413}
  .hero-v{height:34vw}
  .hero-v img{width:min(80%,68vw)}
 }
-/* Short screens. The photo gives up height so both Yes buttons end on the first screen. As it gets shorter it also stands narrower, in the middle, so the dad and both kids still show.
+/* Short screens. The photo gives up height so both Yes buttons end on the first screen. As it gets shorter it also stands narrower so the dad and both kids still show. On a phone the narrow photo stands at the right, in line with the cards' right edge, and the logo keeps the left.
    Phones under 660 tall (an iPhone SE or 8 in Safari is about 375 by 553). */
 @supports (height:100svh){
 @media (min-width:341px) and (max-width:480px) and (max-height:659px){
  .hero-v{--bh:clamp(22vw,calc(100svh - 492px),41.4vw);height:var(--bh)}
- .hero-v img{width:min(80%,calc(var(--bh)*1.74))}
+ .hero-v img{width:min(80%,calc(var(--bh)*1.74));margin:0 var(--pad) 0 auto}
+}
+/* Reviewer round 2. Wide phones 660 to 699 tall (older Android, 412 wide and up): the same narrower photo, so the buttons stay on the first screen. */
+@media (min-width:412px) and (max-width:480px) and (min-height:660px) and (max-height:699px){
+ .hero-v{--bh:clamp(30vw,calc(100svh - 514px),41.4vw);height:var(--bh)}
+ .hero-v img{width:min(80%,calc(var(--bh)*1.74));margin:0 var(--pad) 0 auto}
 }
 /* 481 to 759 wide (a small tablet, a narrow window). On a tall screen the photo runs edge to edge, as before. On a short one its sides fade into the pine. */
 @media (min-width:481px) and (max-width:759px){
@@ -367,7 +372,7 @@ em{font-style:italic;color:#FFB413}
 <button class="yes alt" id="ty2" type="button" data-offer="monthly" aria-labelledby="ty2 tn2 tp2 tr2">Yes, I&rsquo;m&nbsp;in</button></div>
 </div>
 <p class="fine ymsg" role="status" hidden></p>
-<p class="fine"><span>One click charges the card you just&nbsp;used.</span><span><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.</span><span><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks.</span><span>Cancel any time at&nbsp;doty.media/manage.</span></p>
+<p class="fine"><span>One click charges the card you just&nbsp;used.</span><span><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.</span><span><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks.</span><span>Cancel&nbsp;any&nbsp;time at&nbsp;doty.media/manage.</span></p>
 <p class="why">At $47 every four weeks, the year is $611. Pay once and the year is $197. You get these prices because you ordered 52&nbsp;Saturday&nbsp;Mornings.</p>
 </div>
 </div>
@@ -456,7 +461,7 @@ em{font-style:italic;color:#FFB413}
 <button class="yes alt" id="by2" type="button" data-offer="monthly" aria-labelledby="by2 bn2 bp2 br2">Yes, I&rsquo;m&nbsp;in</button></div>
 </div>
 <p class="fine ymsg" role="status" hidden></p>
-<p class="fine"><span>One click charges the card you just&nbsp;used.</span><span><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.</span><span><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks.</span><span>Cancel any time at&nbsp;doty.media/manage.</span></p>
+<p class="fine"><span>One click charges the card you just&nbsp;used.</span><span><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.</span><span><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks.</span><span>Cancel&nbsp;any&nbsp;time at&nbsp;doty.media/manage.</span></p>
 <a class="no" id="no" href="/start?p=all">No thanks, take me to my&nbsp;order</a>
 <p class="fine">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re&nbsp;happy.</p>
 </div>
@@ -469,7 +474,7 @@ var t=new URLSearchParams(location.search); if(!t.get('p'))t.set('p','all'); t.d
 /* One offer page (Dirk, 22 Dec 2026): the founding year and the $47 every four weeks sit side by side, and a no goes straight to his order. */
 var n=document.getElementById('no'); n.href='/start?'+t.toString();
 var O={summit:{flag:'s',label:'Yes, I\u2019m\u00a0in',help:'eply to your receipt and we\u2019ll make you a founding member.'},
-       monthly:{flag:'m',label:'Yes, I\u2019m\u00a0in',help:'eply to your receipt and we\u2019ll set up DOTY Summit.'}};
+       monthly:{flag:'m',label:'Yes, I\u2019m\u00a0in',help:'eply to your receipt and we\u2019ll make you a founding member.'}};
 function done(offer){var q=new URLSearchParams(t.toString());q.set(O[offer].flag,'1');location.href='/start?'+q.toString();}
 /* Funnel steps for PostHog (19 Dec 2026): a tap on Yes, a charge that went through, and a charge that failed with Stripe's reason. No name or email. */
 function cap(n,p){try{if(window.posthog&&posthog.capture)posthog.capture(n,p||{});}catch(e){}}
