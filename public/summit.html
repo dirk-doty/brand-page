@@ -265,6 +265,7 @@ em{font-style:italic;color:#FFB413}
 .opts .opt .price s{font-size:20px}
 .opts .per{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#BFF3D3}
 .opts .pg{font-size:15px;line-height:1.4;color:rgba(245,246,225,.88);margin:9px 0 15px}
+.opts .pn{display:none}
 .opts .opt .yes{margin:auto 0 0;max-width:none;padding:16px 8px;font-size:15px;letter-spacing:.1em;white-space:nowrap}
 .opts .opt .yes.alt{padding:14px 6px}
 .box .opts{margin:0 auto}
@@ -292,10 +293,14 @@ em{font-style:italic;color:#FFB413}
  .opts .per{letter-spacing:.03em}
  /* On a phone the line about each price is left off, so both Yes buttons sit well inside the first screen. The small print under the cards says the same. */
  .opts .pg{display:none}
+ /* With that line off, the label under the $197 says what it buys. */
+ .opts .pw{display:none}.opts .pn{display:inline}
  .opts .per{margin-bottom:11px}
  .opts .opt .yes{padding:13px 4px;font-size:14px;letter-spacing:.06em}
  .opts .opt .yes.alt{padding:11px 2px}
 }
+/* A phone with room to spare (660 tall and up) gets more air between the photo, the small line and the headline. Both Yes buttons still end on the first screen. */
+@media (max-width:480px) and (min-height:660px){.hero-c{margin-top:11px}.hero h1{margin-top:8px}}
 @media (max-width:370px){
  .opts{gap:6px}
  .opts .opt{padding:9px 8px 8px}
@@ -325,10 +330,10 @@ em{font-style:italic;color:#FFB413}
 <p class="sub">For 12 days straight, your answer is&nbsp;yes. We plan every day for&nbsp;you. <b>DOTY Summit</b> is 13&nbsp;Dad Challenges a year, most with your&nbsp;kids. Some for you and some with your&nbsp;guys. <strong class="asp">Become the dad you want to be in&nbsp;2027.</strong></p>
 <ul class="facts"><li><b>13</b><span>challenges</span></li><li><b>12</b><span>days each</span></li><li><b>Jan&nbsp;9</b><span>start date</span></li></ul>
 <div class="opts">
-<div class="opt best"><div class="pl">Founding member</div><div class="price"><s>$611</s><b>$197</b></div><span class="per">once</span><p class="pg">All 13 challenges in&nbsp;2027.</p>
-<button class="yes" type="button" data-offer="summit" aria-label="Yes, make me a founding member">Yes, I&rsquo;m&nbsp;in</button></div>
-<div class="opt"><div class="pl">One at a time</div><div class="price2"><b>$47</b></div><span class="per">every four weeks</span><p class="pg">Start with Challenge&nbsp;1.</p>
-<button class="yes alt" type="button" data-offer="monthly" aria-label="Yes, one challenge at a time">Yes, I&rsquo;m&nbsp;in</button></div>
+<div class="opt best"><div class="pl" id="tn1">Founding member</div><div class="price"><s>$611</s><b id="tp1">$197</b></div><span class="per" id="tr1"><span class="pw">Pay once</span><span class="pn">All 13, pay once</span></span><p class="pg">All 13 challenges in&nbsp;2027.</p>
+<button class="yes" id="ty1" type="button" data-offer="summit" aria-labelledby="ty1 tn1 tp1 tr1">Yes, I&rsquo;m&nbsp;in</button></div>
+<div class="opt"><div class="pl" id="tn2">One at a time</div><div class="price2"><b id="tp2">$47</b></div><span class="per" id="tr2">every four weeks</span><p class="pg">Start with Challenge&nbsp;1.</p>
+<button class="yes alt" id="ty2" type="button" data-offer="monthly" aria-labelledby="ty2 tn2 tp2 tr2">Yes, I&rsquo;m&nbsp;in</button></div>
 </div>
 <p class="fine ymsg" role="status" hidden></p>
 <p class="fine"><span>One click charges the card you just&nbsp;used.</span><span><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.</span><span><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks.</span><span>Cancel any time at&nbsp;doty.media/manage.</span></p>
@@ -413,10 +418,10 @@ em{font-style:italic;color:#FFB413}
 <div class="box">
 <p class="stake">Without other dads in it with you, you&rsquo;ll probably be back to the old routine by&nbsp;February.</p>
 <div class="opts">
-<div class="opt best"><div class="pl">Founding member</div><div class="price"><s>$611</s><b>$197</b></div><span class="per">once</span><p class="pg">All 13 challenges in&nbsp;2027.</p>
-<button class="yes" type="button" data-offer="summit" aria-label="Yes, make me a founding member">Yes, I&rsquo;m&nbsp;in</button></div>
-<div class="opt"><div class="pl">One at a time</div><div class="price2"><b>$47</b></div><span class="per">every four weeks</span><p class="pg">Start with Challenge&nbsp;1.</p>
-<button class="yes alt" type="button" data-offer="monthly" aria-label="Yes, one challenge at a time">Yes, I&rsquo;m&nbsp;in</button></div>
+<div class="opt best"><div class="pl" id="bn1">Founding member</div><div class="price"><s>$611</s><b id="bp1">$197</b></div><span class="per" id="br1"><span class="pw">Pay once</span><span class="pn">All 13, pay once</span></span><p class="pg">All 13 challenges in&nbsp;2027.</p>
+<button class="yes" id="by1" type="button" data-offer="summit" aria-labelledby="by1 bn1 bp1 br1">Yes, I&rsquo;m&nbsp;in</button></div>
+<div class="opt"><div class="pl" id="bn2">One at a time</div><div class="price2"><b id="bp2">$47</b></div><span class="per" id="br2">every four weeks</span><p class="pg">Start with Challenge&nbsp;1.</p>
+<button class="yes alt" id="by2" type="button" data-offer="monthly" aria-labelledby="by2 bn2 bp2 br2">Yes, I&rsquo;m&nbsp;in</button></div>
 </div>
 <p class="fine ymsg" role="status" hidden></p>
 <p class="fine"><span>One click charges the card you just&nbsp;used.</span><span><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.</span><span><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks.</span><span>Cancel any time at&nbsp;doty.media/manage.</span></p>
