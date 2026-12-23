@@ -31,16 +31,16 @@ async function stripe(path, key, opts = {}) {
 // counted from the minute the form opened, so he is charged on the day the form showed him. Stripe won't take a billing_cycle_anchor
 // more than one period away, so the wait is set with trial_end, as in api/oto.js. Nothing is charged here.
 // A note on the payment and Stripe's idempotency key keep a second post from starting a second plan.
-// Answers { plan } when he has one, or { error } when it couldn't start this time.
+// Answers { plan } when he has one, or { error } when it couldn't start this time, with the payment's notes as it just read them.
 async function startPlan(session, O, payment, stripeKey) {
   const id = session.id;
   const pi = await stripe(`/payment_intents/${payment}`, stripeKey);
   if (!pi.ok || !pi.j) { console.error('summit form: payment not readable', id, pi.status); return { error: 'summit-payment' }; }
-  const had = pi.j.metadata && pi.j.metadata.summit_plan;
-  if (had) return { plan: had, owed: pi.j.metadata.summit_plan_owed };
+  const notes = pi.j.metadata || {};
+  if (notes.summit_plan) return { plan: notes.summit_plan, notes };
   const customer = typeof session.customer === 'string' ? session.customer : session.customer && session.customer.id;
   const pm = typeof pi.j.payment_method === 'string' ? pi.j.payment_method : pi.j.payment_method && pi.j.payment_method.id;
-  if (!customer || !pm) { console.error('summit form: no saved card on a paid monthly order', id); return { error: 'summit-no-card' }; }
+  if (!customer || !pm) { console.error('summit form: no saved card on a paid monthly order', id); return { error: 'summit-no-card', notes }; }
   const q = new URLSearchParams();
   q.set('customer', customer);
   q.set('default_payment_method', pm);
@@ -55,17 +55,17 @@ async function startPlan(session, O, payment, stripeKey) {
   let found = null;
   if (Date.now() / 1000 - session.created > 20 * 3600) {
     const on = await stripe(`/subscriptions?customer=${customer}&status=all&limit=1`, stripeKey);
-    if (!on.ok && on.status !== 403) { console.error('summit form: plans not readable', id, on.status); return { error: 'summit-plan-check' }; }
+    if (!on.ok && on.status !== 403) { console.error('summit form: plans not readable', id, on.status); return { error: 'summit-plan-check', notes }; }
     found = on.ok && on.j && on.j.data && on.j.data[0] ? on.j.data[0] : null;
   }
   const sub = found ? { ok: true, status: 200, j: found } : await stripe('/subscriptions', stripeKey, { method: 'POST', body: q.toString(), headers: { 'Idempotency-Key': 'form-monthly-' + id } });
   if (!sub.ok || !sub.j || !sub.j.id) {
     const e = sub.j && sub.j.error ? sub.j.error : {};
     console.error('summit form: plan not started', id, sub.status, e.type || null, e.code || null);
-    return { error: 'summit-plan' };
+    return { error: 'summit-plan', notes };
   }
   await note(stripeKey, payment, 'summit_plan', sub.j.id);
-  return { plan: sub.j.id, owed: pi.j.metadata && pi.j.metadata.summit_plan_owed };
+  return { plan: sub.j.id, notes };
 }
 
 // kit and alreadySent are the webhook's own helpers, so both kinds of order reach Kit and Meta the same way.
@@ -96,27 +96,33 @@ export async function summitFormOrder(session, { email, name, stripeKey, kitKey,
   if (!ours) await note(stripeKey, payment, 'sold_' + which, new Date().toISOString());
 
   // The $47 plan. It comes after his tag, so his welcome email never waits on it, and what follows runs whether or not it started.
-  let owed = null;
+  let owed = null, hold = false, notes = {};
+  // Writes a note with no idempotency key. Under a key Stripe repeats a failed first try for a day, and these have to get on as soon as it can save.
+  const mark = async (name, value) => (await stripe(`/payment_intents/${payment}`, stripeKey, { method: 'POST', body: new URLSearchParams({ [`metadata[${name}]`]: value }).toString() })).ok;
   if (O.price) {
     const p = await startPlan(session, O, payment, stripeKey);
+    notes = p.notes || {};
     if (p.error) {
       // He paid and has what he paid for, but no plan will charge him on the next start date. The note is how a person finds him the same day
       // (the 8am and 2pm runs look for it). Stripe posts the order again for three days, and each post tries again.
       owed = p.error;
-      await note(stripeKey, payment, 'summit_plan_owed', p.error + ' ' + new Date().toISOString()); // why, then when
+      const since = String(notes.summit_plan_owed || '').split(' ')[1] || new Date().toISOString();
+      const saved = await mark('summit_plan_owed', p.error + ' ' + since); // why it failed this time, then since when
+      hold = !p.notes || !saved;
     } else {
       out.plan = p.plan;
       // A plan that started late: take the note off, so nobody chases a dad who is fine. A reader also checks that summit_plan is missing.
-      if (p.owed) await stripe(`/payment_intents/${payment}`, stripeKey, { method: 'POST', body: new URLSearchParams({ 'metadata[summit_plan_owed]': '' }).toString() });
+      if (notes.summit_plan_owed) await mark('summit_plan_owed', '');
     }
   }
 
   // One server Purchase for Meta, under the same id and name a one click yes uses, so Meta's reports and custom conversions read both the same way.
   // The page he comes back to sends nothing, so this copy counts alone. Our own orders go to Test Events only.
-  // If the plan step couldn't read the payment, we can't see the note that says Meta has this sale, and we are about to ask Stripe to post again.
-  // So this post holds the sale, and the next one sends it. (A $197 order has no plan step: it sends, as a 52 Saturdays order does.)
-  if (owed === 'summit-payment') out.meta = 'held';
-  else if (!ours && (await alreadySent(session, stripeKey))) out.meta = 'already-sent';
+  // While his plan is owed Stripe posts this order about ten times, and Meta counts every copy we send. So a post sends the sale only when it could read
+  // the payment's notes and Stripe can save one right now. If not, it holds the sale and the next post sends it.
+  // (A $197 order has no plan step: it sends, as a 52 Saturdays order does.)
+  if (hold) out.meta = 'held';
+  else if (!ours && (notes.meta_server || (await alreadySent(session, stripeKey)))) out.meta = 'already-sent';
   else {
     const sale = {
       event_name: 'Purchase',
@@ -135,7 +141,11 @@ export async function summitFormOrder(session, { email, name, stripeKey, kitKey,
     }
     out.meta = sent.status;
     if (sent.error) out.meta_error = sent.error;
-    if (!ours && sent.status === 200) await note(stripeKey, payment, 'meta_server', new Date().toISOString());
+    if (!ours && sent.status === 200) {
+      const now = new Date().toISOString();
+      if (!owed) await note(stripeKey, payment, 'meta_server', now);
+      else for (let i = 0; i < 3 && !(await mark('meta_server', now)); i++) await new Promise((next) => setTimeout(next, 500));
+    }
   }
 
   // Only the plan can make us answer 500. Everything else is done, and a second post does none of it twice.
