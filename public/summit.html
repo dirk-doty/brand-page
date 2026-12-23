@@ -34,7 +34,13 @@ em{font-style:italic;color:#FFB413}
 .hero-t .logo img{height:34px;display:block}
 .hero-c{margin:auto 0;max-width:min(600px,calc(100vw - 16px - var(--pv) - var(--left) - var(--ph)*.3 - 28px))}
 .hero h1{font-size:clamp(30px,3.4vw,48px);line-height:1.08;margin:12px 0 16px}
-@supports (font-size:1cqw){.hero-c{container-type:inline-size}.hero h1{font-size:min(52px,8.1cqw)}}
+@supports (font-size:1cqw){.hero-c{container-type:inline-size}.hero h1{font-size:min(58px,10.4cqw)}}
+.hero h1{text-indent:-.44em}
+.sub .asp{display:block;margin-top:10px}
+.eb-n{display:none}
+.fine.ymsg{color:#F5F6E1;font-weight:600}
+.ymsg[hidden]{display:none}
+.fine b{color:#F5F6E1;font-weight:600}
 .sub{font-family:'Libre Baskerville',Georgia,serif;font-size:18px;line-height:1.55;margin:0 0 20px;max-width:560px;text-wrap:pretty}
 .sub b{font-style:italic}
 .sub strong{font-weight:700}
@@ -42,7 +48,7 @@ em{font-style:italic;color:#FFB413}
 .facts li{padding:0 22px;border-left:1px solid rgba(245,246,225,.28)}
 .facts li:first-child{padding-left:0;border-left:0}
 .facts b{display:block;font-family:'Libre Baskerville',Georgia,serif;font-size:30px;line-height:1}
-.facts span{display:block;margin-top:7px;font-family:'DM Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#BFF3D3}
+.facts span{display:block;margin-top:7px;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#BFF3D3}
 .price{display:flex;align-items:baseline;gap:16px;margin:0 0 8px}
 .price s{font-family:'Libre Baskerville',Georgia,serif;font-size:26px;color:rgba(245,246,225,.55)}
 .price b{font-family:'Libre Baskerville',Georgia,serif;font-size:54px;line-height:1}
@@ -52,6 +58,13 @@ em{font-style:italic;color:#FFB413}
 .yes[disabled]{opacity:.6;cursor:wait}
 .yes:focus-visible,.no:focus-visible{outline:3px solid #FFB413;outline-offset:3px}
 .fine{font-size:15px;line-height:1.5;color:rgba(245,246,225,.72);margin:12px 0 0;max-width:520px}
+.opts{max-width:520px}
+.opt+.opt{margin-top:14px}
+.price .per,.price2 .per{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#BFF3D3;white-space:nowrap}
+.price2{display:flex;align-items:baseline;gap:12px;margin:0 0 8px}
+.price2 b{font-family:'Libre Baskerville',Georgia,serif;font-size:30px;line-height:1}
+.yes.alt{background:transparent;color:#F5F6E1;border:2px solid rgba(245,246,225,.85);padding:15px 20px;font-size:15px}
+.hero .why{margin:12px 0 0}
 /* light sections */
 .lt{background:#F5F6E1;color:#022822}
 .sec{padding:88px 0}
@@ -73,7 +86,7 @@ em{font-style:italic;color:#FFB413}
 .card.off{background:#E9EADA;color:rgba(2,40,34,.78)}
 .card.on{border-top:6px solid #FFB413}
 .card .lab{font-family:'DM Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
-.card .lab2{font-size:14px;color:#006C4C;margin-top:4px}
+.card .lab2{font-size:15px;color:#006C4C;margin-top:4px}
 .tl{list-style:none;margin:22px 0 0;padding:0 0 0 22px;border-left:2px solid rgba(2,40,34,.18)}
 .tl li{position:relative;margin:0 0 20px;font-size:16.5px;line-height:1.55}
 .tl li:last-child{margin-bottom:0}
@@ -107,7 +120,7 @@ em{font-style:italic;color:#FFB413}
 .quotes{list-style:none;margin:0;padding:0}
 .quotes li{padding:16px 0;border-top:1px solid rgba(2,40,34,.14)}
 .quotes q{display:block;font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-size:clamp(20px,2vw,24px);line-height:1.4;quotes:'\201C' '\201D'}
-.quotes span{display:block;font-family:'DM Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#006C4C;margin-top:6px}
+.quotes span{display:block;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#006C4C;margin-top:6px}
 /* the boards (drawn by the chief of staff desk, 22 Dec 2026: summit-board/board.html). Made up dads, so the word Example stays on each. */
 .lb{margin:0;background:#022822;color:#F5F6E1;border:1px solid rgba(245,246,225,.28);font-family:Inter,sans-serif;text-align:left;width:100%;min-width:248px;box-sizing:border-box}
 .lb *{box-sizing:border-box}
@@ -146,7 +159,8 @@ em{font-style:italic;color:#FFB413}
 .gets b{display:block;text-wrap:balance;font-family:'Libre Baskerville',Georgia,serif;font-size:19px;margin-bottom:2px}
 .box{background:#022822;color:#F5F6E1;padding:40px clamp(20px,5vw,56px) 34px;text-align:center}
 .box .stake{font-family:'Libre Baskerville',Georgia,serif;font-size:19px;line-height:1.5;max-width:520px;margin:0 auto 22px}
-.box .price{justify-content:center}
+.box .price,.box .price2{justify-content:center}
+.box .price2{margin-top:16px}
 .box .yes,.box .fine{margin-left:auto;margin-right:auto}
 .no{display:inline-block;margin:18px 0 4px;font-size:16px;color:#F5F6E1;padding:6px}
 .sf{background:#0D3B2E}.sf-in{max-width:1280px;margin:0 auto;padding:30px 24px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,246,225,.6)}.sf a{color:rgba(245,246,225,.6)}
@@ -155,8 +169,6 @@ em{font-style:italic;color:#FFB413}
 @container (max-width:312px){.facts li{padding:0 9px}.facts span{font-size:10px;letter-spacing:.06em}}
 @media (min-width:1180px){
  /* The real challenge screen stands on the seam between the words and the photo, clear of the dad and the kids. */
- .hero{--ph:clamp(248px,21vw,290px)}
- .hero-p{display:block;position:absolute;z-index:2;left:calc(100% - var(--pv) - var(--ph)*.3);bottom:36px;width:var(--ph);margin:0;filter:drop-shadow(0 18px 28px rgba(0,0,0,.5))}
  .hero-p img{width:100%;height:auto;display:block}
 }
 @media (max-width:759px){
@@ -172,7 +184,9 @@ em{font-style:italic;color:#FFB413}
  .hero-c{max-width:none;margin:-4px 0 0;display:flex;flex-direction:column}
  .hero h1{margin:8px 0 12px}
  .sub{font-size:17px;margin-bottom:16px;text-wrap:wrap}
- .facts{margin-bottom:16px}
+ /* Two buttons now (22 Dec 2026). On phones the row of three numbers gives its room to the second button, and the start date moves to the small line on top. */
+ .facts{display:none}
+ .eb-w{display:none}.eb-n{display:inline}
  .hero .why{order:9;margin:14px 0 0}
  .hero-p{display:block;padding:0 var(--pad) 36px}
  .hero-p .lb{max-width:420px}
@@ -196,17 +210,47 @@ em{font-style:italic;color:#FFB413}
  .sh{padding:20px 18px 2px}.cal{padding:0 18px 14px}
  .cal li{grid-template-columns:1fr;gap:2px}
  .head{margin-bottom:32px}
- /* Small phones: the whole Yes button shows before the first scroll (390 by 664 is the common iPhone). */
- .hero-v{height:52vw}
- .hero-v img{object-position:50% 43%;-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 84%,transparent 100%)}
+ /* Small phones: both Yes buttons show before the first scroll. The first screen in Instagram's browser is about 402 by 692, in Safari 402 by 768 (PostHog, 938 phones, 22 Dec 2026). */
+ .hero-v{height:44vw}
+ /* A taller phone gets a taller photo, up to 52vw, and the $47 button still ends above the first scroll (everything under the photo is at most 492px tall). */
+ .hero-v{height:clamp(44vw,calc(100svh - 504px),52vw)}
+ .hero-v img{object-position:50% 41.5%;-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,#000 90%,transparent 100%)}
+ .okbar{padding:7px 12px}
  .hero h1{margin:6px 0 10px}
- .sub{line-height:1.45;margin-bottom:12px}
- .facts{margin-bottom:12px}
+ .sub{font-size:16px;line-height:1.45;margin-bottom:8px}
+ .sub .asp{margin-top:4px}
+ .hero .price b{font-size:40px}
  .price{margin-bottom:6px}
- .hero .yes{padding:18px 12px}
+ .hero .yes{padding:15px 12px}
+ .hero .yes.alt{padding:11px 12px}
+ .hero .opt+.opt{margin-top:8px}
+ .hero .price2{margin-bottom:6px}
+ .hero .price2 b{font-size:26px}
 }
 /* 360 wide phones (many Galaxy phones show about 360 by 640): a few pixels tighter so the whole Yes button shows before the first scroll. */
-@media (max-width:370px){.hero h1{margin:4px 0 8px}.sub{margin-bottom:9px}.facts{margin-bottom:9px}}
+@media (max-width:370px){.hero h1{margin:4px 0 8px}.sub{margin-bottom:7px}.hero .yes{padding:14px 10px}.hero .yes.alt{padding:10px 10px}}
+/* The line about 2027 sits on one line where the phone is wide enough for it at 15px. */
+@container (min-width:330px) and (max-width:480px){.sub .asp{white-space:nowrap;font-size:min(16px,4.5cqw)}}
+@container (max-width:329.98px){.sub .asp{display:inline}}
+/* Laptops with a short window: both Yes buttons still show before the first scroll. */
+@media (min-width:760px) and (max-height:779px){
+ .hero-t{gap:14px;padding-top:18px;padding-bottom:28px}
+ .hero h1{font-size:min(48px,9cqw);margin:8px 0 12px}
+ .sub{margin-bottom:14px}
+ .facts{margin-bottom:14px}
+ .hero .price b{font-size:46px}
+ .hero .yes{padding:17px 24px}
+ .hero .yes.alt{padding:12px 20px}
+}
+@media (min-width:760px) and (max-height:699px){
+ .facts{display:none}
+ .eb-w{display:none}.eb-n{display:inline}
+ .hero-t .logo img{height:28px}
+ .hero h1{font-size:min(44px,8.4cqw);margin:6px 0 10px}
+ .sub{font-size:17px;line-height:1.45;margin-bottom:12px}
+ .hero .price b{font-size:42px}
+ .hero .yes{padding:15px 24px}
+}
 </style>
 <script>window.DOTY_PAGE='summit';</script>
 <script src="/ph.js" defer></script>
@@ -218,14 +262,19 @@ em{font-style:italic;color:#FFB413}
 <div class="hero-t">
 <div class="logo"><img src="/images/logo-canvas.svg" alt="Dad of the Year"></div>
 <div class="hero-c">
-<div class="eb">You just planned 52&nbsp;Saturdays</div>
-<h1><span class="nw">Now go for</span> <span class="nw"><em>Dad of the Year</em></span></h1>
-<p class="sub"><b>DOTY Summit</b> is 13 Dad Challenges a year, most with your&nbsp;kids. <strong>We plan every day for&nbsp;you.</strong> <strong>You score points for every day you&nbsp;finish.</strong></p>
+<div class="eb"><span class="eb-w">You just planned 52&nbsp;Saturdays</span><span class="eb-n">Challenge&nbsp;1 starts January&nbsp;9</span></div>
+<h1><span class="nw">&ldquo;Dad, will you</span> <span class="nw"><em>play with us?</em>&rdquo;</span></h1>
+<p class="sub">For 12 days straight, your answer is&nbsp;yes. We plan every day for&nbsp;you. <b>DOTY Summit</b> is 13&nbsp;Dad Challenges a year, most with your&nbsp;kids. Some for you and some with your&nbsp;guys. <strong class="asp">Become the dad you want to be in&nbsp;2027.</strong></p>
 <ul class="facts"><li><b>13</b><span>challenges</span></li><li><b>12</b><span>days each</span></li><li><b>Jan&nbsp;9</b><span>start date</span></li></ul>
-<div class="price"><s>$611</s><b>$197</b></div>
+<div class="opts">
+<div class="opt"><div class="price"><s>$611</s><b>$197</b><span class="per">once</span></div>
+<button class="yes" type="button" data-offer="summit">Yes, make me a founding member</button></div>
+<div class="opt"><div class="price2"><b>$47</b><span class="per">every four weeks</span></div>
+<button class="yes alt" type="button" data-offer="monthly">Yes, one challenge at a time</button></div>
+</div>
+<p class="fine ymsg" role="status" hidden></p>
+<p class="fine">One click charges the card you just&nbsp;used.<br><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.<br><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks. Cancel any time at&nbsp;doty.media/manage.</p>
 <p class="why">At $47 every four weeks, the year is $611. Founding members pay $197 once. This page is the only place we offer&nbsp;it.</p>
-<button class="yes" type="button">Yes, make me a founding member</button>
-<p class="fine">One click charges the card you just used $197, one time. It doesn&rsquo;t&nbsp;renew.</p>
 </div>
 </div>
 <figure class="hero-v"><img src="/images/summit/hero-door.webp" width="960" height="1200" alt="A dad walks in the front door and his daughter and son run to him." fetchpriority="high"></figure>
@@ -266,6 +315,7 @@ em{font-style:italic;color:#FFB413}
 <div class="head"><div class="eb">We set every date</div><h2><span class="nw">156 days</span> <span class="nw">of challenges,</span> <span class="nw">planned for <em>you</em></span></h2></div>
 <div class="seasons"><div class="season"><img src="/images/summit/s-winter.webp" width="800" height="600" alt="A dad takes a selfie with his daughter and son beside their snowman." loading="lazy"><div class="sh"><span class="eb">Winter &middot; Challenges 1 to 3</span><h3>Show up at home.</h3><p>The first challenge is the easiest of the year.</p></div><ol class="cal"><li><span class="dt"><b>1</b>Jan 9</span><div><h4>Ten Minutes Each</h4><p>Every day you spend ten minutes alone with each kid, and they pick what you do.</p></div></li><li><span class="dt"><b>2</b>Feb 6</span><div><h4>Phone Down</h4><p>From dinner to bedtime your phone stays in a drawer.</p></div></li><li><span class="dt"><b>3</b>Mar 6</span><div><h4>Teach Them Tools</h4><p>Every day you hand them one real tool, show them how it works, and they use it.</p></div></li></ol></div><div class="season"><img src="/images/summit/s-spring.webp" width="800" height="600" alt="A dad and his son plant seeds in the garden." loading="lazy"><div class="sh"><span class="eb">Spring &middot; Challenges 4 to 6</span><h3>Get outside and work.</h3><p>Your build starts on Memorial Day weekend.</p></div><ol class="cal"><li><span class="dt"><b>4</b>Apr 3</span><div><h4>Outside Before Dinner</h4><p>Every day you get them outside for twenty minutes before dinner, rain or sun.</p></div></li><li><span class="dt"><b>5</b>May 1</span><div><h4>Move Together</h4><p>Every day you and the kids do one hard physical thing together.</p></div></li><li><span class="dt"><b>6</b>May 29</span><div><h4>Build One Thing</h4><p>You build one thing with them, a little every day, until it&rsquo;s done.</p></div></li></ol></div><div class="season"><img src="/images/summit/s-summer.webp" width="800" height="600" alt="A dad and his son stand by their tent at sunset." loading="lazy"><div class="sh"><span class="eb">Summer &middot; Challenges 7 to 9</span><h3>Slow down and talk.</h3><p>You end the warmest nights of the year outside.</p></div><ol class="cal"><li><span class="dt"><b>7</b>Jun 26</span><div><h4>Call the Guys</h4><p>Every day you and the kids pick one man who matters to you and call him.</p></div></li><li><span class="dt"><b>8</b>Jul 24</span><div><h4>Fire and Stars</h4><p>Every day ends outside with them, at sunset, around a fire or under the stars.</p></div></li><li><span class="dt"><b>9</b>Aug 21</span><div><h4>Walk and Talk</h4><p>Every day you take one of your kids on a walk, ask one question and listen.</p></div></li></ol></div><div class="season"><img src="/images/summit/s-fall.webp" width="800" height="600" alt="A dad and his daughter laugh at a farmers market stand." loading="lazy"><div class="sh"><span class="eb">Fall &middot; Challenges 10 to 13</span><h3>Give to other people.</h3><p>The year ends with a tradition your family keeps.</p></div><ol class="cal"><li><span class="dt"><b>10</b>Sep 18</span><div><h4>Feed the Family</h4><p>Every day you make part of a meal with them, and they do the real work.</p></div></li><li><span class="dt"><b>11</b>Oct 16</span><div><h4>Lend a Hand</h4><p>Every day you and the kids do one thing to help someone outside your house.</p></div></li><li><span class="dt"><b>12</b>Nov 13</span><div><h4>Say Thanks</h4><p>Every day you and the kids thank one person, out loud or with a note.</p></div></li><li><span class="dt"><b>13</b>Dec 11</span><div><h4>Start a Tradition</h4><p>Every day you do one small Christmas thing with them that you&rsquo;ll do again next year.</p></div></li></ol></div></div>
 <p class="under">Every challenge starts on a Saturday and runs 12 days. Then you get 16 days off. Sign ups close the Thursday before each&nbsp;start.</p>
+<p class="under">This list will change as we go. Some challenges will be for you, and some will be with your&nbsp;guys.</p>
 </div></section>
 
 <section class="lt sec"><div class="wrap rem">
@@ -288,7 +338,6 @@ em{font-style:italic;color:#FFB413}
 <p class="big">When you do it alone, nobody knows if you skip&nbsp;Tuesday.</p>
 <p>Every Summit dad does the same challenge on the same days. You score points for every day you finish, and the board shows where every dad stands. Finish 10 of the 12 days and you earn that challenge&rsquo;s mark. Finish all 12 and you score&nbsp;more.</p>
 <p>Want your buddies on your team? Once they join, reply to your welcome email and we&rsquo;ll put you together. Your team gets its own spot on the team&nbsp;board.</p>
-<p>The board runs all year. Every dad who finishes his challenges earns the title Dad&nbsp;of&nbsp;the&nbsp;Year.</p>
 <p>We start Challenge 1 on Saturday, January&nbsp;9.</p>
 </div>
 <div class="ph"><figure class="lb" role="group" aria-label="An example of the dads&rsquo; board after 5 of 13 challenges. You are 2nd with 670 points."><figcaption class="lb-top"><span class="lb-title">Dads</span><span class="lb-label">Example · after 5 challenges</span></figcaption><ol class="lb-rows"><li class="lb-row"><span class="lb-place">1</span><span class="lb-who"><b>Ben R.</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">710</span></li><li class="lb-row lb-you"><span class="lb-place">2</span><span class="lb-who"><b>You</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">670</span></li><li class="lb-row"><span class="lb-place">3</span><span class="lb-who"><b>Ray C.</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">630</span></li><li class="lb-row"><span class="lb-place">4</span><span class="lb-who"><b>Kyle V.</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">620</span></li><li class="lb-row"><span class="lb-place">5</span><span class="lb-who"><b>Tom B.</b><span class="lb-rounds" aria-hidden="true"><i class="on"></i><i class="off"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i><i class="ahead"></i></span></span><span class="lb-score">610</span></li></ol></figure><figure class="lb" role="group" aria-label="An example of the teams&rsquo; board after 5 of 13 challenges. Saturday Dads, your team, is 2nd with 616 points."><figcaption class="lb-top"><span class="lb-title">Teams</span><span class="lb-label">Example · after 5 challenges</span></figcaption><ol class="lb-rows"><li class="lb-row"><span class="lb-place">1</span><span class="lb-who"><b>Dawn Patrol</b><span class="lb-names">Ben&nbsp;R., Carlos&nbsp;M.,&nbsp;Nate&nbsp;G.</span></span><span class="lb-score">617</span></li><li class="lb-row lb-you"><span class="lb-place">2</span><span class="lb-who"><b>Saturday Dads</b><span class="lb-names">You, Tom&nbsp;B., Ray&nbsp;C., Chris&nbsp;D.,&nbsp;Luis&nbsp;G.</span></span><span class="lb-score">616</span></li><li class="lb-row"><span class="lb-place">3</span><span class="lb-who"><b>Trail Crew</b><span class="lb-names">Dave&nbsp;K., Sam&nbsp;P., Will&nbsp;T.,&nbsp;Josh&nbsp;F.</span></span><span class="lb-score">550</span></li><li class="lb-row"><span class="lb-place">4</span><span class="lb-who"><b>The Grill Club</b><span class="lb-names">Andre&nbsp;W.,&nbsp;Luke&nbsp;H.</span></span><span class="lb-score">545</span></li></ol></figure></div>
@@ -297,7 +346,6 @@ em{font-style:italic;color:#FFB413}
 <section class="lt sec"><div class="wrap buy">
 <div class="head"><div class="eb">Founding member</div><h2><span class="nw">Your kids are watching.</span> <span class="nw"><em>Be the one</em></span> <span class="nw"><em>they count on.</em></span></h2></div>
 <ul class="gets">
-<li><b>The title Dad of the Year.</b>Finish your challenges and you earn&nbsp;it.</li>
 <li><b>A year of showing up for your kids.</b>You get all 13 Dad Challenges of 2027, 12 days each, with every day planned for you.</li>
 <li><b>Dads who hold you to it.</b>You take every challenge with the other Summit dads, and you all see who finished each&nbsp;day.</li>
 <li><b>A new start every four weeks.</b>If you have a bad January, you start again on February&nbsp;6.</li>
@@ -306,11 +354,14 @@ em{font-style:italic;color:#FFB413}
 </ul>
 <div class="box">
 <p class="stake">Without other dads in it with you, you&rsquo;ll probably be back to the old routine by&nbsp;February.</p>
-<div class="price"><s>$611</s><b>$197</b></div>
-<button class="yes" id="yes" type="button">Yes, make me a founding member</button>
-<p class="fine" id="msg">One click charges the card you just used $197, one time. It doesn&rsquo;t&nbsp;renew.</p>
-<a class="no" id="no" href="/summit-monthly?p=all">No thanks</a>
-<p class="fine">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re happy.</p>
+<div class="price"><s>$611</s><b>$197</b><span class="per">once</span></div>
+<button class="yes" type="button" data-offer="summit">Yes, make me a founding member</button>
+<div class="price2"><b>$47</b><span class="per">every four weeks</span></div>
+<button class="yes alt" type="button" data-offer="monthly">Yes, one challenge at a time</button>
+<p class="fine ymsg" role="status" hidden></p>
+<p class="fine">One click charges the card you just&nbsp;used.<br><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.<br><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks. Cancel any time at&nbsp;doty.media/manage.</p>
+<a class="no" id="no" href="/start?p=all">No thanks, take me to my&nbsp;order</a>
+<p class="fine">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re&nbsp;happy.</p>
 </div>
 </div></section>
 <footer class="sf"><div class="sf-in"><span>&copy; 2026 Dad of the Year, LLC.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div></footer>
@@ -318,32 +369,36 @@ em{font-style:italic;color:#FFB413}
 var u=new URLSearchParams(location.search), sid=u.get('session_id')||'';
 /* Keep everything the checkout passed along (p, r, session_id) for the next page. */
 var t=new URLSearchParams(location.search); if(!t.get('p'))t.set('p','all'); t.delete('review');
-/* A no on the year goes to the $47 every four weeks offer (Dirk's card, 17 Dec 2026). */
-var n=document.getElementById('no'); n.href='/summit-monthly?'+t.toString();
-function done(){var q=new URLSearchParams(t.toString());q.set('s','1');location.href='/start?'+q.toString();}
+/* One offer page (Dirk, 22 Dec 2026): the founding year and the $47 every four weeks sit side by side, and a no goes straight to his order. */
+var n=document.getElementById('no'); n.href='/start?'+t.toString();
+var O={summit:{flag:'s',label:'Yes, make me a founding member',help:'eply to your receipt and we\u2019ll make you a founding member.'},
+       monthly:{flag:'m',label:'Yes, one challenge at a time',help:'eply to your receipt and we\u2019ll set up DOTY Summit.'}};
+function done(offer){var q=new URLSearchParams(t.toString());q.set(O[offer].flag,'1');location.href='/start?'+q.toString();}
 /* Funnel steps for PostHog (19 Dec 2026): a tap on Yes, a charge that went through, and a charge that failed with Stripe's reason. No name or email. */
 function cap(n,p){try{if(window.posthog&&posthog.capture)posthog.capture(n,p||{});}catch(e){}}
-function failed(x){var j=(x&&x.j)||{};cap('summit charge failed',{offer:'summit',http:x&&x.st,error:j.error||null,code:j.code||null,decline:j.decline||null,type:j.type||null,stripe_http:j.http||null});}
-document.querySelectorAll('.yes').forEach(function(y){y.addEventListener('click',function(){
+function failed(offer,x){var j=(x&&x.j)||{};cap('summit charge failed',{offer:offer,http:x&&x.st,error:j.error||null,code:j.code||null,decline:j.decline||null,type:j.type||null,stripe_http:j.http||null});}
+var all=document.querySelectorAll('.yes');
+function open(){all.forEach(function(b){b.disabled=false;b.textContent=O[b.getAttribute('data-offer')].label;});}
+/* The note goes right under the buttons he tapped, top or bottom, and the terms stay where they are. */
+function say(y,text){var box=y.closest('.hero-c,.box'), m=box&&box.querySelector('.ymsg'); if(!m)return; m.textContent=text; m.hidden=false; m.scrollIntoView({block:'center'});}
+all.forEach(function(y){var offer=y.getAttribute('data-offer'); y.addEventListener('click',function(){
   if(u.get('review')==='1'){y.textContent='Review link: no charge';return;}
   if(!sid){location.href='/start?'+t.toString();return;}
-  document.querySelectorAll('.yes').forEach(function(b){b.disabled=true;}); y.textContent='Adding it to your order';
-  cap('summit yes tapped',{offer:'summit'});
-  fetch('/api/oto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,offer:'summit'})})
+  all.forEach(function(b){b.disabled=true;}); y.textContent='Adding it to your order';
+  cap('summit yes tapped',{offer:offer});
+  fetch('/api/oto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,offer:offer})})
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,st:r.status,j:j};});})
    .then(function(x){
-     if(x.ok&&x.j.ok){cap('summit added',{offer:'summit'});done();return;}
-     failed(x);
+     if(x.ok&&x.j.ok){cap('summit added',{offer:offer});done(offer);return;}
+     /* He already took DOTY Summit on this order (a yes, then Back, then the other button). Nothing is charged, and he goes on to his order. */
+     if(x.j&&x.j.error==='already'&&O[x.j.has]){cap('summit already has',{offer:offer,has:x.j.has});done(x.j.has);return;}
+     failed(offer,x); open();
      /* No saved card or a decline: say so plainly and let him go on to his order. */
-     document.querySelectorAll('.yes').forEach(function(b){b.disabled=false;b.textContent='Yes, make me a founding member';});
-     document.getElementById('msg').textContent='That didn\u2019t go through, and we didn\u2019t charge you. Your order is safe. Reply to your receipt and we\u2019ll make you a founding member.';
-     document.getElementById('msg').scrollIntoView({block:'center'});
+     say(y,'That didn\u2019t go through, and we didn\u2019t charge you. Your order is safe. R'+O[offer].help);
    }).catch(function(){
      /* No answer from our server (a dropped connection or a server error). Stripe's idempotency key makes a second tap safe. */
-     cap('summit charge failed',{offer:'summit',error:'no-answer'});
-     document.querySelectorAll('.yes').forEach(function(b){b.disabled=false;b.textContent='Yes, make me a founding member';});
-     document.getElementById('msg').textContent='That didn\u2019t go through. Your order is safe. Tap the button again, or reply to your receipt and we\u2019ll make you a founding member.';
-     document.getElementById('msg').scrollIntoView({block:'center'});
+     cap('summit charge failed',{offer:offer,error:'no-answer'}); open();
+     say(y,'That didn\u2019t go through. Your order is safe. Tap the button again, or r'+O[offer].help);
    });
 });});
 })();</script>

@@ -4,6 +4,7 @@
 // Needs: STRIPE_KEY with Checkout Sessions read, PaymentIntents write, Customers read; KIT_API_KEY.
 // The Saturday System checkout must save the card (setup_future_usage off_session) and always create a customer.
 // One charge per order: Stripe's idempotency key is tied to the first session id.
+// One DOTY Summit per order: the year and the monthly sit on one page (22 Dec 2026), and the first one he takes holds the order.
 
 import { OURS, userData, sendEvent } from './_meta.js';
 import { buyerToAttio, mtDate } from './_attio.js';
@@ -13,7 +14,8 @@ import { note } from './_sales.js';
 const OFFERS = {
   council: { cents: 3900, tag: 26905653, sku: 'dad-council', name: 'The Dad Council', key: 'oto-council-', event: 'purchase_council_', url: 'https://doty.media/council' },
   summit: { cents: 19700, tag: 27516288, sku: 'summit-founding-2027', name: 'DOTY Summit founding member', key: 'oto-summit-', event: 'purchase_summit_', url: 'https://doty.media/summit' },
-  // Shown only after a no on the year (Dirk's card, 17 Dec 2026): $47 today, then $47 every four weeks on each challenge start date from Sat Feb 6 2027.
+  // $47 today, then $47 every four weeks on each challenge start date from Sat Feb 6 2027 (Dirk's card, 17 Dec 2026).
+  // Since 22 Dec 2026 it sits beside the year on /summit. /summit-monthly still works for a link already out there.
   monthly: { cents: 4700, tag: 27528321, sku: 'summit-monthly-founding', name: 'DOTY Summit founding monthly', key: 'oto-monthly-', event: 'purchase_monthly_', url: 'https://doty.media/summit-monthly',
     price: 'price_1UnpTiRSkOmNEmox5crU9X6O', first: 'price_1UnpTiRSkOmNEmoxit1VXPjq' },
 };
@@ -25,6 +27,8 @@ const C1 = Date.UTC(2027, 0, 9, 17, 0, 0) / 1000;
 const STEP = 28 * 86400;
 function nextStart(nowS) { let t = C1; while (t < nowS + 2 * 86400) t += STEP; return t; }
 function nextCharge(nowS) { return nextStart(nowS) + STEP; }
+// The two ways to buy DOTY Summit. A dad gets one of them on an order, never both.
+const SUMMIT_OTHER = { summit: 'monthly', monthly: 'summit' };
 const SITES = ['https://doty.media', 'https://www.doty.media'];
 const MAX_AGE_S = 2 * 60 * 60; // the offer only works within two hours of the order
 
@@ -69,6 +73,27 @@ export default async function handler(req, res) {
   const email = (cs.customer_details && cs.customer_details.email) || '';
   const cust = typeof customer === 'string' ? customer : customer.id;
   const pmId = typeof pm === 'string' ? pm : pm.id;
+
+  // One DOTY Summit per order (22 Dec 2026). He can tap the year, press Back and tap the monthly, or tap both in two tabs.
+  // The first offer to write its pick on the order's payment wins: Stripe refuses a different value under the same key, even in the same second.
+  // The same offer again passes, and its own idempotency key below hands back the first charge. A declined card opens the pick again
+  // under the next number, so the other offer is still his to take. If Stripe can't save a pick at all, the charge goes ahead as before.
+  const other = SUMMIT_OTHER[which];
+  let tries = 0, notesDown = false; // notesDown: Stripe didn't answer a note, so we don't make him wait on another one
+  if (other) {
+    const m = pi.metadata || {};
+    if (m['sold_' + other]) return res.status(409).json({ error: 'already', has: other });
+    tries = Object.keys(m).filter((k) => /^summit_open_\d+$/.test(k)).length;
+    const picked = await note(key, pi.id, 'summit_pick_' + tries, which);
+    if (picked === 'failed') notesDown = true;
+    if (picked === 'taken') {
+      // Someone holds this pick. Read who: the same offer from another tab may go on, the other offer may not.
+      const held = await stripe(`/payment_intents/${pi.id}`, key);
+      const who = held.ok && held.j && held.j.metadata ? held.j.metadata['summit_pick_' + tries] : null;
+      if (who !== which) return res.status(409).json(SUMMIT_OTHER[who] ? { error: 'already', has: who } : { error: 'busy' });
+    }
+  }
+  const reopen = async () => { if (other && !notesDown) await note(key, pi.id, 'summit_open_' + tries, '1'); };
   let paidId = null;
   if (O.price) {
     // Subscription on the saved card: the first invoice carries only the one time $47 (Challenge 1, or the next one), paid now.
@@ -100,6 +125,7 @@ export default async function handler(req, res) {
       console.error('oto subscription failed', sub.status, e.type || null, e.code || null, sub.j && sub.j.status, inv && inv.status);
       // A plan that exists with an unpaid first invoice must not stay: it would charge him later after we told him it didn't go through.
       if (made && sub.j.id) { try { await stripe(`/subscriptions/${sub.j.id}`, key, { method: 'DELETE' }); } catch (x) {} }
+      await reopen();
       return res.status(402).json({ error: 'charge', code: e.code || (invUnpaid ? 'invoice_unpaid' : null), decline: e.decline_code || null, type: e.type || null, http: sub.status });
     }
     if (!inv) console.error('oto subscription: invoice not readable, trusting status', sub.j.status, sub.j.id);
@@ -121,6 +147,7 @@ export default async function handler(req, res) {
   if (!c.ok || !c.j || c.j.status !== 'succeeded') {
     const e = c.j && c.j.error ? c.j.error : {};
     console.error('oto charge failed', c.status, e.type || null, e.code || null);
+    await reopen();
     return res.status(402).json({ error: 'charge', code: e.code || null, decline: e.decline_code || null, type: e.type || null, http: c.status });
   }
   paidId = c.j.id;
@@ -149,7 +176,7 @@ export default async function handler(req, res) {
   // The note also tells /api/ours that the page he lands on next may count this sale. Our own orders go to Test Events every time, with no note.
   const ours = OURS(email);
   const sold = 'sold_' + which;
-  const first = ours || (!pi.metadata?.[sold] && (await note(key, pi.id, sold, new Date().toISOString())) !== 'taken');
+  const first = ours || (!pi.metadata?.[sold] && (notesDown || (await note(key, pi.id, sold, new Date().toISOString())) !== 'taken'));
   if (first) await sendEvent({
     event_name: 'Purchase',
     event_time: Math.floor(Date.now() / 1000),
