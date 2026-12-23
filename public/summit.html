@@ -442,7 +442,7 @@ function open(){all.forEach(function(b){b.disabled=false;b.textContent=O[b.getAt
 /* The note goes right under the buttons he tapped, top or bottom, and the terms stay where they are. */
 function say(y,text){var box=y.closest('.hero-c,.box'), m=box&&box.querySelector('.ymsg'); if(!m)return; m.textContent=text; m.hidden=false; m.scrollIntoView({block:'center'});}
 all.forEach(function(y){var offer=y.getAttribute('data-offer'); y.addEventListener('click',function(){
-  if(u.get('review')==='1'){y.textContent='Review link: no charge';return;}
+  if(u.get('review')==='1'){y.textContent='No charge';return;}
   if(!sid){location.href='/start?'+t.toString();return;}
   all.forEach(function(b){b.disabled=true;}); y.textContent='Adding it';
   cap('summit yes tapped',{offer:offer});
