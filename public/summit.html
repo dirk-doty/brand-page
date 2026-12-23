@@ -216,6 +216,9 @@ em{font-style:italic;color:#FFB413}
  /* A taller phone gets a taller photo, up to 52vw, and the $47 button still ends above the first scroll (everything under the photo is at most 492px tall). */
  .hero-v{height:clamp(44vw,calc(100svh - 504px),52vw)}
  .hero-v img{object-position:50% 41.5%;-webkit-mask-image:linear-gradient(180deg,#000 97%,transparent 100%);mask-image:linear-gradient(180deg,#000 97%,transparent 100%)}
+ /* The photo zoomed out (23 Dec 2026). At this height the full width crop showed only the tops of the kids' heads. The photo now stands at 80% of the width, in the middle, so the dad and both kids show. Its sides fade into the pine. The photo is no taller than before, so both Yes buttons end where they did. */
+ .hero-v{background:#022822}
+ .hero-v img{width:80%;margin:0 auto;object-position:50% 43%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
  .okbar{padding:5px 12px}
  .hero-c{margin-top:4px}
  .hero h1{margin:2px 0 10px}
