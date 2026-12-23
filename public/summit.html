@@ -253,6 +253,62 @@ em{font-style:italic;color:#FFB413}
  .hero .price b{font-size:42px}
  .hero .yes{padding:15px 24px}
 }
+
+/* Two prices side by side, like a pricing page (Dirk, 23 Dec 2026: "They can be side by side like a SaaS pricing page"). One card each, the same height, and both Yes buttons on one line. */
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;max-width:520px;text-align:left}
+.opts .opt{display:flex;flex-direction:column;margin:0;border:1px solid rgba(245,246,225,.34);padding:17px 18px 18px}
+.opts .opt.best{border:2px solid #FFB413;padding:16px 17px 17px}
+.opts .pl{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#BFF3D3}
+.opts .best .pl{color:#FFB413}
+.opts .opt .price,.opts .opt .price2{display:flex;align-items:baseline;justify-content:flex-start;gap:10px;margin:10px 0 5px}
+.opts .opt .price b,.opts .opt .price2 b{font-family:'Libre Baskerville',Georgia,serif;font-size:40px;line-height:1}
+.opts .opt .price s{font-size:20px}
+.opts .per{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#BFF3D3}
+.opts .pg{font-size:15px;line-height:1.4;color:rgba(245,246,225,.88);margin:9px 0 15px}
+.opts .opt .yes{margin:auto 0 0;max-width:none;padding:16px 8px;font-size:15px;letter-spacing:.1em;white-space:nowrap}
+.opts .opt .yes.alt{padding:14px 6px}
+.box .opts{margin:0 auto}
+.opts .opt,.opts .opt+.opt,.hero .opts .opt+.opt{margin:0}
+/* Beside the photo from 760 to 899 wide the column is narrow, so the cards tighten up. */
+@media (min-width:760px) and (max-width:899px){
+ .hero .opts{gap:10px}
+ .hero .opts .opt{padding:15px 12px 14px}
+ .hero .opts .opt.best{padding:14px 11px 13px}
+ .hero .opts .pl{letter-spacing:.06em}
+ .hero .opts .per{letter-spacing:.04em}
+ .hero .opts .opt .price b,.hero .opts .opt .price2 b{font-size:34px}
+ .hero .opts .opt .price s{font-size:17px}
+ .hero .opts .opt .price,.hero .opts .opt .price2{gap:8px}
+ .hero .opts .opt .yes{letter-spacing:.06em;padding-left:4px;padding-right:4px}
+}
+@media (max-width:480px){
+ .opts{gap:8px}
+ .opts .opt{padding:11px 10px 10px}
+ .opts .opt.best{padding:10px 9px 9px}
+ .opts .pl{letter-spacing:.06em}
+ .opts .opt .price,.opts .opt .price2{gap:7px;margin:7px 0 4px}
+ .opts .opt .price b,.opts .opt .price2 b{font-size:32px}
+ .opts .opt .price s{font-size:16px}
+ .opts .per{letter-spacing:.03em}
+ /* On a phone the line about each price is left off, so both Yes buttons sit well inside the first screen. The small print under the cards says the same. */
+ .opts .pg{display:none}
+ .opts .per{margin-bottom:11px}
+ .opts .opt .yes{padding:13px 4px;font-size:14px;letter-spacing:.06em}
+ .opts .opt .yes.alt{padding:11px 2px}
+}
+@media (max-width:370px){
+ .opts{gap:6px}
+ .opts .opt{padding:9px 8px 8px}
+ .opts .opt.best{padding:8px 7px 7px}
+ .opts .pl{letter-spacing:.02em}
+ .opts .per{letter-spacing:0;margin-bottom:9px}
+ .opts .opt .price b,.opts .opt .price2 b{font-size:28px}
+ .opts .opt .price,.opts .opt .price2{margin:5px 0 3px}
+ .opts .opt .yes{padding:12px 2px;letter-spacing:.04em}
+ .opts .opt .yes.alt{padding:10px 0}
+}
+@media (max-width:480px){.box .opts{margin:0 -12px}}
+@media (max-width:340px){.box .opts{margin:0 -16px}.hero .opts{margin-left:-7px;margin-right:-7px}.opts .pl{letter-spacing:0}.opts .opt{padding:7px 8px 7px}.opts .opt.best{padding:6px 7px 6px}.opts .opt .price b,.opts .opt .price2 b{font-size:26px}.opts .per{margin-bottom:7px}.opts .opt .yes{padding:11px 2px}.opts .opt .yes.alt{padding:9px 0}}
 </style>
 <script>window.DOTY_PAGE='summit';</script>
 <script src="/ph.js" defer></script>
@@ -269,10 +325,10 @@ em{font-style:italic;color:#FFB413}
 <p class="sub">For 12 days straight, your answer is&nbsp;yes. We plan every day for&nbsp;you. <b>DOTY Summit</b> is 13&nbsp;Dad Challenges a year, most with your&nbsp;kids. Some for you and some with your&nbsp;guys. <strong class="asp">Become the dad you want to be in&nbsp;2027.</strong></p>
 <ul class="facts"><li><b>13</b><span>challenges</span></li><li><b>12</b><span>days each</span></li><li><b>Jan&nbsp;9</b><span>start date</span></li></ul>
 <div class="opts">
-<div class="opt"><div class="price"><s>$611</s><b>$197</b><span class="per">once</span></div>
-<button class="yes" type="button" data-offer="summit">Yes, make me a founding member</button></div>
-<div class="opt"><div class="price2"><b>$47</b><span class="per">every four weeks</span></div>
-<button class="yes alt" type="button" data-offer="monthly">Yes, one challenge at a time</button></div>
+<div class="opt best"><div class="pl">Founding member</div><div class="price"><s>$611</s><b>$197</b></div><span class="per">once</span><p class="pg">All 13 challenges in&nbsp;2027.</p>
+<button class="yes" type="button" data-offer="summit" aria-label="Yes, make me a founding member">Yes, I&rsquo;m&nbsp;in</button></div>
+<div class="opt"><div class="pl">One at a time</div><div class="price2"><b>$47</b></div><span class="per">every four weeks</span><p class="pg">Start with Challenge&nbsp;1.</p>
+<button class="yes alt" type="button" data-offer="monthly" aria-label="Yes, one challenge at a time">Yes, I&rsquo;m&nbsp;in</button></div>
 </div>
 <p class="fine ymsg" role="status" hidden></p>
 <p class="fine"><span>One click charges the card you just&nbsp;used.</span><span><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.</span><span><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks.</span><span>Cancel any time at&nbsp;doty.media/manage.</span></p>
@@ -356,10 +412,12 @@ em{font-style:italic;color:#FFB413}
 </ul>
 <div class="box">
 <p class="stake">Without other dads in it with you, you&rsquo;ll probably be back to the old routine by&nbsp;February.</p>
-<div class="price"><s>$611</s><b>$197</b><span class="per">once</span></div>
-<button class="yes" type="button" data-offer="summit">Yes, make me a founding member</button>
-<div class="price2"><b>$47</b><span class="per">every four weeks</span></div>
-<button class="yes alt" type="button" data-offer="monthly">Yes, one challenge at a time</button>
+<div class="opts">
+<div class="opt best"><div class="pl">Founding member</div><div class="price"><s>$611</s><b>$197</b></div><span class="per">once</span><p class="pg">All 13 challenges in&nbsp;2027.</p>
+<button class="yes" type="button" data-offer="summit" aria-label="Yes, make me a founding member">Yes, I&rsquo;m&nbsp;in</button></div>
+<div class="opt"><div class="pl">One at a time</div><div class="price2"><b>$47</b></div><span class="per">every four weeks</span><p class="pg">Start with Challenge&nbsp;1.</p>
+<button class="yes alt" type="button" data-offer="monthly" aria-label="Yes, one challenge at a time">Yes, I&rsquo;m&nbsp;in</button></div>
+</div>
 <p class="fine ymsg" role="status" hidden></p>
 <p class="fine"><span>One click charges the card you just&nbsp;used.</span><span><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.</span><span><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks.</span><span>Cancel any time at&nbsp;doty.media/manage.</span></p>
 <a class="no" id="no" href="/start?p=all">No thanks, take me to my&nbsp;order</a>
@@ -373,8 +431,8 @@ var u=new URLSearchParams(location.search), sid=u.get('session_id')||'';
 var t=new URLSearchParams(location.search); if(!t.get('p'))t.set('p','all'); t.delete('review');
 /* One offer page (Dirk, 22 Dec 2026): the founding year and the $47 every four weeks sit side by side, and a no goes straight to his order. */
 var n=document.getElementById('no'); n.href='/start?'+t.toString();
-var O={summit:{flag:'s',label:'Yes, make me a founding member',help:'eply to your receipt and we\u2019ll make you a founding member.'},
-       monthly:{flag:'m',label:'Yes, one challenge at a time',help:'eply to your receipt and we\u2019ll set up DOTY Summit.'}};
+var O={summit:{flag:'s',label:'Yes, I\u2019m\u00a0in',help:'eply to your receipt and we\u2019ll make you a founding member.'},
+       monthly:{flag:'m',label:'Yes, I\u2019m\u00a0in',help:'eply to your receipt and we\u2019ll set up DOTY Summit.'}};
 function done(offer){var q=new URLSearchParams(t.toString());q.set(O[offer].flag,'1');location.href='/start?'+q.toString();}
 /* Funnel steps for PostHog (19 Dec 2026): a tap on Yes, a charge that went through, and a charge that failed with Stripe's reason. No name or email. */
 function cap(n,p){try{if(window.posthog&&posthog.capture)posthog.capture(n,p||{});}catch(e){}}
@@ -386,7 +444,7 @@ function say(y,text){var box=y.closest('.hero-c,.box'), m=box&&box.querySelector
 all.forEach(function(y){var offer=y.getAttribute('data-offer'); y.addEventListener('click',function(){
   if(u.get('review')==='1'){y.textContent='Review link: no charge';return;}
   if(!sid){location.href='/start?'+t.toString();return;}
-  all.forEach(function(b){b.disabled=true;}); y.textContent='Adding it to your order';
+  all.forEach(function(b){b.disabled=true;}); y.textContent='Adding it';
   cap('summit yes tapped',{offer:offer});
   fetch('/api/oto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,offer:offer})})
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,st:r.status,j:j};});})
