@@ -18,16 +18,17 @@ CH = [
 ]
 SEASONS = [
  ("Winter","Show up at home.","The first challenge is the easiest of the\u00a0year.","s-winter","A dad takes a selfie with his daughter and son beside their snowman.",0,3),
- ("Spring","Get outside and work.","Your build starts on Memorial Day\u00a0weekend.","s-spring","A dad and his son plant seeds in the garden.",3,6),
+ ("Spring","Get outside and work.","Your build starts on Memorial\u00a0Day\u00a0weekend.","s-spring","A dad and his son plant seeds in the garden.",3,6),
  ("Summer","Slow down and talk.","You end the warmest nights of the year\u00a0outside.","s-summer","A dad and his son stand by their tent at sunset.",6,9),
  ("Fall","Give to other people.","The year ends with a tradition your family\u00a0keeps.","s-fall","A dad and his daughter laugh at a farmers market stand.",9,13),
 ]
 D = lambda s: datetime.date.fromisoformat(s)
 def md(d): return d.strftime('%b ') + str(d.day)
 e = html.escape
+def glue(x): return '\u00a0'.join(x.rsplit(' ',1))
 def row(i):
     d,n,t=CH[i]
-    return f'<li><span class="dt"><b>{i+1}</b>{md(D(d))}</span><div><h4>{e(n)}</h4><p>{e(t).replace("&#x27;","&rsquo;")}</p></div></li>'
+    return f'<li><span class="dt"><b>{i+1}</b>{md(D(d))}</span><div><h4>{e(n)}</h4><p>{e(glue(t)).replace("&#x27;","&rsquo;")}</p></div></li>'
 rows = ''.join(f'<div class="season"><img src="/images/summit/{img}.webp" width="800" height="600" alt="{e(alt)}" loading="lazy"><div class="sh"><span class="eb">{name} &middot; {"Challenges" if b-a>1 else "Challenge"} {a+1} to {b}</span><h3>{e(t1)}</h3><p>{e(t2)}</p></div><ol class="cal">{"".join(row(i) for i in range(a,b))}</ol></div>' for name,t1,t2,img,alt,a,b in SEASONS)
 
 rows = rows.replace('\u00a0','&nbsp;')  # a glued last pair of words, so no word sits alone on a phone
