@@ -55,6 +55,17 @@ export default async function handler(req, res) {
     p.set('after_expiration[recovery][enabled]', 'true');
     p.set('after_expiration[recovery][allow_promotion_codes]', 'false');
     p.set('expires_at', String(Math.floor(Date.now() / 1000) + 31 * 60));
+    // The email field test (preview, Dec 2026). Half the dads get our own email field above the card form (ef 'b'); the order notes which half.
+    // His email goes on the order, so Stripe's form shows it filled in, and if he walks away api/stripe-webhook.js finds it and starts the
+    // recovery emails (it already reads customer_email). keep: he was already in Stripe's form, so this order is never shown; it only waits
+    // with his email and closes in 31 minutes. If he bought, the webhook skips him: he has the buyer tag by then.
+    if (body.ef === 'a' || body.ef === 'b') p.set('metadata[ef]', body.ef);
+    const email = typeof body.email === 'string' ? body.email.trim() : '';
+    if (email && email.length <= 254 && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) p.set('customer_email', email);
+    if (body.keep === true) {
+      if (!p.has('customer_email') || !origin) return res.status(400).json({ error: 'email' });
+      p.set('metadata[ef_keep]', '1');
+    }
   } else {
     p.set('return_url', 'https://doty.media/thanks?' + (cart === 'both' ? 'p=both&' : cart === 'council' ? 'p=council&' : '') + 'session_id={CHECKOUT_SESSION_ID}');
   }
@@ -77,5 +88,6 @@ export default async function handler(req, res) {
   if (!r.ok || !j || !j.client_secret) {
     return res.status(502).json({ error: 'stripe', type: j && j.error ? j.error.type : null, code: j && j.error ? (j.error.code || null) : null });
   }
+  if (body.keep === true) return res.status(200).json({ saved: true });
   return res.status(200).json({ clientSecret: j.client_secret });
 }
