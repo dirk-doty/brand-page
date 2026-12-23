@@ -366,6 +366,9 @@ html:not(.offer-b) .ob{display:none!important}
 @media(max-width:380px){.offer-b .oh{font-size:min(26px,calc((87.5vw - 50px)/10.4))}.sysname{font-size:min(24px,calc((87.5vw - 50px)/11.3))}}
 /* The add on: its price follows the name on the same line, or drops with the name's last word. */
 .bump.ob .bump-top{display:block}.bump.ob .bump-tag{margin-left:6px}
+/* Small phones: the add on's name takes the sales page's sizes, so it holds one line with its price. */
+@media(max-width:380px){.bump.ob{padding:12px 10px}.bump.ob b{font-size:15px;white-space:nowrap}}
+@media(max-width:348px){.bump.ob{gap:8px;padding:10px 8px}.bump.ob input{width:18px;height:18px}.bump.ob b{font-size:14px}.bump.ob .bump-tag{font-size:11px;letter-spacing:.1em;margin-left:4px}}
 /* The section to work on first keeps its two words together. */
 .fold .first em{white-space:nowrap}
 /* The buy buttons break after 52 or not at all. */
