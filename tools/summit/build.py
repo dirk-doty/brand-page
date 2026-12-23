@@ -57,4 +57,28 @@ open(os.path.join(REPO,'public/cal/summit.ics'),'w',newline='').write(ics)
 page=open(os.path.join(os.path.dirname(__file__),'summit.tpl.html')).read().replace('{{ROWS}}',rows)
 open(os.path.join(REPO,'public/summit.html'),'w').write(page)
 open(os.path.join(REPO,'public/summit-monthly.html'),'w').write(open(os.path.join(os.path.dirname(__file__),'monthly.tpl.html')).read())
+
+# The same page for a dad who already owns 52 Saturday Mornings (public/summit-founding.html, 23 Dec 2026). He comes from an email, so a Yes
+# opens Stripe's order form and never charges in one click. It is made from the page above, so the two never drift apart: each change below
+# must find its line exactly as many times as it says, or the build stops.
+F = os.path.join(os.path.dirname(__file__), 'founding')
+part = lambda n: open(os.path.join(F, n)).read()
+def swap(text, old, new, times=1):
+    assert text.count(old) == times, f'summit-founding: expected {times} of {old[:60]!r}, found {text.count(old)}'
+    return text.replace(old, new)
+f = page
+f = swap(f, "<script>window.DOTY_PAGE='summit';</script>", "<script>window.DOTY_PAGE='summit-founding';</script>")
+f = swap(f, '</head>', part('head.html') + '</head>')
+# The lines written for the minute after checkout come off: the order bar (it shows again once he has ordered here), the one click line, the no thanks link.
+f = swap(f, '<div class="okbar">', '<div class="okbar" id="okbar" hidden>')
+f = swap(f, '<header class="hero">', part('in.html') + '<header class="hero">')
+f = swap(f, '<span class="eb-w">You just planned 52&nbsp;Saturdays</span>', '<span class="eb-w">You planned 52&nbsp;Saturdays</span>')
+f = swap(f, '<span>One click charges the card you just&nbsp;used.</span>', '', 2)
+f = swap(f, '<a class="no" id="no" href="/start?p=all">No thanks, take me to my&nbsp;order</a>\n', '')
+f = swap(f, '<footer class="sf">', part('sheet.html') + '<footer class="sf">')
+a, b = f.rindex('<script>(function(){'), f.rindex('})();</script>') + len('})();</script>')
+assert 'fetch(\'/api/oto\'' in f[a:b], 'summit-founding: the last script is not the one click script'
+f = f[:a] + '<script>' + part('page.js') + '</script>' + f[b:]
+assert '/api/oto' not in f and 'One click' not in f and 'Your order is safe' not in f
+open(os.path.join(REPO,'public/summit-founding.html'),'w').write(f)
 print('ok', len(CH))

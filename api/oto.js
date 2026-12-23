@@ -79,6 +79,8 @@ export default async function handler(req, res) {
   // The same offer again passes, and its own idempotency key below hands back the first charge. A declined card opens the pick again
   // under the next number, so the other offer is still his to take. If Stripe can't save a pick at all, the charge goes ahead as before.
   const other = SUMMIT_OTHER[which];
+  // An order from the Summit order form (api/summit-checkout.js) already is DOTY Summit, so there is nothing to add to it in one click (23 Dec 2026).
+  if (cs.metadata && SUMMIT_OTHER[cs.metadata.summit_offer]) return res.status(409).json({ error: 'already', has: cs.metadata.summit_offer });
   let tries = 0, notesDown = false; // notesDown: Stripe didn't answer a note, so we don't make him wait on another one
   if (other) {
     const m = pi.metadata || {};
@@ -194,4 +196,4 @@ export default async function handler(req, res) {
   return res.status(200).json({ ok: true, id: paidId });
 }
 
-export { OFFERS }; // api/ours.js reads the names and prices from here
+export { OFFERS, nextCharge, C1, STEP }; // api/ours.js reads the names and prices from here; the Summit order form (api/summit-checkout.js, api/_summit-form.js) reads the start dates too

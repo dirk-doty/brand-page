@@ -1,0 +1,38 @@
+<script>/* He comes back here from Stripe's order form with done and session_id in the address. The sales page stays out of sight until we know the order was paid. */
+if(/[?&]done=(summit|monthly)(&|$)/.test(location.search)&&/[?&]session_id=cs_/.test(location.search))document.documentElement.classList.add('chk');</script>
+<style>
+/* The Summit page for a dad who already owns 52 Saturday Mornings (23 Dec 2026). Same page as /summit, with three differences:
+   no order bar until he has ordered here, a Yes opens Stripe's order form on a sheet over the page, and a last screen once he has paid. */
+.okbar[hidden]{display:none}
+html.chk body>*{visibility:hidden}
+html.done .hero,html.done body>section{display:none}
+.in{display:none;background:#022822;border:8px solid #FFB413;padding:24px clamp(18px,6vw,64px) clamp(48px,9vh,96px)}
+html.done body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+html.done .in{display:block;flex:1 0 auto}
+.in .logo img{height:34px;display:block}
+.in-c{max-width:600px;margin:clamp(36px,8vh,88px) auto 0}
+.in h1{font-size:clamp(30px,3.4vw,48px);line-height:1.08;margin:12px 0 16px}
+.in .sub{margin-bottom:24px}
+.in .sub a{color:#F5F6E1;text-decoration:underline;text-underline-offset:3px}
+.in a.yes{text-decoration:none;text-align:center}
+@media (max-width:359px){.in .eb{letter-spacing:.1em}}
+@media (min-width:760px){html.done .in{display:flex;flex-direction:column}.in-c{margin:auto;width:100%;padding-bottom:6vh}}
+html.paying{overflow:hidden}
+.pay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:#022822;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pay[hidden]{display:none}
+.pay-in{max-width:480px;margin:0 auto;padding:14px 0 48px}
+.pay-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px 18px}
+.pay-x{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:13px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:#F5F6E1;background:transparent;border:1px solid rgba(245,246,225,.5);padding:12px 16px;cursor:pointer}
+.pay-x:focus-visible{outline:3px solid #FFB413;outline-offset:3px}
+.pay-ol{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#FFB413;white-space:nowrap}
+.pay-pick{padding:0 20px}
+.pay-pl{font-family:'DM Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#F5F6E1;white-space:nowrap}
+.pay-pr{display:flex;align-items:baseline;gap:12px;margin-top:8px}
+.pay-pr b{font-family:'Libre Baskerville',Georgia,serif;font-size:44px;line-height:1;color:#F5F6E1}
+.pay-pr span{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#BFF3D3;white-space:nowrap}
+.pay .fine{max-width:none;margin:12px 0 0;padding:0 20px;text-wrap:pretty}
+.pay .fine>span{display:inline}
+.paybox{background:#fff;min-height:360px;margin-top:18px;padding:6px 0}
+.pay-pv{font-family:'DM Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-align:center;color:#022822;background:#FFB413;padding:10px 12px;margin:0 0 14px}
+@media (min-width:520px){.pay-in{padding-top:36px}.paybox{border:2px solid #FFB413}.pay-top,.pay-pick,.pay .fine{padding-left:0;padding-right:0}}
+</style>

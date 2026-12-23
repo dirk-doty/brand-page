@@ -54,6 +54,10 @@
       "destination": "/summit-monthly.html"
     },
     {
+      "source": "/summit-founding",
+      "destination": "/summit-founding.html"
+    },
+    {
       "source": "/crew",
       "destination": "/crew.html"
     },
