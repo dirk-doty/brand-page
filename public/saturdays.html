@@ -391,7 +391,7 @@ h2{font-size:clamp(24px,7vw,30px)}
   function mountPay() {
     if (!PK || busy) return;
     busy = true;
-    var want = bump2.checked, mine = ++turn, late, order;
+    var want = bump2.checked, mine = ++turn, late, order, rode;
     /* Stripe doesn't tell the page when our server couldn't open the order. It fills the box with "Something went wrong", and our button is
        gone (found 22 Dec 2026). So the page watches too. When our server or Stripe can't start a form in 10 seconds, he gets the button back.
        What happens inside Stripe's box after that, the page can't see. */
@@ -401,9 +401,10 @@ h2{font-size:clamp(24px,7vw,30px)}
       stripeObj = stripeObj || window.Stripe(PK);
       if (co) { try { co.destroy(); } catch (e) {} co = null; }
       late = setTimeout(noForm, 10000); mountedAt = Date.now();
+      rode = efMail; /* the email this order carries; if he types or fixes it while the order opens, it's sent again once it's open */
       order = fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ef === 'b' ? { offer: 'b', rainy: want, ef: ef, email: efMail || undefined, bid: efBid || undefined, prev: efPrev() || undefined } : { offer: 'b', rainy: want, ef: ef }) })
         .then(function (r) { if (!r.ok) throw new Error('checkout'); return r.json(); })
-        .then(function (j) { if (!j || !j.clientSecret) throw new Error('checkout'); if (mine === turn) { efSecret = j.clientSecret; if (ef === 'b') efPrev(j.held ? j.clientSecret : ''); } return j.clientSecret; });
+        .then(function (j) { if (!j || !j.clientSecret) throw new Error('checkout'); if (mine === turn) { efSecret = j.clientSecret; if (ef === 'b') { efPrev(j.held ? j.clientSecret : ''); if (efMail !== rode) { efSaved = ''; efSave(); } } } return j.clientSecret; });
       order.catch(function () {});
       return stripeObj.initEmbeddedCheckout({ fetchClientSecret: function () { return order; } });
     }).then(function (c) {
