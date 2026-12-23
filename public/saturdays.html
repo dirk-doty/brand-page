@@ -352,14 +352,15 @@ h2{font-size:clamp(24px,7vw,30px)}
   var oname = document.getElementById('oname'), oprice = document.getElementById('oprice');
   var paybox = document.getElementById('paybox'), ocard = document.getElementById('buy');
   var PK = 'pk_live_51QbpzxRSkOmNEmox1rTmAqyBXmlkitOB95mKoYkFklYOS7EmQCvVQpTShwI9wlU6jiPQNBGrKZu6hPtSkpgwlAct003qsPQO4q';
-  var payOn = false, busy = false, co = null, stripeObj = null, icSent = false, mountedAt = 0;
+  var payOn = false, busy = false, co = null, stripeObj = null, icSent = false, mountedAt = 0, formFor = null, turn = 0;
   function cname() { return bump2.checked ? '52 Saturday Mornings with bonuses and The Rainy Day' : '52 Saturday Mornings with bonuses'; }
-  function offer() {
+  function words() {
     var rainy = bump2.checked;
     go.href = rainy ? 'https://buy.stripe.com/28E3cxcxw4ul9VF5jXes00i' : 'https://buy.stripe.com/28EbJ3eFE4uld7R4fTes00h';
     go.textContent = rainy ? 'Get both' : 'Get 52 Saturday Mornings'; var sn = document.querySelector('.stot.snow b'); if (sn) sn.textContent = rainy ? '$41' : '$29';
-    if (payOn) mountPay();
+    var mp = document.querySelector('#mbar .mp'); if (mp) mp.firstChild.nodeValue = rainy ? '$41' : '$29';
   }
+  function offer() { words(); if (payOn && bump2.checked !== formFor) mountPay(); }
   function loadStripe() {
     return new Promise(function (ok, no) {
       if (window.Stripe) return ok();
@@ -370,20 +371,32 @@ h2{font-size:clamp(24px,7vw,30px)}
   function mountPay() {
     if (!PK || busy) return;
     busy = true;
-    var want = bump2.checked;
+    var want = bump2.checked, mine = ++turn, late, order;
+    /* Stripe doesn't tell the page when our server couldn't open the order. It fills the box with "Something went wrong", and our button is
+       gone (found 22 Dec 2026). So the page watches too. When our server or Stripe can't start a form in 10 seconds, he gets the button back.
+       What happens inside Stripe's box after that, the page can't see. */
+    function noForm() { clearTimeout(late); if (mine !== turn) return; turn++; busy = false; formFor = want; showButton(); }
+    words();
     loadStripe().then(function () {
       stripeObj = stripeObj || window.Stripe(PK);
       if (co) { try { co.destroy(); } catch (e) {} co = null; }
-      return stripeObj.initEmbeddedCheckout({ fetchClientSecret: function () {
-        return fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ offer: 'b', rainy: want }) })
-          .then(function (r) { if (!r.ok) throw new Error('checkout'); return r.json(); })
-          .then(function (j) { return j.clientSecret; });
-      } });
+      late = setTimeout(noForm, 10000); mountedAt = Date.now();
+      order = fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ offer: 'b', rainy: want }) })
+        .then(function (r) { if (!r.ok) throw new Error('checkout'); return r.json(); })
+        .then(function (j) { if (!j || !j.clientSecret) throw new Error('checkout'); return j.clientSecret; });
+      order.catch(function () {});
+      return stripeObj.initEmbeddedCheckout({ fetchClientSecret: function () { return order; } });
     }).then(function (c) {
+      if (mine !== turn) { c.destroy(); return; } /* too late, he has the button */
       co = c; paybox.hidden = false; go.classList.add('is-off');
-      c.mount('#pay'); payOn = true; busy = false; mountedAt = Date.now();
+      c.mount('#pay'); payOn = true; busy = false; formFor = want;
       if (bump2.checked !== want) mountPay();
-    }).catch(function () { busy = false; payOn = false; paybox.hidden = true; go.classList.remove('is-off'); });
+      return order.then(function () { clearTimeout(late); });
+    }).catch(noForm);
+  }
+  function showButton() {
+    if (co) { try { co.destroy(); } catch (e) {} co = null; }
+    paybox.hidden = true; go.classList.remove('is-off');
   }
   go.addEventListener('click', function () { if (icSent) return; icSent = true; if (window.fbq) { try { window.fbq('track', 'InitiateCheckout', { content_name: cname(), value: bump2.checked ? 41 : 29, currency: 'USD' }); } catch (e) {} } });
   /* Meta's InitiateCheckout fires once, the first time he taps into the card form. */
@@ -399,11 +412,22 @@ h2{font-size:clamp(24px,7vw,30px)}
   window.addEventListener('blur', function () { setTimeout(icCheck, 0); });
   icT = setInterval(function () { if (icSent || ++icN > 1300) { clearInterval(icT); return; } icCheck(); }, 700);
   bump2.addEventListener('change', offer); offer();
-  /* Each card form closes after 30 minutes unpaid (checkout recovery, 21 Dec 2026). Open a fresh one at 25 minutes when he
-     hasn't started typing, or when he comes back to this tab, so a slow reader never meets a closed form. */
-  function freshPay(back) { if (payOn && !busy && mountedAt && Date.now() - mountedAt > 25 * 60 * 1000 && (back || !icSent) && !document.hidden) mountPay(); }
-  document.addEventListener('visibilitychange', function () { freshPay(true); });
-  setInterval(function () { freshPay(false); }, 30000);
+  /* He left the page and pressed Back (both found 22 Dec 2026). Chrome can load the page again and put his check mark back without saying so, a
+     $41 form under a $29 price. So the price, the button and the form follow his check mark: just after the page is read, once the pictures are
+     in, and each time a form opens. Or the browser shows the page just as he left it, and Stripe's form can't live through that: it says
+     "Something went wrong" and stays that way. So he gets a fresh form, or the button if he has already ordered in this tab. */
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(offer, 50); });
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted || !payOn) return offer();
+    var ordered = false; try { ordered = !!sessionStorage.getItem('doty_order_key'); } catch (x) {}
+    if (ordered) { turn++; busy = payOn = false; showButton(); } else mountPay(); /* turn++ stops a form that is already on its way */
+  });
+  /* Stripe closes each card form after 31 minutes unpaid (checkout recovery, 21 Dec 2026). A dad who hasn't tapped into it gets a fresh one at 25
+     minutes. Once he has tapped in, it stays while it's still good, even if he goes to his bank's app and comes back, and he gets a fresh one
+     when it has closed. */
+  function freshPay() { if (payOn && !busy && mountedAt && Date.now() - mountedAt > (icSent ? 31.2 : 25) * 60 * 1000 && !document.hidden) mountPay(); }
+  document.addEventListener('visibilitychange', freshPay);
+  setInterval(freshPay, 30000);
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); mountPay(); } }, { rootMargin: '900px 0px' });
     io.observe(ocard);
