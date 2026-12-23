@@ -352,14 +352,15 @@ h2{font-size:clamp(24px,7vw,30px)}
   var oname = document.getElementById('oname'), oprice = document.getElementById('oprice');
   var paybox = document.getElementById('paybox'), ocard = document.getElementById('buy');
   var PK = 'pk_live_51QbpzxRSkOmNEmox1rTmAqyBXmlkitOB95mKoYkFklYOS7EmQCvVQpTShwI9wlU6jiPQNBGrKZu6hPtSkpgwlAct003qsPQO4q';
-  var payOn = false, busy = false, co = null, stripeObj = null, icSent = false, mountedAt = 0;
+  var payOn = false, busy = false, co = null, stripeObj = null, icSent = false, mountedAt = 0, formFor = null;
   function cname() { return bump2.checked ? '52 Saturday Mornings with bonuses and The Rainy Day' : '52 Saturday Mornings with bonuses'; }
-  function offer() {
+  function words() {
     var rainy = bump2.checked;
     go.href = rainy ? 'https://buy.stripe.com/28E3cxcxw4ul9VF5jXes00i' : 'https://buy.stripe.com/28EbJ3eFE4uld7R4fTes00h';
     go.textContent = rainy ? 'Get both' : 'Get 52 Saturday Mornings'; var sn = document.querySelector('.stot.snow b'); if (sn) sn.textContent = rainy ? '$41' : '$29';
-    if (payOn) mountPay();
+    var mp = document.querySelector('#mbar .mp'); if (mp) mp.firstChild.nodeValue = rainy ? '$41' : '$29';
   }
+  function offer() { words(); if (payOn && bump2.checked !== formFor) mountPay(); }
   function loadStripe() {
     return new Promise(function (ok, no) {
       if (window.Stripe) return ok();
@@ -371,16 +372,18 @@ h2{font-size:clamp(24px,7vw,30px)}
     if (!PK || busy) return;
     busy = true;
     var want = bump2.checked, order;
+    words();
     loadStripe().then(function () {
       stripeObj = stripeObj || window.Stripe(PK);
       if (co) { try { co.destroy(); } catch (e) {} co = null; }
       order = fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ offer: 'b', rainy: want }) })
         .then(function (r) { if (!r.ok) throw new Error('checkout'); return r.json(); })
         .then(function (j) { if (!j || !j.clientSecret) throw new Error('checkout'); return j.clientSecret; });
+      order.catch(function () {});
       return stripeObj.initEmbeddedCheckout({ fetchClientSecret: function () { return order; } });
     }).then(function (c) {
       co = c; paybox.hidden = false; go.classList.add('is-off');
-      c.mount('#pay'); payOn = true; busy = false; mountedAt = Date.now();
+      c.mount('#pay'); payOn = true; busy = false; mountedAt = Date.now(); formFor = want;
       /* Stripe doesn't tell the page when our server couldn't open the order. It fills the box with "Something went wrong", and our button is
          gone (found 22 Dec 2026). So the page watches for the answer too. No order, or no answer in 10 seconds, and he gets the button back. */
       var late = setTimeout(noOrder, 10000);
@@ -407,6 +410,9 @@ h2{font-size:clamp(24px,7vw,30px)}
   window.addEventListener('blur', function () { setTimeout(icCheck, 0); });
   icT = setInterval(function () { if (icSent || ++icN > 1300) { clearInterval(icT); return; } icCheck(); }, 700);
   bump2.addEventListener('change', offer); offer();
+  /* When he comes back to the page, the browser puts his check mark back and doesn't say so (found 22 Dec 2026: a $41 form under a $29 price).
+     The price, the button and the form follow it, here and each time a form opens. */
+  window.addEventListener('pageshow', offer);
   /* Each card form closes after 30 minutes unpaid (checkout recovery, 21 Dec 2026). Open a fresh one at 25 minutes when he
      hasn't started typing, or when he comes back to this tab, so a slow reader never meets a closed form. */
   function freshPay(back) { if (payOn && !busy && mountedAt && Date.now() - mountedAt > 25 * 60 * 1000 && (back || !icSent) && !document.hidden) mountPay(); }
