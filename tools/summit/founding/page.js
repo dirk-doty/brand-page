@@ -40,8 +40,9 @@ if(/^cs_[A-Za-z0-9_]+$/.test(sid)&&IN[back]){
 }else plain();
 
 /* The order sheet. */
-/* On a Vercel preview the form is Stripe's real one, but Stripe posts paid orders to the live site only, so a payment here would deliver nothing. Say so on the sheet. */
-if(/\.vercel\.app$/.test(location.hostname)){var pv=d.createElement('p');pv.className='pay-pv';pv.textContent='Preview. Don\u2019t pay on this page.';var pin=d.querySelector('#pay .pay-in');pin.insertBefore(pv,pin.firstChild);}
+/* A Vercel preview is for looking. Stripe posts paid orders to the live site only, so the sheet says where to order. */
+var PREVIEW=/\.vercel\.app$/.test(location.hostname);
+if(PREVIEW){var pv=d.createElement('p');pv.className='pay-pv';pv.textContent='Preview. Order on the live page.';var pin=d.querySelector('#pay .pay-in');pin.insertBefore(pv,pin.firstChild);}
 var all=d.querySelectorAll('.yes[data-offer]'), pay=d.getElementById('pay');
 var co=null, stripeObj=null, turn=0, pushed=false, from=null;
 /* A note goes right under the buttons he tapped, top or bottom. */
@@ -64,7 +65,7 @@ d.getElementById('payx').addEventListener('click',shut);
 window.addEventListener('pageshow',function(e){if(e.persisted&&!pay.hidden){pushed=false;hide();}});
 function show(y){
   var offer=y.getAttribute('data-offer'), card=y.closest('.opt'), mine=++turn, late, order;
-  quiet();from=y;
+  quiet();from=y;d.getElementById('payform').textContent='';
   /* The sheet names his pick in the card's own words, and its terms in the page's own lines. */
   d.getElementById('payn').textContent=card.querySelector('.pl').textContent;
   d.getElementById('payp').textContent=card.querySelector('.price b,.price2 b').textContent;
@@ -81,6 +82,8 @@ function show(y){
   var failed=false;
   function noForm(){
     clearTimeout(late); if(mine!==turn||failed)return; failed=true;
+    /* Our previews hold no Stripe key, so the form can't open there. The sheet stays up with a box that says so, and the rest of it can be looked at. */
+    if(PREVIEW){if(co){try{co.destroy();}catch(e){}co=null;}var st=d.createElement('p');st.className='pay-stand';st.textContent='Stripe\u2019s order form opens here on the live page. A preview can\u2019t open it.';var pf=d.getElementById('payform');pf.textContent='';pf.appendChild(st);return;}
     cap('summit form failed',{offer:offer});
     shut();
     setTimeout(function(){say(y,'The order form didn\u2019t open, and we didn\u2019t charge you. Tap the button again, or email howdy@doty.media and we\u2019ll make you a founding member.');},60);
