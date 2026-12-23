@@ -259,13 +259,15 @@ em{font-style:italic;color:#FFB413}
 .opts .opt{display:flex;flex-direction:column;margin:0;border:1px solid rgba(245,246,225,.34);padding:17px 18px 18px}
 .opts .opt.best{border:2px solid #FFB413;padding:16px 17px 17px}
 .opts .pl{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#BFF3D3}
-.opts .best .pl{color:#FFB413}
 .opts .opt .price,.opts .opt .price2{display:flex;align-items:baseline;justify-content:flex-start;gap:10px;margin:10px 0 5px}
 .opts .opt .price b,.opts .opt .price2 b{font-family:'Libre Baskerville',Georgia,serif;font-size:40px;line-height:1}
 .opts .opt .price s{font-size:20px}
 .opts .per{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#BFF3D3}
-.opts .pg{font-size:15px;line-height:1.4;color:rgba(245,246,225,.88);margin:9px 0 15px}
-.opts .pn{display:none}
+/* One label over both cards: both prices are founding member prices (Dirk, 23 Dec 2026: the founding price is "47$ per month"). */
+.ol{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#FFB413;margin:0 0 9px}
+.opts .per{margin-bottom:15px}
+/* On a review link the tapped button's note is longer than the button's own words, so it may take two lines. */
+.opts .opt .yes.rv{white-space:normal;text-wrap:balance}
 .opts .opt .yes{margin:auto 0 0;max-width:none;padding:16px 8px;font-size:15px;letter-spacing:.1em;white-space:nowrap}
 .opts .opt .yes.alt{padding:14px 6px}
 .box .opts{margin:0 auto}
@@ -291,10 +293,7 @@ em{font-style:italic;color:#FFB413}
  .opts .opt .price b,.opts .opt .price2 b{font-size:32px}
  .opts .opt .price s{font-size:16px}
  .opts .per{letter-spacing:.03em}
- /* On a phone the line about each price is left off, so both Yes buttons sit well inside the first screen. The small print under the cards says the same. */
- .opts .pg{display:none}
- /* With that line off, the label under the $197 says what it buys. */
- .opts .pw{display:none}.opts .pn{display:inline}
+ .ol{margin-bottom:7px;letter-spacing:.1em}
  .opts .per{margin-bottom:11px}
  .opts .opt .yes{padding:13px 4px;font-size:14px;letter-spacing:.06em}
  .opts .opt .yes.alt{padding:11px 2px}
@@ -313,7 +312,7 @@ em{font-style:italic;color:#FFB413}
  .opts .opt .yes.alt{padding:10px 0}
 }
 @media (max-width:480px){.box .opts{margin:0 -12px}}
-@media (max-width:340px){.box .opts{margin:0 -16px}.hero .opts{margin-left:-7px;margin-right:-7px}.opts .pl{letter-spacing:0}.opts .opt{padding:7px 8px 7px}.opts .opt.best{padding:6px 7px 6px}.opts .opt .price b,.opts .opt .price2 b{font-size:26px}.opts .per{margin-bottom:7px}.opts .opt .yes{padding:11px 2px}.opts .opt .yes.alt{padding:9px 0}}
+@media (max-width:340px){.hero-v{height:40vw}.ol{margin-bottom:5px}.box .opts{margin:0 -16px}.hero .opts{margin-left:-7px;margin-right:-7px}.opts .pl{letter-spacing:0}.opts .opt{padding:7px 8px 7px}.opts .opt.best{padding:6px 7px 6px}.opts .opt .price b,.opts .opt .price2 b{font-size:26px}.opts .per{margin-bottom:7px}.opts .opt .yes{padding:11px 2px}.opts .opt .yes.alt{padding:9px 0}}
 </style>
 <script>window.DOTY_PAGE='summit';</script>
 <script src="/ph.js" defer></script>
@@ -329,15 +328,16 @@ em{font-style:italic;color:#FFB413}
 <h1><span class="nw">&ldquo;Dad, will you</span> <span class="nw"><em>play with us?</em>&rdquo;</span></h1>
 <p class="sub">For 12 days straight, your answer is&nbsp;yes. We plan every day for&nbsp;you. <b>DOTY Summit</b> is 13&nbsp;Dad Challenges a year, most with your&nbsp;kids. Some for you and some with your&nbsp;guys. <strong class="asp">Become the dad you want to be in&nbsp;2027.</strong></p>
 <ul class="facts"><li><b>13</b><span>challenges</span></li><li><b>12</b><span>days each</span></li><li><b>Jan&nbsp;9</b><span>start date</span></li></ul>
+<p class="ol">Founding pricing</p>
 <div class="opts">
-<div class="opt best"><div class="pl" id="tn1">Founding member</div><div class="price"><s>$611</s><b id="tp1">$197</b></div><span class="per" id="tr1"><span class="pw">Pay once</span><span class="pn">All 13, pay once</span></span><p class="pg">All 13 challenges in&nbsp;2027.</p>
+<div class="opt best"><div class="pl" id="tn1">All 13 challenges</div><div class="price"><s>$611</s><b id="tp1">$197</b></div><span class="per" id="tr1">Pay once</span>
 <button class="yes" id="ty1" type="button" data-offer="summit" aria-labelledby="ty1 tn1 tp1 tr1">Yes, I&rsquo;m&nbsp;in</button></div>
-<div class="opt"><div class="pl" id="tn2">One at a time</div><div class="price2"><b id="tp2">$47</b></div><span class="per" id="tr2">every four weeks</span><p class="pg">Start with Challenge&nbsp;1.</p>
+<div class="opt"><div class="pl" id="tn2">One at a time</div><div class="price2"><b id="tp2">$47</b></div><span class="per" id="tr2">every four weeks</span>
 <button class="yes alt" id="ty2" type="button" data-offer="monthly" aria-labelledby="ty2 tn2 tp2 tr2">Yes, I&rsquo;m&nbsp;in</button></div>
 </div>
 <p class="fine ymsg" role="status" hidden></p>
 <p class="fine"><span>One click charges the card you just&nbsp;used.</span><span><b>$197</b> is one time and doesn&rsquo;t&nbsp;renew.</span><span><b>$47</b> today is for Challenge&nbsp;1. Your next $47 is on Saturday, February&nbsp;6, then every four&nbsp;weeks.</span><span>Cancel any time at&nbsp;doty.media/manage.</span></p>
-<p class="why">At $47 every four weeks, the year is $611. Founding members pay $197 once. This page is the only place we offer&nbsp;it.</p>
+<p class="why">At $47 every four weeks, the year is $611. Pay once and the year is $197. We only offer these prices to 52 Saturdays&nbsp;buyers.</p>
 </div>
 </div>
 <figure class="hero-v"><img src="/images/summit/hero-door.webp" width="960" height="1200" alt="A dad walks in the front door and his daughter and son run to him." fetchpriority="high"></figure>
@@ -417,10 +417,11 @@ em{font-style:italic;color:#FFB413}
 </ul>
 <div class="box">
 <p class="stake">Without other dads in it with you, you&rsquo;ll probably be back to the old routine by&nbsp;February.</p>
+<p class="ol">Founding pricing</p>
 <div class="opts">
-<div class="opt best"><div class="pl" id="bn1">Founding member</div><div class="price"><s>$611</s><b id="bp1">$197</b></div><span class="per" id="br1"><span class="pw">Pay once</span><span class="pn">All 13, pay once</span></span><p class="pg">All 13 challenges in&nbsp;2027.</p>
+<div class="opt best"><div class="pl" id="bn1">All 13 challenges</div><div class="price"><s>$611</s><b id="bp1">$197</b></div><span class="per" id="br1">Pay once</span>
 <button class="yes" id="by1" type="button" data-offer="summit" aria-labelledby="by1 bn1 bp1 br1">Yes, I&rsquo;m&nbsp;in</button></div>
-<div class="opt"><div class="pl" id="bn2">One at a time</div><div class="price2"><b id="bp2">$47</b></div><span class="per" id="br2">every four weeks</span><p class="pg">Start with Challenge&nbsp;1.</p>
+<div class="opt"><div class="pl" id="bn2">One at a time</div><div class="price2"><b id="bp2">$47</b></div><span class="per" id="br2">every four weeks</span>
 <button class="yes alt" id="by2" type="button" data-offer="monthly" aria-labelledby="by2 bn2 bp2 br2">Yes, I&rsquo;m&nbsp;in</button></div>
 </div>
 <p class="fine ymsg" role="status" hidden></p>
@@ -447,7 +448,7 @@ function open(){all.forEach(function(b){b.disabled=false;b.textContent=O[b.getAt
 /* The note goes right under the buttons he tapped, top or bottom, and the terms stay where they are. */
 function say(y,text){var box=y.closest('.hero-c,.box'), m=box&&box.querySelector('.ymsg'); if(!m)return; m.textContent=text; m.hidden=false; m.scrollIntoView({block:'center'});}
 all.forEach(function(y){var offer=y.getAttribute('data-offer'); y.addEventListener('click',function(){
-  if(u.get('review')==='1'){y.textContent='No charge';return;}
+  if(u.get('review')==='1'){y.classList.add('rv');y.textContent='Review link: no charge';return;}
   if(!sid){location.href='/start?'+t.toString();return;}
   all.forEach(function(b){b.disabled=true;}); y.textContent='Adding it';
   cap('summit yes tapped',{offer:offer});
