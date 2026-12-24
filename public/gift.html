@@ -104,7 +104,7 @@ a.go{text-align:center;text-decoration:none;box-sizing:border-box}
 <div class="eb">One more step</div>
 <h2>Tell us who gets the <em>gift</em></h2>
 <p>We&rsquo;ll send it for you. Tap below, or write to howdy@doty.media.</p>
-<a class="go" href="mailto:howdy@doty.media?subject=Gift%20for%20him&amp;body=His%20first%20name%3A%20%0AHis%20email%3A%20%0AChristmas%20morning%20or%20right%20now%3A%20">Email us his name</a>
+<a class="go" href="mailto:howdy@doty.media?subject=Gift%20for%20him&amp;body=His%20first%20name%3A%20%0AHis%20email%3A%20">Email us his name</a>
 </div>
 <div class="done" id="done" aria-live="polite">
 <div class="eb" id="d-eb">All set</div>
@@ -114,7 +114,7 @@ a.go{text-align:center;text-decoration:none;box-sizing:border-box}
 <button class="lnk" id="d-edit" type="button">Change his name or email</button>
 </div>
 </div>
-<figure class="photo"><a id="pha" target="_blank" rel="noopener"><img id="ph" src="/images/gift-xmas-record.webp" width="960" height="1200" alt="A dad and his two kids put a record on the record player by the Christmas tree."></a></figure>
+<figure class="photo"><a id="pha" target="_blank" rel="noopener"><img id="ph" src="/images/gift-yearround.webp" width="960" height="720" style="aspect-ratio:4/3" alt="A dad and his two kids watch the sunrise from a rock above the clouds."></a></figure>
 </div>
 </div></section>
 <footer class="sf"><div class="sf-in"><span>&copy; 2026 Dad of the Year, LLC.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div></footer>
@@ -136,7 +136,7 @@ function noXmas(){
 }
 if(Date.now()>=XMAS||Q.after||Q.jan)noXmas();
 /* From New Year's Day the page shows a photo for any time of year. */
-if(Date.now()>=new Date(2027,0,1).getTime()||Q.jan){var ph=$('ph');ph.src='/images/gift-yearround.webp';ph.width=960;ph.height=720;ph.style.aspectRatio='4/3';ph.alt='A dad and his two kids watch the sunrise from a rock above the clouds.';}
+/* The page goes live after Christmas (Dirk reviews it Sun Dec 27), so it shows the sunrise photo from its first day. */
 function first(n){return String(n||'').split(' ')[0];}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
 var PH0=null;

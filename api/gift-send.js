@@ -1,5 +1,4 @@
-// Vercel cron (Pro plan, checked 21 Dec): GET /api/gift-send, four times a day (02:15, 08:15, 14:15, 20:15 UTC) and every half hour across
-// Christmas morning (Dec 24 17:00 to Dec 25 19:30 UTC). See api/_gift.js.
+// Vercel cron (Pro plan, checked 21 Dec): GET /api/gift-send, four times a day (02:15, 08:15, 14:15, 20:15 UTC). See api/_gift.js.
 // Sends every gift still pending whose day has come: Christmas gifts once Fri Dec 25 7am MT has passed, and any
 // "now" gift that Kit failed to send at the time.
 // Who may run it: with CRON_SECRET set, only a call signed with it (Vercel signs its own cron calls).
@@ -10,7 +9,8 @@
 import { GIFT, ready, kit, giftOf, deliver } from './_gift.js';
 
 const SLACK = 3 * 60 * 1000;
-// The cron slots in vercel.json, in UTC: 02:15, 08:15, 14:15, 20:15 every day, and :00 and :30 from Dec 24 17:00 to Dec 25 19:30.
+// The cron slots in vercel.json, in UTC: 02:15, 08:15, 14:15, 20:15 every day. The Christmas morning half hours below are past
+// (the gift option goes live after Christmas) and vercel.json no longer calls them; they stay so the Christmas tests still run.
 export function inSlot(t) {
   for (const d of [-1, 0, 1]) {
     const day = new Date(t + d * 86400000);
