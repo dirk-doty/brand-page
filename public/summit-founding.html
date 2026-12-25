@@ -200,6 +200,7 @@ em{font-style:italic;color:#FFB413}
 .lb-rounds .on{background:#F5F6E1}
 .lb-rounds .ahead{opacity:.35}
 .lb-score{font-family:"Libre Baskerville",serif;font-weight:700;font-size:20px;line-height:1.2}
+.dev.dk:first-child .lb-score{flex:0 0 46px;text-align:right}
 .lb-you{background:#FFB413;color:#022822;border-top-color:#FFB413}
 .lb-you+.lb-row{border-top-color:transparent}
 .lb-you .lb-place{color:#022822}
@@ -366,7 +367,7 @@ em{font-style:italic;color:#FFB413}
 @media (max-width:480px){.tw-ph{width:calc(100% + 40px);margin:-24px -20px 20px}}
 /* Reviewer round 1 (24 Dec): side by side cards and phones end on one line, and a photo beside them runs as one band under both. */
 .tw-band{display:none}
-@media (min-width:901px){.tw-ph{display:none}.tw-band{display:block;width:100%;max-width:1000px;height:auto;aspect-ratio:1.9/1;object-fit:cover;object-position:50% 7%;margin:28px auto 0}}
+@media (min-width:901px){.card.off{display:flex;flex-direction:column}.card.off .tl{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between}.tw-ph{display:none}.tw-band{display:block;width:100%;max-width:1000px;height:auto;aspect-ratio:1.9/1;object-fit:cover;object-position:50% 7%;margin:28px auto 0}}
 .squad .ph{align-items:stretch}
 .dev.dk .lb,.dev.dk .lb-rows{flex:1 0 auto;display:flex;flex-direction:column}
 .dev.dk .lb-row{flex:1 0 auto}
@@ -684,6 +685,8 @@ html.paying{overflow:hidden}
 </div>
 </div>
 <footer class="sf"><div class="sf-in"><span>&copy; 2026 Dad of the Year, LLC.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div></footer>
+<script>/* "See the founding prices" jumps the page under his finger. For 0.7 seconds after it, no other press counts, so the second half of a double tap can't land on a price card, on No thanks or on a link. */
+(function(){var t=0,j=document.getElementById('jump1');if(!j)return;j.addEventListener('click',function(){t=Date.now();});document.addEventListener('click',function(e){if(Date.now()-t<700&&!(e.target.closest&&e.target.closest('#jump1'))){e.stopImmediatePropagation();e.preventDefault();}},true);})();</script>
 <script>(function(){
 /* The Summit page for a dad who already owns 52 Saturday Mornings (23 Dec 2026). He comes from an email, so a Yes never charges a card by itself:
    it opens Stripe's order form on a sheet over the page (api/summit-checkout.js). When he has paid, Stripe sends him back here with done and
