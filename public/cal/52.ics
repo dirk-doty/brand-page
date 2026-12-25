@@ -57,9 +57,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-04@doty.media
-DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
+DTSTAMP:20261227T000000Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
 SUMMARY:Saturday 4: First pocketknife
 DESCRIPTION:Give them their first knife and teach them the rules. Then they
   whittle a marshmallow stick with it. Your sheet is in the 52 Saturday Mor
@@ -73,9 +74,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:doty-52-week-05@doty.media
-DTSTAMP:20261202T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
+DTSTAMP:20261227T000000Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
 SUMMARY:Saturday 5: New Year's: the polar plunge
 DESCRIPTION:Walk into cold water together on the first Saturday of the year
  . You go first. Turn around and walk right back out to dry towels and hot 
