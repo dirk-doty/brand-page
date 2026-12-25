@@ -128,6 +128,7 @@ button.photo.has svg,button.photo.has .eb{display:none}
 @media (max-width:389px){.wk{grid-template-columns:minmax(0,1fr)}.wk a{padding:24px clamp(16px,8.75vw,112px)}.wk a+a{border-left:0;border-top:1px solid rgba(2,40,34,.18);text-align:left;align-items:flex-start}}
 
 @media (max-width:359px){h2{font-size:24px}}
+@media (min-width:360px) and (max-width:372px){.keep h2{font-size:27px}}
 
 /* the site's own footer, as it stands on every page */
 .sf{background:#0D3B2E}.sf-in{max-width:1280px;margin:0 auto;padding:36px 24px 32px}.sf-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px}.sf-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.sf-links span,.sf-links a{font-family:'Inter',sans-serif;font-size:12px;line-height:16px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);text-decoration:none;transition:color .15s;white-space:nowrap}.sf-links a:hover{color:#fff}.sf-links{flex-wrap:wrap}.sf-bar{height:6px;background:#E07820}
