@@ -264,6 +264,14 @@ em{font-style:italic;color:#FFB413}
  .d3{grid-template-columns:minmax(0,1fr);gap:14px;max-width:560px}
  .d3 li{padding:20px 20px 22px}
 }
+/* From 700 to 900 wide the four seasons stand two by two, the way they do on a laptop, with the phone's rows: the number and date sit over the title. One column made this list four screens long in a 870 wide pane. */
+@media (min-width:700px) and (max-width:900px){
+ .seasons{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+ .sh{padding:20px 18px 2px}.cal{padding:0 18px 14px}
+ .sh .eb{letter-spacing:.12em;white-space:nowrap}
+ .sh h3{font-size:clamp(21px,3.1vw,24px)}
+ .cal li{grid-template-columns:1fr;gap:2px}
+}
 @media (max-width:370px){.box .yes{letter-spacing:.08em}}
 /* From 481 to 540 wide three columns are too narrow for "challenges a year" on one line, so the three numbers stand in rows here too, as on a phone. */
 @media (min-width:481px) and (max-width:540px){
@@ -550,9 +558,9 @@ em{font-style:italic;color:#FFB413}
 <div class="twice">
 <div class="card off"><div class="lab">Without DOTY Summit</div>
 <ol class="tl">
-<li><span class="tm">6:10pm</span>Your kids: &ldquo;Dad, will you play with us?&rdquo; You: &ldquo;After dinner,&nbsp;bud.&rdquo;</li>
+<li><span class="tm">6:10pm</span>Your kids: &ldquo;Dad, will you play with us?&rdquo; <span class="nw">You: &ldquo;After dinner, bud.&rdquo;</span></li>
 <li><span class="tm">6:50pm</span>You&rsquo;re doing the dishes. Your phone is on the counter, and you pick it&nbsp;up.</li>
-<li><span class="tm">7:15pm</span>Your kids: &ldquo;Dad, you said after dinner.&rdquo; You: &ldquo;Five more&nbsp;minutes.&rdquo;</li>
+<li><span class="tm">7:15pm</span>Your kids: &ldquo;Dad, you said after dinner.&rdquo; <span class="nw">You: &ldquo;Five more minutes.&rdquo;</span></li>
 <li><span class="tm">8:30pm</span>They&rsquo;re asleep. You tell yourself you&rsquo;ll play&nbsp;tomorrow.</li>
 </ol></div>
 <div class="card on"><img class="tw-ph" src="/images/summit/dinner.webp" width="1200" height="800" alt="A dad laughs with his daughter and son at the dinner table on a winter night." loading="lazy"><div class="lab">With DOTY Summit</div><div class="lab2">Day 3 of Ten Minutes Each</div>
@@ -560,7 +568,7 @@ em{font-style:italic;color:#FFB413}
 <li><span class="tm">4:30pm</span>Day 3 shows up on your phone. It&rsquo;s ten minutes alone with each kid, and they pick what you&nbsp;do.</li>
 <li><span class="tm">6:30pm</span>It&rsquo;s your daughter&rsquo;s ten minutes. She picks the floor is lava. Your foot touches the rug and she yells, &ldquo;You&rsquo;re&nbsp;OUT!&rdquo;</li>
 <li><span class="tm">6:50pm</span>You mark it done and your points go up. Your buddy Goose finished&nbsp;too.<span class="msg"><b>Goose</b>Day 3 done. My boy picked hide and seek. Took me ten minutes to find&nbsp;him.</span></li>
-<li><span class="tm">8:30pm</span>Your kids: &ldquo;Do we get our ten minutes tomorrow?&rdquo; You: &ldquo;You&nbsp;bet.&rdquo;</li>
+<li><span class="tm">8:30pm</span>Your kids: &ldquo;Do we get our ten minutes tomorrow?&rdquo; <span class="nw">You: &ldquo;You bet.&rdquo;</span></li>
 </ol></div>
 </div>
 <img class="tw-band" src="/images/summit/dinner.webp" width="1200" height="800" alt="A dad laughs with his daughter and son at the dinner table on a winter night." loading="lazy">
@@ -599,7 +607,7 @@ em{font-style:italic;color:#FFB413}
 
 <section class="lt sec"><div class="wrap buy">
 <div class="head"><div class="eb">Founding member</div><h2><span class="nw">Your kids are watching.</span> <span class="nw"><em>Be the one</em></span> <span class="nw"><em>they count on.</em></span></h2></div>
-<img class="buy-ph" src="/images/summit/blocks.webp" width="1156" height="650" alt="A dad and his daughter stack wooden blocks on the floor." loading="lazy">
+<img class="buy-ph" src="/images/summit/ribbon.webp" width="1200" height="900" alt="A dad sits on the floor with his daughter and son and ties a ribbon." loading="lazy">
 <ul class="gets">
 <li><b>A year of showing up for your kids.</b>You get all 13 Dad Challenges of 2027, 12 days each, with every day planned for&nbsp;you.</li>
 <li><b>Dads who hold you to it.</b>You take every challenge with the other Summit dads, and you all see who finished each&nbsp;day.</li>
@@ -625,8 +633,8 @@ em{font-style:italic;color:#FFB413}
 </div>
 </div></section>
 <footer class="sf"><div class="sf-in"><span>&copy; 2026 Dad of the Year, LLC.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div></footer>
-<script>/* "See the founding prices" jumps the page under his finger. For 0.7 seconds after it, no other press counts, so the second half of a double tap can't land on a price card, on No thanks or on a link. */
-(function(){var t=0,j=document.getElementById('jump1');if(!j)return;j.addEventListener('click',function(){t=Date.now();});document.addEventListener('click',function(e){if(Date.now()-t<700&&!(e.target.closest&&e.target.closest('#jump1'))){e.stopImmediatePropagation();e.preventDefault();}},true);})();</script>
+<script>/* "See the founding prices" jumps the page under his finger. For 0.7 seconds after it, no other press counts, so the second half of a double tap can't land on a price card, on No thanks or on a link. Each press it swallows starts the 0.7 seconds again, so a run of fast taps can't get through either. Two seconds after the link was pressed every press counts again, whatever came before. */
+(function(){var t=0,t0=0,j=document.getElementById('jump1');if(!j)return;j.addEventListener('click',function(){t=t0=Date.now();});document.addEventListener('click',function(e){var n=Date.now();if(n-t<700&&n-t0<2000&&!(e.target.closest&&e.target.closest('#jump1'))){t=n;e.stopImmediatePropagation();e.preventDefault();}},true);})();</script>
 <script>(function(){
 var u=new URLSearchParams(location.search), sid=u.get('session_id')||'';
 /* Keep everything the checkout passed along (p, r, session_id) for the next page. */
