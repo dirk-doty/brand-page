@@ -633,8 +633,8 @@ em{font-style:italic;color:#FFB413}
 </div>
 </div></section>
 <footer class="sf"><div class="sf-in"><span>&copy; 2026 Dad of the Year, LLC.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div></footer>
-<script>/* "See the founding prices" jumps the page under his finger. For 0.7 seconds after it, no other press counts, so the second half of a double tap can't land on a price card, on No thanks or on a link. Each press it swallows starts the 0.7 seconds again, so a run of fast taps can't get through either. Two seconds after the link was pressed every press counts again, whatever came before. */
-(function(){var t=0,t0=0,j=document.getElementById('jump1');if(!j)return;j.addEventListener('click',function(){t=t0=Date.now();});document.addEventListener('click',function(e){var n=Date.now();if(n-t<700&&n-t0<2000&&!(e.target.closest&&e.target.closest('#jump1'))){t=n;e.stopImmediatePropagation();e.preventDefault();}},true);})();</script>
+<script>/* "See the founding prices" jumps the page under his finger. For 0.7 seconds after it, no other press counts, so the second half of a double tap can't land on a price card, on No thanks or on a link. Each press it swallows starts the 0.7 seconds again, so a run of fast taps can't get through either, however long it goes on. A press counts again once 0.7 seconds pass with no press. */
+(function(){var t=0,j=document.getElementById('jump1');if(!j)return;j.addEventListener('click',function(){t=Date.now();});document.addEventListener('click',function(e){var n=Date.now();if(n-t<700&&!(e.target.closest&&e.target.closest('#jump1'))){t=n;e.stopImmediatePropagation();e.preventDefault();}},true);})();</script>
 <script>(function(){
 var u=new URLSearchParams(location.search), sid=u.get('session_id')||'';
 /* Keep everything the checkout passed along (p, r, session_id) for the next page. */
