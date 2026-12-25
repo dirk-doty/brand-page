@@ -55,19 +55,27 @@ h2{font-size:clamp(28px,3vw,38px);line-height:1.18}
 }
 @media (min-width:1280px){.bar,.hero-c{padding-left:max(112px,calc(50vw - 528px))}}
 
-/* what to get on the left, how to get ready on the right; one column on a phone */
+/* what to get: the gear in a photo, the list beside it. On a phone the photo sits between the heading and the list. */
 .br{display:block}
+.get{display:grid;grid-template-columns:minmax(0,1fr);row-gap:22px}
+.gear{margin:0}
+.gear img{display:block;width:100%;height:auto}
+@media (min-width:560px) and (max-width:819px){.get h2 .br{display:inline}.gear img{aspect-ratio:3/2;object-fit:cover;object-position:50% 20%}}
+@media (min-width:820px){.get h2 .br{display:inline}.gear{position:relative;min-height:440px}.gear img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:42% 100%}}
+@media (min-width:820px) and (max-width:1023px){.get{grid-template-columns:minmax(0,.76fr) minmax(0,1fr);column-gap:36px}.get h2{grid-column:1/-1}.pr h3{text-wrap:balance}}
+@media (min-width:1024px){.get{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-rows:auto 1fr;column-gap:64px;row-gap:20px}.get h2{grid-column:2}.gear{grid-column:1;grid-row:1/span 2}.need{grid-column:2}}
+
+/* how to get ready, with the playbook's safety words beside it */
 .hd{display:flex;flex-direction:column;gap:14px}
 .hd p{text-wrap:pretty}
-.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
-.ready{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-content:start}
-@media (min-width:700px) and (max-width:1023px){.ready{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}.ready .safe{grid-column:2;grid-row:1/span 2;align-self:start}}
-@media (min-width:1024px){.pair{grid-template-columns:minmax(0,1.32fr) minmax(0,.88fr);gap:72px;align-items:start}.ready{position:sticky;top:28px}}
+.ready{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+@media (min-width:700px){.ready{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;align-items:start}}
+@media (min-width:1024px){.ready{gap:64px}}
 
 /* what to get */
-.list{border-top:1px solid rgba(2,40,34,.18);margin-top:22px}
+.list{border-top:1px solid rgba(2,40,34,.18)}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(2,40,34,.18);min-height:82px}
-.pr h3{font-size:18px;line-height:1.35;text-wrap:wrap}
+.pr h3{font-size:18px;line-height:1.35}
 .pr p{margin:2px 0 -8px;font-size:16px;line-height:1.5}
 .pr p a{display:inline-block;padding:8px 24px 8px 0;font-weight:600;color:#006C4C;text-underline-offset:3px}
 .pr.own{min-height:0}
@@ -76,12 +84,14 @@ h2{font-size:clamp(28px,3vw,38px);line-height:1.18}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #006C4C;outline-offset:3px}
 .pine a:focus-visible{outline-color:#FFB413}
 @media (min-width:700px){.pr{padding:19px 0;min-height:86px}.pr h3{font-size:20px}.shop{min-width:176px}}
+/* beside the photo the rows sit closer, so the photo stays wide enough to show all the gear */
+@media (min-width:820px) and (max-width:1279px){.pr{padding:13px 0;min-height:73px}.gear{min-height:400px}}
 @media (max-width:389px){.pr{column-gap:12px}.pr h3{font-size:17px}.shop{min-width:150px;padding:10px 12px;letter-spacing:.08em}}
 @media (max-width:355px){.pr{grid-template-columns:minmax(0,1fr)}.pr h3{font-size:18px}.shop{justify-self:start}}
 .note{font-size:16px;line-height:1.5;color:rgba(2,40,34,.8);margin-top:16px;text-wrap:pretty}
 
 /* a line for dads with no snow, and the playbook's safety words */
-.other{border-left:3px solid #006C4C;padding:2px 0 2px 16px;align-self:start}
+.other{border-left:3px solid #006C4C;padding:2px 0 2px 16px;margin-top:8px}
 .other a{font-weight:600;color:#006C4C;text-underline-offset:3px}
 .safe{background:#F9EECB;border:1px solid #CDB377;padding:20px 22px 23px}
 .safe .eb{color:#7A5400;margin-bottom:8px}
