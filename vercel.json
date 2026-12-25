@@ -18,6 +18,10 @@
   ],
   "rewrites": [
     {
+      "source": "/gift",
+      "destination": "/gift.html"
+    },
+    {
       "source": "/gear",
       "destination": "/gear.html"
     },
@@ -122,5 +126,13 @@
       "path": "/api/gift-send",
       "schedule": "15 2,8,14,20 * * *"
     }
-  ]
+  ],
+  "functions": {
+    "api/gift-send.js": {
+      "maxDuration": 60
+    },
+    "api/gift.js": {
+      "maxDuration": 30
+    }
+  }
 }
