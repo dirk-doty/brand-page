@@ -1,0 +1,126 @@
+/* One Saturday's page: doty.media/d/52/<week>. Same parts as /gear: pine hero with the photo running to the edge, rows with a store button. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#022822;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
+h1,h2,h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;text-wrap:balance}
+h1 em,h2 em{font-style:italic;color:#006C4C}
+.nw{white-space:nowrap}
+.sec{padding:76px clamp(16px,8.75vw,112px)}
+.in{max-width:1056px;margin:0 auto}
+.canvas{background:#F5F6E1}
+.pine{background:#022822;color:#F5F6E1}
+.pine h1 em,.pine h2 em{color:#FFB413}
+.eb{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:13px;line-height:1.4;letter-spacing:.18em;text-transform:uppercase;color:#B03A0B}
+.pine .eb{color:#FFB413}
+h2{font-size:clamp(28px,3vw,38px);line-height:1.18}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(16px,8.75vw,112px);height:60px}
+.bar img{height:28px;display:block}
+.bar a{display:flex;align-items:center;min-height:44px}
+.bar .all{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#F5F6E1;text-decoration:none}
+.bar .all:hover{color:#FFB413}
+.hero-v{margin:0;width:100%;aspect-ratio:14/9;overflow:hidden}
+@media (min-width:600px){.hero-v{aspect-ratio:16/9}}
+.hero-v img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--px,100%) var(--py,50%);-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 74%,transparent 100%)}
+.hero-c{position:relative;display:flex;flex-direction:column;gap:14px;padding:4px clamp(16px,8.75vw,112px) 34px}
+.hero h1{font-size:clamp(33px,9vw,46px);line-height:1.1;letter-spacing:-.005em}
+.hero .lede{font-size:17px;line-height:1.55;color:rgba(245,246,225,.88);text-wrap:balance;max-width:560px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:6px}
+.facts div{display:flex;align-items:center;gap:10px}
+.facts svg{flex:none;width:22px;height:22px;color:#FFB413}
+.facts dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.facts dd{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:17px;line-height:1.35}
+@media (min-width:1024px){
+ .hero{display:flex;flex-direction:column;min-height:clamp(520px,70vh,660px)}
+ .bar{position:relative;z-index:2;height:auto;padding-top:26px;justify-content:flex-start;gap:36px}
+ .bar img{height:32px}
+ .hero-v{position:absolute;top:0;right:0;bottom:0;width:auto;height:100%;aspect-ratio:var(--ar,1.537);max-width:76%}
+ .hero-v img{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.03) 5%,rgba(0,0,0,.13) 11%,rgba(0,0,0,.32) 18%,rgba(0,0,0,.58) 26%,rgba(0,0,0,.82) 34%,#000 44%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.03) 5%,rgba(0,0,0,.13) 11%,rgba(0,0,0,.32) 18%,rgba(0,0,0,.58) 26%,rgba(0,0,0,.82) 34%,#000 44%)}
+ .hero-c{flex:1;justify-content:center;gap:20px;padding-top:24px;padding-bottom:52px;width:min(calc(clamp(16px,8.75vw,112px) + var(--tw,46vw)),100%);padding-right:0}
+ .hero h1{font-size:clamp(44px,4.5vw,62px)}
+ .hero .lede{font-size:19px;max-width:min(430px,38vw)}
+ .facts dd{font-size:20px}.facts svg{width:25px;height:25px}
+}
+@media (min-width:1280px){.bar,.hero-c{padding-left:max(112px,calc(50vw - 528px))}}
+
+/* what to get on the left, how to get ready on the right; one column on a phone */
+.br{display:block}
+.hd{display:flex;flex-direction:column;gap:14px}
+.hd p{text-wrap:pretty}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.ready{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-content:start}
+@media (min-width:700px) and (max-width:1023px){.ready{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}.ready .safe{grid-column:2;grid-row:1/span 2;align-self:start}}
+@media (min-width:1024px){.pair{grid-template-columns:minmax(0,1.32fr) minmax(0,.88fr);gap:72px;align-items:start}.ready{position:sticky;top:28px}}
+
+/* what to get */
+.list{border-top:1px solid rgba(2,40,34,.18);margin-top:22px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(2,40,34,.18);min-height:82px}
+.pr h3{font-size:18px;line-height:1.35;text-wrap:wrap}
+.pr p{margin-top:4px;font-size:16px;line-height:1.5;text-wrap:pretty}
+.pr.own{min-height:0}
+.shop{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:#022822;color:#F5F6E1;text-decoration:none;padding:10px 16px;font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:13px;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.shop:hover{background:#006C4C}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #006C4C;outline-offset:3px}
+.pine a:focus-visible{outline-color:#FFB413}
+@media (min-width:700px){.pr{padding:19px 0;min-height:86px}.pr h3{font-size:20px}.shop{min-width:176px}}
+@media (max-width:359px){.pr{grid-template-columns:minmax(0,1fr)}.shop{justify-self:start}}
+.note{font-size:16px;line-height:1.5;color:rgba(2,40,34,.8);margin-top:16px;text-wrap:pretty}
+
+/* a line for dads with no snow, and the playbook's safety words */
+.other{border-left:3px solid #006C4C;padding:2px 0 2px 16px;align-self:start}
+.other a{font-weight:600;color:#006C4C;text-underline-offset:3px}
+.safe{background:#F9EECB;border:1px solid #CDB377;padding:20px 22px 23px}
+.safe .eb{color:#7A5400;margin-bottom:8px}
+
+/* how to do it: read down the left side, then down the right */
+.how{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.how p{text-wrap:pretty}
+.steps{list-style:none;counter-reset:s;margin-top:24px}
+.steps li{counter-increment:s;break-inside:avoid;display:grid;grid-template-columns:44px minmax(0,1fr);padding:17px 0 18px;border-top:1px solid rgba(2,40,34,.18);text-wrap:pretty}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:14px;letter-spacing:.1em;line-height:27px;color:#B03A0B}
+@media (min-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px;align-items:start}.how p{padding-top:6px}.steps{columns:2;column-gap:64px;margin-top:30px}}
+
+/* with kids */
+.kids{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.kids div{display:flex;flex-direction:column;gap:8px}
+.kids p{font-size:18px;line-height:1.55;text-wrap:pretty}
+.pine.sec{padding-top:52px;padding-bottom:54px}
+@media (min-width:760px){.kids{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}}
+
+/* the photo and the memories, kept on his own phone */
+.keep{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.pic{display:flex;flex-direction:column;gap:10px;min-width:0}
+button.photo{width:100%;aspect-ratio:4/3;background:#fff center/cover no-repeat;border:1px solid rgba(2,40,34,.36);border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#022822;font:inherit;cursor:pointer;padding:0;-webkit-appearance:none;appearance:none}
+button.photo:hover{border-color:#022822}
+button.photo svg{width:34px;height:34px;color:#006C4C}
+button.photo .eb{color:#022822}
+button.photo.has svg,button.photo.has .eb{display:none}
+.change{align-self:flex-start;font-size:16px;text-underline-offset:3px;padding:6px 0}
+.fields{display:flex;flex-direction:column;gap:20px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f input,.f textarea{width:100%;font:400 17px/1.5 Inter,system-ui,sans-serif;color:#022822;background:#fff;border:1px solid rgba(2,40,34,.36);border-radius:0;padding:12px 14px;min-height:50px;-webkit-appearance:none;appearance:none}
+.f textarea{resize:vertical;min-height:132px}
+@media (min-width:700px){.keep{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px clamp(32px,5vw,64px)}.keep h2{grid-column:1/-1}.pic button.photo{aspect-ratio:auto;flex:1;min-height:300px}.fields .grow,.fields .grow textarea{flex:1}}
+
+/* the weeks on each side */
+.wk{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(2,40,34,.18)}
+.wk a{display:flex;flex-direction:column;gap:8px;padding:30px clamp(16px,3vw,40px) 34px;text-decoration:none;min-width:0}
+.wk a+a{border-left:1px solid rgba(2,40,34,.18);text-align:right;align-items:flex-end}
+.wk b{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(17px,1.7vw,21px);line-height:1.35;text-wrap:balance}
+@media (min-width:700px){.wk a:first-child{padding-left:max(clamp(16px,8.75vw,112px),calc(50vw - 528px))}.wk a+a{padding-right:max(clamp(16px,8.75vw,112px),calc(50vw - 528px))}}
+.wk .se{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:12.5px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:rgba(2,40,34,.72)}
+.wk a:hover b{color:#006C4C}
+@media (max-width:480px){.wk .eb{letter-spacing:.08em;font-size:12.5px}.wk .se{letter-spacing:.06em}}
+@media (max-width:389px){.wk{grid-template-columns:minmax(0,1fr)}.wk a{padding:24px clamp(16px,8.75vw,112px)}.wk a+a{border-left:0;border-top:1px solid rgba(2,40,34,.18);text-align:left;align-items:flex-start}}
+
+@media (max-width:359px){h2{font-size:24px}}
+
+/* the site's own footer, as it stands on every page */
+.sf{background:#0D3B2E}.sf-in{max-width:1280px;margin:0 auto;padding:36px 24px 32px}.sf-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px}.sf-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.sf-links span,.sf-links a{font-family:'Inter',sans-serif;font-size:12px;line-height:16px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);text-decoration:none;transition:color .15s;white-space:nowrap}.sf-links a:hover{color:#fff}.sf-links{flex-wrap:wrap}.sf-bar{height:6px;background:#E07820}
+@media (min-width:768px){.sf-in{padding:40px 64px 40px}.sf-row{flex-direction:row;align-items:center}.sf-links{flex-direction:row;align-items:center;gap:32px}}
+@media (max-width:480px){.sec{padding-top:48px;padding-bottom:52px}}
