@@ -77,13 +77,11 @@ window.addEventListener('pageshow',function(e){if(e.persisted&&!pay.hidden){push
 function show(y){
   var offer=y.getAttribute('data-offer'), card=y.closest('.opt'), mine=++turn, late, order;
   quiet();from=y;d.getElementById('payform').textContent='';
-  /* The sheet names his pick in the card's own words, and its terms in the page's own lines. */
+  /* The sheet names his pick in the card's own words. Its terms are the words that button carries in data-terms (24 Dec 2026: the page under the cards no longer spells out the $197 line). */
   d.getElementById('payn').textContent=card.querySelector('.pl').textContent;
   d.getElementById('payp').textContent=card.querySelector('.price b,.price2 b').textContent;
   d.getElementById('payr').textContent=card.querySelector('.per').textContent;
-  var t=d.getElementById('payt'), lines=y.closest('.hero-c,.box').querySelectorAll('.fine:not(.ymsg)')[0].querySelectorAll('span');
-  t.textContent='';
-  (offer==='summit'?[lines[0]]:[lines[1],lines[2]]).forEach(function(s,i){if(!s)return;if(i)t.appendChild(d.createTextNode(' '));t.appendChild(s.cloneNode(true));});
+  d.getElementById('payt').textContent=y.getAttribute('data-terms')||'';
   pay.hidden=false;pay.scrollTop=0;H.classList.add('paying');
   try{history.pushState({dotyPay:1},'');pushed=true;}catch(e){pushed=false;}
   try{d.getElementById('payx').focus({preventScroll:true});}catch(e){}
