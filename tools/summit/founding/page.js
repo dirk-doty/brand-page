@@ -81,7 +81,8 @@ function show(y){
   d.getElementById('payn').textContent=card.querySelector('.pl').textContent;
   d.getElementById('payp').textContent=card.querySelector('.price b,.price2 b').textContent;
   d.getElementById('payr').textContent=card.querySelector('.per').textContent;
-  d.getElementById('payt').textContent=y.getAttribute('data-terms')||'';
+  /* The last two words stay together, so the terms never end on a line of one word. */
+  d.getElementById('payt').textContent=(y.getAttribute('data-terms')||'').replace(/ (\S+)$/,'\u00a0$1');
   pay.hidden=false;pay.scrollTop=0;H.classList.add('paying');
   try{history.pushState({dotyPay:1},'');pushed=true;}catch(e){pushed=false;}
   try{d.getElementById('payx').focus({preventScroll:true});}catch(e){}
