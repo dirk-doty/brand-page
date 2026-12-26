@@ -163,7 +163,7 @@ em{font-style:italic;color:#FFB413}
 .year .head h2{color:#F5F6E1}
 .seasons{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .season{background:#0B352D;border:1px solid rgba(245,246,225,.12)}
-.season>img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.season>img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .sh{padding:22px 26px 4px}
 .sh h3{font-size:24px;line-height:1.2;margin:8px 0 4px}
 .sh p{margin:0;font-size:15.5px;color:rgba(245,246,225,.8);line-height:1.5}
@@ -325,7 +325,7 @@ em{font-style:italic;color:#FFB413}
 /* 360 wide phones (many Galaxy phones show about 360 by 640): a few pixels tighter so the whole Yes button shows before the first scroll. */
 @media (max-width:370px){.hero-c{margin-top:3px}.hero h1{margin:1px 0 8px}.sub{line-height:1.4;margin-bottom:7px}.hero .yes{padding:14px 10px}.hero .yes.alt{padding:10px 10px}}
 /* The line about 2027 sits on one line where the phone is wide enough for it at 15px. */
-@container (min-width:330px) and (max-width:480px){.sub .asp{white-space:nowrap;font-size:min(16px,4.5cqw)}}
+@container (min-width:330px) and (max-width:480px){.sub .asp{white-space:nowrap;font-size:max(15px,min(16px,4.5cqw))}}
 @container (max-width:329.98px){.sub .asp{display:inline}}
 /* Laptops with a short window: both Yes buttons still show before the first scroll. */
 @media (min-width:760px) and (max-height:779px){
@@ -358,7 +358,7 @@ em{font-style:italic;color:#FFB413}
 
 
 /* Photos where the page was all words, and the boards in phones (design pass, 24 Dec 2026). */
-.tw-ph{display:block;width:calc(100% + 60px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%;margin:-30px -30px 24px}
+.tw-ph{display:block;width:calc(100% + 60px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 7%;margin:-30px -30px 24px}
 .dev.dk{box-shadow:0 0 0 1.5px rgba(245,246,225,.42),0 22px 44px rgba(0,0,0,.5)}
 .dev.dk .dev-s{background:#022822;color:#F5F6E1}
 .dev.dk .dev-is{background:#000}
