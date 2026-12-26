@@ -18,7 +18,7 @@ CH = [
 ]
 SEASONS = [
  ("Winter","Show up at home.","The first challenge is the easiest of the\u00a0year.","s-winter","A dad takes a selfie with his daughter and son beside their snowman.",0,3),
- ("Spring","Get outside and work.","Your build starts on Memorial\u00a0Day\u00a0weekend.","s-spring","A dad and his son plant seeds in the garden.",3,6),
+ ("Spring","Get outside and work.","Your build starts on Memorial\u00a0Day\u00a0weekend.","s-spring-b","A dad and three kids lean over notebooks on a tree stump in the woods.",3,6),
  ("Summer","Slow down and talk.","You end the warmest nights of the year\u00a0outside.","s-summer","A dad and his son stand by their tent at sunset.",6,9),
  ("Fall","Give to other people.","The year ends with a tradition your family\u00a0keeps.","s-fall","A dad and his daughter laugh at a farmers market stand.",9,13),
 ]
