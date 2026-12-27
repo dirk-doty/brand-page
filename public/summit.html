@@ -633,8 +633,8 @@ em{font-style:italic;color:#FFB413}
 </div>
 </div></section>
 <footer class="sf"><div class="sf-in"><span>&copy; 2026 Dad of the Year, LLC.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div></footer>
-<script>/* "See the founding prices" jumps the page under his finger. For 0.7 seconds after it, no other press counts, so the second half of a double tap can't land on a price card, on No thanks or on a link. Each press it swallows starts the 0.7 seconds again, so a run of fast taps can't get through either, however long it goes on. A press counts again once 0.7 seconds pass with no press. */
-(function(){var t=0,j=document.getElementById('jump1');if(!j)return;j.addEventListener('click',function(){t=Date.now();});document.addEventListener('click',function(e){var n=Date.now();if(n-t<700&&!(e.target.closest&&e.target.closest('#jump1'))){t=n;e.stopImmediatePropagation();e.preventDefault();}},true);})();</script>
+<script>/* The page can change under his finger: it opens right where Stripe's Pay button was, "See the founding prices" jumps it, and a declined card moves it to the note. For 0.7 seconds after each of those, no other press counts, so the second half of a double press can't land on a price card (on this page one press charges him), on No thanks or on a link. Each press it swallows starts the 0.7 seconds again, so a run of fast taps can't get through either, however long it goes on. A press counts again once 0.7 seconds pass with no press. The opening is counted from the first moment he can see the page (26 Dec 2026). */
+(function(){var t=Date.now(),j=document.getElementById('jump1');function hold(){t=Date.now();}window.DOTY_HOLD=hold;requestAnimationFrame(function(){requestAnimationFrame(hold);});if(j)j.addEventListener('click',hold);document.addEventListener('click',function(e){var n=Date.now();if(n-t<700&&!(e.target.closest&&e.target.closest('#jump1'))){t=n;e.stopImmediatePropagation();e.preventDefault();}},true);})();</script>
 <script>(function(){
 var u=new URLSearchParams(location.search), sid=u.get('session_id')||'';
 /* Keep everything the checkout passed along (p, r, session_id) for the next page. */
@@ -650,7 +650,7 @@ function failed(offer,x){var j=(x&&x.j)||{};cap('summit charge failed',{offer:of
 var all=document.querySelectorAll('.yes');
 function open(){all.forEach(function(b){b.disabled=false;b.textContent=O[b.getAttribute('data-offer')].label;});}
 /* The note goes right under the buttons he tapped, top or bottom, and the terms stay where they are. */
-function say(y,text){var box=y.closest('.hero-c,.box'), m=box&&box.querySelector('.ymsg'); if(!m)return; m.textContent=text; m.hidden=false; m.scrollIntoView({block:'center'});}
+function say(y,text){var box=y.closest('.hero-c,.box'), m=box&&box.querySelector('.ymsg'); if(!m)return; m.textContent=text; m.hidden=false; m.scrollIntoView({block:'center'}); if(window.DOTY_HOLD)window.DOTY_HOLD();}
 all.forEach(function(y){var offer=y.getAttribute('data-offer'); y.addEventListener('click',function(){
   if(u.get('review')==='1'){y.classList.add('rv');y.textContent='Review link: no charge';return;}
   if(!sid){location.href='/start?'+t.toString();return;}
