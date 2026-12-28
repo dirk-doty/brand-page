@@ -765,5 +765,41 @@ window.__dcNotes=function(){return Object.keys(notes).filter(function(k){return 
 window.__dcNotesReset=function(){notes={};open=null;pop.style.display='none';store()};
 again();
 })();
-</script><script>document.addEventListener('keydown',function(e){var b=e.target.closest&&e.target.closest('button[data-k]');if(b&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(e.key===' ')document.execCommand('insertText',false,' ')}},true);document.addEventListener('keyup',function(e){var b=e.target.closest&&e.target.closest('button[data-k]');if(b&&(e.key===' '||e.key==='Enter'))e.preventDefault()},true);document.addEventListener('submit',function(e){e.preventDefault()},true);</script></body>
+</script><script>document.addEventListener('keydown',function(e){var b=e.target.closest&&e.target.closest('button[data-k]');if(b&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(e.key===' ')document.execCommand('insertText',false,' ')}},true);document.addEventListener('keyup',function(e){var b=e.target.closest&&e.target.closest('button[data-k]');if(b&&(e.key===' '||e.key==='Enter'))e.preventDefault()},true);document.addEventListener('submit',function(e){e.preventDefault()},true);</script><style>
+#dcdone{font:inherit;letter-spacing:inherit;text-transform:uppercase;color:#022822;background:#FFB413;border:0;border-radius:0;padding:9px 12px;cursor:pointer;line-height:1;white-space:nowrap}
+#dcdone:focus-visible{outline:2px solid #F5F6E1;outline-offset:2px}
+#dcout{position:fixed;z-index:10000;right:16px;top:56px;width:min(520px,calc(100vw - 32px));background:#F5F6E1;color:#022822;border:2px solid #022822;padding:16px;box-sizing:border-box;display:none;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45;box-shadow:0 8px 28px rgba(2,40,34,.28)}
+#dcout.on{display:block}
+#dcout p{margin:0 0 10px;font-weight:600}
+#dcout textarea{display:block;width:100%;height:min(260px,40vh);box-sizing:border-box;font:13px/1.45 'DM Mono',Menlo,monospace;border:1px solid #022822;border-radius:0;padding:8px;background:#fff;color:#022822;resize:vertical}
+#dcout .row{display:flex;gap:10px;margin-top:10px}
+#dcout button{font:500 12px/1 'DM Mono',Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;border-radius:0;padding:11px 14px;cursor:pointer;white-space:nowrap}
+#dcout .go{background:#FFB413;color:#022822;border:0}
+#dcout .x{background:transparent;color:#022822;border:1px solid #022822}
+@media (max-width:820px){#dcbar .l{display:none}#dcbar{justify-content:flex-end}}
+@media (max-width:480px){#dcbar{padding:0 10px}#dcbar .r{gap:10px}#dcbar #dcc{display:none}}
+</style>
+<script>/* Mon Dec 28, 2026: his edits can leave this page without our browser tools. The yellow button in the bar shows every edit and comment as plain text and copies it, and he pastes it in the thread. */
+(function(){
+var bar=document.querySelector('#dcbar .r'); if(!bar||!window.__dcEdits)return;
+var b=document.createElement('button'); b.id='dcdone'; b.type='button'; b.textContent='Copy my edits'; bar.appendChild(b);
+var box=document.createElement('div'); box.id='dcout'; box.setAttribute('data-noedit','');
+box.innerHTML='<p id="dcmsg" role="status"></p><textarea readonly aria-label="Your edits and comments"></textarea><div class="row"><button class="go" type="button">Copy again</button><button class="x" type="button">Close</button></div>';
+document.body.appendChild(box);
+var ta=box.querySelector('textarea'), msg=box.querySelector('#dcmsg');
+function text(){var e=window.__dcEdits(), n=window.__dcNotes?window.__dcNotes():[], o=['SUMMIT PAGE EDITS: '+e.length+(e.length===1?' edit, ':' edits, ')+n.length+(n.length===1?' comment':' comments')];
+ e.forEach(function(x,i){o.push('','EDIT '+(i+1)+' ['+x.k+(x.sec?', '+x.sec:'')+']','WAS: '+x.was,'NOW: '+x.now)});
+ n.forEach(function(x,i){o.push('','COMMENT '+(i+1)+' ['+x.k+(x.where?', '+x.where:'')+']','ON: '+x.on,'NOTE: '+x.note)});
+ return o.join('\n')}
+function said(ok){msg.textContent=ok?'Copied. Paste it in the Summit thread and send.':'Select all of this, copy it, and paste it in the Summit thread.'}
+function copy(){ta.value=text(); ta.focus(); ta.select(); var ok=false; try{ok=document.execCommand('copy')}catch(e){}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){said(true)},function(){said(ok)})}else said(ok)}
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();box.classList.add('on');copy()});
+box.querySelector('.go').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy()});
+box.querySelector('.x').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();box.classList.remove('on')});
+['mousedown','input','keydown','keyup'].forEach(function(t){box.addEventListener(t,function(e){e.stopPropagation()})});
+b.addEventListener('mousedown',function(e){e.stopPropagation()});
+})();
+</script>
+</body>
 </html>
