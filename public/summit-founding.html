@@ -660,6 +660,77 @@ em{font-style:italic;color:#FFB413}
 /* Version 7 (29 Dec 2026, his notes in the editor): the main headline sits on one line from 760 wide, at the 52 Saturdays headline's size. Phones keep two lines. */
 @media (min-width:760px){.hero h1{white-space:nowrap;font-size:min(clamp(34px,3.75vw,48px),calc((100cqw + 8px)/14.3))}}
 @media (min-width:1180px){.hero h1{font-size:min(clamp(34px,3.75vw,48px),calc((100cqw + 28px + 4.18vw)/14.3))}}
+/* Version 8 (29 Dec 2026, Dirk: "The spacing of the copy under the headline is still weird. How can we improve it for readability and impact?").
+   His words, in his order, in three groups: the answer to the headline, what the product is, and the outcome with the prices it belongs to.
+   Tight inside a group, and one clear, equal gap between groups. */
+.cp-a,.cp-b1,.cp-b2,.cp-c{margin:0}
+.cp-a,.cp-b1,.cp-c{font-family:'Libre Baskerville',Georgia,serif;line-height:1.35}
+.hero-c{--gap:24px}
+.hero h1{margin-bottom:12px}
+.cp-a{font-size:18px}
+.cp-b{margin-top:var(--gap)}
+.cp-b1{font-weight:700;font-size:21px}
+.cp-b1 b{font-style:italic;white-space:nowrap}
+.cp-b1 .s-hl{color:#FFB413}
+.cp-b2{margin-top:6px;font-size:16px;line-height:1.45;color:rgba(245,246,225,.85)}
+.cp-c{margin-top:var(--gap);font-weight:700;font-size:18px}
+.hero .ol{margin-top:22px}
+.g-s{display:flex;align-items:center;gap:8px;margin-left:18px}
+/* Beside the photo in a narrow window each of the four lines still stands on one line. */
+@media (min-width:760px){.cp-a,.cp-b1,.cp-c{white-space:nowrap}@supports (font-size:1cqw){.cp-a{font-size:min(18px,4.7cqw)}.cp-b1{font-size:min(21px,4.55cqw)}.cp-c{font-size:min(18px,4.6cqw)}}}
+@media (min-width:760px) and (max-height:779px){.hero-c{--gap:18px}.hero .ol{margin-top:14px}}
+@media (min-width:760px) and (max-height:699px){.hero-c{--gap:14px}.hero .ol{margin-top:10px}}
+/* Phones: the same three groups, a size down, each line sized to stay on one line. */
+@media (max-width:759px){
+ .hero-c{--gap:15px}
+ .hero h1{margin-bottom:8px}
+ .cp-a,.cp-c{font-size:min(17px,4.72cqw)}
+ .cp-b1{font-size:min(18px,4.5cqw)}
+ .cp-b2{font-size:min(15px,5.2cqw);line-height:1.4;margin-top:3px}
+ .hero .ol{margin-top:13px}
+}
+@media (max-width:399px){.hero .gtee{gap:6px;letter-spacing:.02em}.g-s{gap:6px;margin-left:10px}}
+@media (max-width:359px){.hero .gtee{flex-wrap:wrap;row-gap:6px}.g-s{flex-basis:100%;margin-left:0}}
+/* Version 8: the plan above the bottom price cards. A slim strip in the label font, a rule above and below, no tiles. */
+.plan3{list-style:none;margin:0 0 40px;padding:22px 0;border-top:1px solid rgba(2,40,34,.18);border-bottom:1px solid rgba(2,40,34,.18);display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:p3}
+.plan3 li{counter-increment:p3;display:grid;grid-template-columns:20px 1fr;column-gap:14px;align-content:start}
+.plan3 li:before{content:counter(p3);grid-row:1/3;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:30px;line-height:1;color:#006C4C}
+.plan3 b{font-family:'DM Mono',ui-monospace,monospace;font-weight:500;font-size:13px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase}
+.plan3 span{font-size:16px;line-height:1.5;margin-top:4px;text-wrap:balance}
+.ib{display:inline-block}
+.year .lead{max-width:560px;text-wrap:balance}
+@media (max-width:1099px){.plan3{grid-template-columns:1fr;gap:16px;padding:20px 0;margin-bottom:32px}}
+@media (min-width:1100px){.plan3{grid-column:1/-1;grid-row:2;margin:0 0 36px}.buy-ph{grid-row:3}.gets{grid-row:4}.buy .box{grid-row:3/span 2}}
+/* Version 9 (29 Dec 2026, Dirk on the live page: "its still tight. Give the green hero section more height. and remove a but of padding in the cream above how it works").
+   --r is the room a window has to spare over 640px of height, shared out between the rows. A short laptop gets less, and both Yes buttons still end on the first screen. */
+@media (min-width:760px){
+ .hero{--r:clamp(0px,calc((100vh - 640px)/7),24px);min-height:clamp(600px,calc(100vh - 64px),900px)}
+ .hero-t{gap:calc(14px + var(--r)*.6);padding-top:calc(18px + var(--r)*1.1);padding-bottom:calc(30px + var(--r)*1.5)}
+ .hero h1{margin-bottom:calc(11px + var(--r)*.35)}
+ .hero-c{--gap:calc(14px + var(--r)*.8)}
+ .cp-b2{margin-top:calc(5px + var(--r)*.15)}
+ .hero .ol{margin-top:calc(10px + var(--r));margin-bottom:calc(18px + var(--r)*.2)}
+ .hero .fine.terms{margin-top:calc(14px + var(--r)*.35)}
+ .hero .gtee{margin-top:calc(12px + var(--r)*.35)}
+}
+.what{padding-top:60px}
+@media (max-width:759px){
+ .what{padding-top:46px}
+ .hero-t{padding-bottom:42px}
+ .hero .fine.terms{margin-top:18px}
+ .hero .gtee{margin-top:16px}
+}
+/* Phones 660 tall and up: more room between the groups. The photo gives up the same 16px, so the buttons end where they did. */
+@media (min-width:341px) and (max-width:759px){
+ :where(.h-tall) .hero-c{--gap:19px}
+ :where(.h-tall) .hero h1{margin-bottom:11px}
+ :where(.h-tall) .hero .ol{margin-top:18px}
+}
+@supports (height:100svh){
+@media (min-width:341px) and (max-width:480px){:where(.h-tall) .hero-v{--bh:clamp(37vw,calc(100svh - 428px - 20vw),62vw)}}
+@media (min-width:394px) and (max-width:480px){:where(.h-mid) .hero-v{--bh:clamp(28vw,calc(100svh - 428px - 20vw),62vw)}}
+@media (min-width:481px) and (max-width:759px){:where(.h-tall) .hero-v{--bh:clamp(10vw,calc(100svh - 592px),58vw)}}
+}
 </style>
 <script>window.DOTY_PAGE='summit-founding';</script>
 <script src="/ph.js" defer></script>
@@ -725,8 +796,11 @@ html.paying{overflow:hidden}
 <div class="hero-c">
 <div class="eb"><span class="eb-w">You planned 52&nbsp;Saturdays</span><span class="eb-n">Challenge&nbsp;1 starts January&nbsp;9</span></div>
 <h1><span class="nw">&ldquo;Dad, will you</span> <span class="nw"><em>play with us?</em>&rdquo;</span></h1>
-<p class="sub"><span class="s-lead">For 12 days straight, your answer is&nbsp;yes.</span> <span class="s-prod"><span class="s-prod1"><b>DOTY Summit</b> is <span class="s-hl">13&nbsp;Dad Challenges a&nbsp;year.</span></span> <span class="s-prod2">Most with your&nbsp;kids. Some for you and some with your&nbsp;guys.</span></span> <strong class="asp">Become the dad you want to be in&nbsp;2027.</strong></p>
-<p class="ol"><span>Founding pricing</span><span class="ol-d">You start Jan&nbsp;9</span></p>
+<p class="cp-a">For 12 days straight, your answer is&nbsp;yes.</p>
+<div class="cp-b"><p class="cp-b1"><b>DOTY Summit</b> is <span class="s-hl">13&nbsp;Dad Challenges a&nbsp;year.</span></p>
+<p class="cp-b2"><span class="nw">Most with your kids.</span> <span class="nw">Some for you and some with your guys.</span></p></div>
+<p class="cp-c">Become the dad you want to be in&nbsp;2027.</p>
+<p class="ol"><span>Founding pricing</span><span class="ol-d">Join by Jan&nbsp;7</span></p>
 <div class="opts">
 <div class="opt best"><span class="tag" id="tt1">Best value</span><div class="pl" id="tn1">All 13 challenges</div><div class="price"><s>$871</s><b id="tp1">$197</b></div><span class="per" id="tr1">Pay once</span>
 <button class="yes" id="ty1" type="button" data-offer="summit" data-terms="$197 is one time and doesn&rsquo;t renew." aria-labelledby="ty1 tt1 tn1 tp1 tr1">Yes, I&rsquo;m&nbsp;in</button></div>
@@ -735,7 +809,7 @@ html.paying{overflow:hidden}
 </div>
 <p class="fine ymsg" role="status" hidden></p>
 <p class="fine terms"> <span><b>$47</b> today, then $47 every four weeks from February&nbsp;6. Cancel&nbsp;any&nbsp;time.</span></p>
-<p class="gtee"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>30 day guarantee</p>
+<p class="gtee"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>30 day guarantee<span class="g-s"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8.500 3.500v4M15.500 3.500v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>You start Jan&nbsp;9</span></p>
 </div>
 </div>
 <figure class="hero-v"><img src="/images/summit/hero-door.webp" width="960" height="1200" alt="A dad walks in the front door and his daughter and son run to him." fetchpriority="high"></figure>
@@ -778,7 +852,8 @@ html.paying{overflow:hidden}
 </div></section>
 
 <section class="sec year"><div class="wrap">
-<div class="head"><div class="eb">We set every date</div><h2><span class="nw">We already planned</span> <span class="nw">your <em>2027</em></span></h2></div>
+<div class="head"><div class="eb">We set every date</div><h2><span class="nw">We already planned</span> <span class="nw">your <em>2027</em></span></h2>
+<p class="lead"><span class="ib">A new challenge starts every four&nbsp;weeks.</span> <span class="ib">Here&rsquo;s the&nbsp;list.</span></p></div>
 <div class="seasons"><div class="season"><img src="/images/summit/s-winter.webp" width="800" height="600" alt="A dad takes a selfie with his daughter and son beside their snowman." loading="lazy"><div class="sh"><span class="eb">Winter &middot; Challenges 1 to 3</span><h3>Show up at home.</h3><p>The first challenge is the easiest of the&nbsp;year.</p></div><ol class="cal"><li><span class="dt"><b>1</b>Jan 9</span><div><h4>Ten Minutes Each</h4><p>Every day you spend ten minutes alone with each kid, and they pick what you&nbsp;do.</p></div></li><li><span class="dt"><b>2</b>Feb 6</span><div><h4>Phone Down</h4><p>From dinner to bedtime your phone stays in a&nbsp;drawer.</p></div></li><li><span class="dt"><b>3</b>Mar 6</span><div><h4>Teach Them Tools</h4><p>Every day you hand them one real tool, show them how it works, and they use&nbsp;it.</p></div></li></ol></div><div class="season"><img src="/images/summit/s-spring-b.webp" width="800" height="600" alt="A dad and three kids lean over notebooks on a tree stump in the woods." loading="lazy"><div class="sh"><span class="eb">Spring &middot; Challenges 4 to 6</span><h3>Get outside and work.</h3><p>Your build starts on Memorial&nbsp;Day&nbsp;weekend.</p></div><ol class="cal"><li><span class="dt"><b>4</b>Apr 3</span><div><h4>Outside Before Dinner</h4><p>Every day you get them outside for twenty minutes before dinner, rain or&nbsp;sun.</p></div></li><li><span class="dt"><b>5</b>May 1</span><div><h4>Move Together</h4><p>Every day you and the kids do one hard physical thing&nbsp;together.</p></div></li><li><span class="dt"><b>6</b>May 29</span><div><h4>Build One Thing</h4><p>You build one thing with them, a little every day, until it&rsquo;s&nbsp;done.</p></div></li></ol></div><div class="season"><img src="/images/summit/s-summer.webp" width="800" height="600" alt="A dad and his son stand by their tent at sunset." loading="lazy"><div class="sh"><span class="eb">Summer &middot; Challenges 7 to 9</span><h3>Slow down and talk.</h3><p>You end the warmest nights of the year&nbsp;outside.</p></div><ol class="cal"><li><span class="dt"><b>7</b>Jun 26</span><div><h4>Call the Guys</h4><p>Every day you and the kids pick one man who matters to you and call&nbsp;him.</p></div></li><li><span class="dt"><b>8</b>Jul 24</span><div><h4>Fire and Stars</h4><p>Every day ends outside with them, at sunset, around a fire or under the&nbsp;stars.</p></div></li><li><span class="dt"><b>9</b>Aug 21</span><div><h4>Walk and Talk</h4><p>Every day you take one of your kids on a walk, ask one question and&nbsp;listen.</p></div></li></ol></div><div class="season"><img src="/images/summit/s-fall.webp" width="800" height="600" alt="A dad and his daughter laugh at a farmers market stand." loading="lazy"><div class="sh"><span class="eb">Fall &middot; Challenges 10 to 13</span><h3>Give to other people.</h3><p>The year ends with a tradition your family&nbsp;keeps.</p></div><ol class="cal"><li><span class="dt"><b>10</b>Sep 18</span><div><h4>Feed the Family</h4><p>Every day you make part of a meal with them, and they do the real&nbsp;work.</p></div></li><li><span class="dt"><b>11</b>Oct 16</span><div><h4>Lend a Hand</h4><p>Every day you and the kids do one thing to help someone outside your&nbsp;house.</p></div></li><li><span class="dt"><b>12</b>Nov 13</span><div><h4>Say Thanks</h4><p>Every day you and the kids thank one person, out loud or with a&nbsp;note.</p></div></li><li><span class="dt"><b>13</b>Dec 11</span><div><h4>Start a Tradition</h4><p>Every day you do one small Christmas thing with them that you&rsquo;ll do again next&nbsp;year.</p></div></li></ol></div></div>
 <p class="under">This list will change as we go. Some challenges will be for you, and some will be with your guys. Sign ups close the Thursday before each&nbsp;start.</p>
 </div></section>
@@ -823,6 +898,11 @@ html.paying{overflow:hidden}
 <li><span class="g-th g-app" aria-hidden="true"><img src="/images/sys/app-phone.webp" width="287" height="572" alt="" loading="lazy"></span><span class="g-tx"><b>Your Saturdays, birthdays and trips, planned for you.</b>You get DOTY Explorer too, so the app&rsquo;s concierge plans them and shows you the gear you&rsquo;ll&nbsp;need.</span></li>
 <li><span class="g-th g-tile" aria-hidden="true"><span class="g-n">13</span><span class="g-l">starts</span></span><span class="g-tx"><b>You never have to remember a start date.</b>One file puts all 13 starts on your phone calendar, with a reminder the night&nbsp;before.</span></li>
 </ul>
+<ol class="plan3">
+<li><b>Join today</b><span>We&rsquo;ll email you everything you&nbsp;need.</span></li>
+<li><b>Start Saturday, January&nbsp;9</b><span>The plan for the day shows up on your&nbsp;phone.</span></li>
+<li><b>Do it for 12&nbsp;days</b><span>It takes about ten minutes a&nbsp;kid.</span></li>
+</ol>
 <div class="box" id="prices">
 <p class="stake">Without other dads in it with you, you&rsquo;ll probably be back to the old routine by&nbsp;February.</p>
 <p class="ol"><span>Founding pricing</span></p>
@@ -836,7 +916,7 @@ html.paying{overflow:hidden}
 <p class="fine ymsg" role="status" hidden></p>
 <p class="fine terms"> <span><b>$47</b> today, then $47 every four weeks from February&nbsp;6. Cancel&nbsp;any&nbsp;time at&nbsp;doty.media/manage.</span></p>
 <p class="gtee"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>30 day guarantee</p>
-<p class="fine">If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re&nbsp;happy.</p>
+<p class="fine">Join by January&nbsp;7 and you can finish Challenge&nbsp;1 before your 30 days are up. If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re&nbsp;happy.</p>
 </div>
 </div></section>
 <div class="pay" id="pay" role="dialog" aria-modal="true" aria-labelledby="payn" hidden>
