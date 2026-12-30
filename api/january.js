@@ -58,7 +58,10 @@ export default async function handler(req, res) {
   if (origin && !SITES.includes(origin)) return res.status(403).end();
 
   const body = await readBody(req);
-  const email = ok(body.email) ? body.email.trim().toLowerCase() : null;
+  // The bot sends his whole reply, so "it's joe@example.com, thanks!" works too.
+  const said = typeof body.email === 'string' ? body.email.slice(0, 1000) : '';
+  const found = (said.match(/[^\s@<>()\[\],;:"']+@[^\s@<>()\[\],;:"']+/) || [said])[0].replace(/[.!?]+$/, '');
+  const email = ok(found) ? found.trim().toLowerCase() : null;
   if (!email) return res.status(400).json({ error: 'email' });
 
   const key = process.env.KIT_API_KEY;
