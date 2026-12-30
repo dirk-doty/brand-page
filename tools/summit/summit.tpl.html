@@ -342,7 +342,7 @@ em{font-style:italic;color:#FFB413}
  /* Small phones: both Yes buttons show before the first scroll. The first screen in Instagram's browser is about 402 by 692, in Safari 402 by 768 (PostHog, 938 phones, 22 Dec 2026). */
  .hero-v{height:44vw}
  /* A taller phone gets a taller photo, up to 52vw, and the $47 button still ends above the first scroll (everything under the photo is at most 492px tall). */
- .hero-v{height:clamp(44vw,calc(100svh - 504px),52vw)}
+ .hero-v{height:clamp(44vw,calc(100svh - 485px),52vw)}
  .hero-v img{object-position:50% 41.5%;-webkit-mask-image:linear-gradient(180deg,#000 97%,transparent 100%);mask-image:linear-gradient(180deg,#000 97%,transparent 100%)}
  /* The photo zoomed out (23 Dec 2026). At this height the full width crop showed only the tops of the kids' heads. The photo now stands at 80% of the width, in the middle, so the dad and both kids show. Its sides fade into the pine. The photo is no taller than before, so both Yes buttons end where they did. */
  /* Design pass round 2 (24 Dec 2026): no fade at the photo's sides. The photo's own edges are a dark door frame, so the room beside it is that same dark and the photo reads edge to edge. Only the bottom fades into the pine. */
@@ -542,11 +542,11 @@ em{font-style:italic;color:#FFB413}
 /* Phones 341 to 480 wide: the price label gets its own room, 16px over it and 9px under it, and the photo pays for it. */
 @media (min-width:341px) and (max-width:480px){
  .hero .ol{margin-top:5px;margin-bottom:9px}
- .hero-v{height:clamp(41.4vw,calc(100svh - 508px),52vw)}
+ .hero-v{height:clamp(41.4vw,calc(100svh - 489px),52vw)}
 }
 /* Design pass round 2: on a phone 660 tall and up the photo takes all the height the first screen has left, up to 62vw, and stands as wide as it can with the dad's head and both kids' heads whole. From about 740 tall that is the full width. */
 @supports (height:100svh){@media (min-width:341px) and (max-width:480px){
- .hero-v{--bh:clamp(41.4vw,calc(100svh - 412px - 20vw),62vw);height:var(--bh)}
+ .hero-v{--bh:clamp(41.4vw,calc(100svh - 393px - 20vw),62vw);height:var(--bh)}
  .hero-v img{width:min(100%,calc(var(--bh)*1.94 - 22px))}
 }}
 /* The narrowest phones, 340 wide and under: the same room for the label. The photo is 6vw shorter and stands a little narrower so nobody's head is cut. */
@@ -561,17 +561,17 @@ em{font-style:italic;color:#FFB413}
 @media (min-width:341px) and (max-width:480px){
  /* Design pass, 24 Dec 2026: the cards are taller now, and what stands under the photo grows with the width, so the photo's height takes the width into account. */
  :where(.h-short) .hero .ol{margin-top:4px;margin-bottom:7px}
- :where(.h-short) .hero-v{--bh:clamp(11vw,calc(100svh - 375px - 27vw),41.4vw);height:var(--bh)}
+ :where(.h-short) .hero-v{--bh:clamp(11vw,calc(100svh - 356px - 27vw),41.4vw);height:var(--bh)}
  :where(.h-short) .hero-v img{width:min(80%,calc(var(--bh)*1.74));margin:0 var(--pad) 0 auto}
 }
 /* Reviewer round 2. Wide phones 660 to 699 tall (older Android, 412 wide and up): the same narrower photo, so the buttons stay on the first screen. */
 @media (min-width:394px) and (max-width:480px){
- :where(.h-mid) .hero-v{--bh:clamp(30vw,calc(100svh - 412px - 20vw),62vw);height:var(--bh)}
+ :where(.h-mid) .hero-v{--bh:clamp(30vw,calc(100svh - 393px - 20vw),62vw);height:var(--bh)}
  :where(.h-mid) .hero-v img{width:min(100%,calc(var(--bh)*1.94 - 22px));margin:0 auto}
 }
 /* 481 to 759 wide (a small tablet, a narrow window). On a tall screen the photo runs edge to edge, as before. On a short one its sides fade into the pine. */
 @media (min-width:481px) and (max-width:759px){
- .hero-v{--bh:clamp(10vw,calc(100svh - 576px),58vw);--iw:min(100vw - 16px,var(--bh)*1.724);height:var(--bh);background:#0B1718}
+ .hero-v{--bh:clamp(10vw,calc(100svh - 557px),58vw);--iw:min(100vw - 16px,var(--bh)*1.724);height:var(--bh);background:#0B1718}
  .hero-v img{width:var(--iw);margin:0 auto;-webkit-mask-image:none;mask-image:none}
  .hero-v::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(2,40,34,0),#022822);pointer-events:none}
 }
@@ -727,9 +727,67 @@ em{font-style:italic;color:#FFB413}
  :where(.h-tall) .hero .ol{margin-top:18px}
 }
 @supports (height:100svh){
-@media (min-width:341px) and (max-width:480px){:where(.h-tall) .hero-v{--bh:clamp(37vw,calc(100svh - 428px - 20vw),62vw)}}
-@media (min-width:394px) and (max-width:480px){:where(.h-mid) .hero-v{--bh:clamp(28vw,calc(100svh - 428px - 20vw),62vw)}}
-@media (min-width:481px) and (max-width:759px){:where(.h-tall) .hero-v{--bh:clamp(10vw,calc(100svh - 592px),58vw)}}
+@media (min-width:341px) and (max-width:480px){:where(.h-tall) .hero-v{--bh:clamp(37vw,calc(100svh - 409px - 20vw),62vw)}}
+@media (min-width:394px) and (max-width:480px){:where(.h-mid) .hero-v{--bh:clamp(28vw,calc(100svh - 409px - 20vw),62vw)}}
+@media (min-width:481px) and (max-width:759px){:where(.h-tall) .hero-v{--bh:clamp(10vw,calc(100svh - 573px),58vw)}}
+}
+/* Version 10 (29 Dec 2026, Dirk: "fix the details at the bottom to be clean like in the hero").
+   The bottom price box reads in the hero's order and on the hero's left edge: label row, cards, one short line, the two icons, then the guarantee by name. */
+.box{text-align:left}
+.box .stake{margin:0 0 14px;max-width:none;text-wrap:balance}
+.box .whyb{margin:0 0 22px;max-width:none}
+.box .ol{justify-content:space-between;margin:0 0 14px;max-width:none}
+.box .opts{max-width:none}
+.box .fine{margin-left:0;margin-right:0}
+.box .fine.terms{margin-top:18px}
+.box .gtee{justify-content:flex-start;margin:16px 0 0}
+.box .g-s{margin-left:14px}
+@media (max-width:480px){.box .ol{margin-bottom:10px}.box .gtee{gap:6px;letter-spacing:.05em}.box .g-s{gap:6px;margin-left:8px}}
+@media (max-width:399px){.box .gtee{letter-spacing:.02em}}
+@media (max-width:374px){.box .gtee{flex-wrap:wrap;row-gap:6px}.box .g-s{flex-basis:100%;margin-left:0}}
+.g1{margin-top:22px;padding-top:20px;border-top:1px solid rgba(245,246,225,.2)}
+.g1 h3{margin:0 0 8px;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:20px;line-height:1.3;color:#F5F6E1}
+.g1 p{margin:0;font-size:15px;line-height:1.55;color:rgba(245,246,225,.86);text-wrap:pretty}
+.box .no{margin:12px 0 0;padding:6px 0}
+.box .no+.g1{margin-top:14px}
+/* Dirk, same day: the small words "How it works" show without a scroll on most laptops, so a dad sees there's more below.
+   --r is the room between the rows of copy and stays about what version 9 gave it. --o is the room around the copy, and it gives way first.
+   A window too short to do both keeps version 9's room, and the words sit just below the screen. --st is the order strip, --tw its extra line under the cards. */
+@media (min-width:760px){
+ .okbar{padding:5px 16px}
+ .hero,.what{--pt:clamp(32px,calc(36px + (100vh - 800px)*.16),60px)}
+ .hero{--o:var(--r);--tp:18px;--tb:30px}
+ .hero-t{gap:calc(14px + var(--o)*.6);padding-top:calc(var(--tp) + var(--o)*1.1);padding-bottom:calc(var(--tb) + var(--o)*1.5)}
+ .what{padding-top:var(--pt)}
+}
+@media (min-width:760px) and (min-height:690px){
+ .hero{--st:0px;--tw:0px;--v:calc(100vh - var(--st) - var(--tw) - var(--pt) - 24px);--r:clamp(0px,calc((var(--v) - 604px)/3.75),24px);--o:clamp(0px,calc((var(--v) - 694px)/3.2),24px);--tp:16px;--tb:22px;min-height:min(900px,calc(100vh - var(--st) - var(--pt) - 24px))}
+ .okbar+.hero{--st:32px;--tw:25px}
+}
+@media (min-width:760px) and (min-height:690px) and (max-height:749px){
+ .okbar+.hero{--r:clamp(0px,calc((100vh - 640px)/7),24px);--o:var(--r);--tp:18px;--tb:30px;min-height:clamp(600px,calc(100vh - 64px),900px)}
+}
+.mk{color:inherit}
+@media (max-width:759px){.cp-a{text-wrap:balance;line-height:1.55}.mk{padding-bottom:.2em;background-size:100% .42em}}
+/* Version 11 (29 Dec 2026, Dirk's hero line and his marks on version 10): the line in italics with a yellow marker stroke under "Say YES!", and the guarantee as a picture (the shield, and his 30 days with Challenge 1's 12 days inside them). */
+.cp-a{font-style:italic}
+.mk{white-space:nowrap;font-weight:700;padding:0 .12em .3em;margin:0 -.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M2 8.200C22 4.600 47 3.300 71 3.200c17-.1 33 .7 47 1.900.9 1.200.5 2.300-.7 2.700C99 7.100 81 7 63 7.900c-14 .7-27 2-39 3.900 22-1.500 45-1.900 67-1 1 .8.8 2-.3 2.300-25-.1-50 .4-74 1-7-.1-8.600-1.800-3.200-3.100 1-.3 2-.5 3-.7-4.700.4-9 .8-13.400 1.200C.9 10.900.7 9 2 8.200z' fill='%23FFB413'/%3E%3C/svg%3E") 0 100%/100% .56em no-repeat}
+.g1-h{display:flex;align-items:center;gap:18px}
+.g1-s{flex:none;width:72px;height:84px}
+.g1 h3{margin:0 0 6px}
+.g1-b{display:grid;grid-template-columns:repeat(30,1fr);gap:3px;margin-top:20px}
+.g1-b i{height:10px;background:rgba(191,243,211,.32)}
+.g1-b i.on{background:#FFB413}
+.g1-k{display:flex;justify-content:space-between;margin-top:8px;padding-left:6.700%;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#BFF3D3}
+.g1-k span:first-child{color:#FFB413}
+@media (max-width:480px){.g1-h{gap:14px}.g1-s{width:60px;height:70px}.g1-b{gap:2px}.stp .eb{letter-spacing:.1em}}
+/* Version 12 (29 Dec 2026, Dirk: "Change to next challenge starts"). The longer line drops under "Founding pricing" where the two don't fit side by side, and on phones the photo gives up those 19px. */
+.ol,.box .ol{flex-wrap:wrap;gap:3px 12px}
+.dt b{min-width:32px}
+@media (min-width:360px) and (max-width:480px){.g1 h3{font-size:min(17px,4.2vw);white-space:nowrap}.g1-h{gap:12px}.g1-s{width:46px;height:54px}}
+@supports (height:100svh){
+@media (min-width:341px) and (max-width:480px){:where(.h-tall) .hero-v{--bh:clamp(33vw,calc(100svh - 428px - 20vw),62vw)}:where(.h-short) .hero-v{--bh:clamp(11vw,calc(100svh - 375px - 27vw),41.4vw)}}
+@media (min-width:394px) and (max-width:480px){:where(.h-mid) .hero-v{--bh:clamp(24vw,calc(100svh - 428px - 20vw),62vw)}}
 }
 </style>
 <script>window.DOTY_PAGE='summit';</script>
@@ -744,11 +802,10 @@ em{font-style:italic;color:#FFB413}
 <div class="hero-c">
 <div class="eb"><span class="eb-w">You just planned 52&nbsp;Saturdays</span><span class="eb-n">Challenge&nbsp;1 starts January&nbsp;9</span></div>
 <h1><span class="nw">&ldquo;Dad, will you</span> <span class="nw"><em>play with us?</em>&rdquo;</span></h1>
-<p class="cp-a">For 12 days straight, your answer is&nbsp;yes.</p>
+<p class="cp-a"><span class="mk">Say&nbsp;YES!</span> Show up for them and keep growing as a&nbsp;dad.</p>
 <div class="cp-b"><p class="cp-b1"><b>DOTY Summit</b> is <span class="s-hl">13&nbsp;Dad Challenges a&nbsp;year.</span></p>
 <p class="cp-b2"><span class="nw">Most with your kids.</span> <span class="nw">Some for you and some with your guys.</span></p></div>
-<p class="cp-c">Become the dad you want to be in&nbsp;2027.</p>
-<p class="ol"><span>Founding pricing</span><span class="ol-d">Join by Jan&nbsp;7</span></p>
+<p class="ol"><span>Founding pricing</span><span class="ol-d">Next challenge starts Jan&nbsp;9</span></p>
 <div class="opts">
 <div class="opt best"><span class="tag" id="tt1">Best value</span><div class="pl" id="tn1">All 13 challenges</div><div class="price"><s>$871</s><b id="tp1">$197</b></div><span class="per" id="tr1">Pay once</span>
 <button class="yes" id="ty1" type="button" data-offer="summit" data-terms="$197 is one time and doesn&rsquo;t renew." aria-labelledby="ty1 tt1 tn1 tp1 tr1">Yes, I&rsquo;m&nbsp;in</button></div>
@@ -769,9 +826,9 @@ em{font-style:italic;color:#FFB413}
 <ul class="nums"><li><b>13</b><span>challenges a&nbsp;year</span></li><li><b>12</b><span>days&nbsp;each</span></li><li><b>16</b><span>days&nbsp;off after&nbsp;each</span></li></ul>
 <h3 class="h3"><span class="nw">Here&rsquo;s how</span> <span class="nw">a day <em>goes</em></span></h3>
 <ol class="steps3">
-<li class="stp"><img src="/images/sat/m26.webp" width="800" height="600" alt="A dad walks down a dock at a lake with his two kids." loading="lazy"><div class="stp-b"><span class="eb">1 &middot; Open&nbsp;it</span><h4>Your phone has the&nbsp;plan</h4><p>A new plan shows up each day of the&nbsp;challenge.</p></div></li>
-<li class="stp"><img src="/images/sat/m09.webp" width="800" height="600" alt="A dad and his daughter work at a bench in a wood shop." loading="lazy"><div class="stp-b"><span class="eb">2 &middot; Do&nbsp;it</span><h4>About ten minutes a&nbsp;kid</h4><p>Most challenges are with your kids. Some are for you, and some are with your&nbsp;guys.</p></div></li>
-<li class="stp"><img src="/images/sat/m39.webp" width="800" height="600" alt="A group of dads stand around a grill in a backyard under string lights." loading="lazy"><div class="stp-b"><span class="eb">3 &middot; Mark it&nbsp;done</span><h4>Your points go on the&nbsp;board</h4><p>You see where you stand with every Summit&nbsp;dad.</p></div></li>
+<li class="stp"><img src="/images/sat/m26.webp" width="800" height="600" alt="A dad walks down a dock at a lake with his two kids." loading="lazy"><div class="stp-b"><span class="eb">1 &middot; Everything&nbsp;planned</span><h4>Daily plan in the&nbsp;app</h4><p>A new plan shows up each day of the&nbsp;challenge.</p></div></li>
+<li class="stp"><img src="/images/sat/m09.webp" width="800" height="600" alt="A dad and his daughter work at a bench in a wood shop." loading="lazy"><div class="stp-b"><span class="eb">2 &middot; Keeps you&nbsp;accountable</span><h4>Only 10 minutes a&nbsp;day</h4><p>It&rsquo;s about ten minutes with each kid. Every Summit dad does the same plan on the same&nbsp;day.</p></div></li>
+<li class="stp"><img src="/images/sat/m39.webp" width="800" height="600" alt="A group of dads stand around a grill in a backyard under string lights." loading="lazy"><div class="stp-b"><span class="eb">3 &middot; Check off&nbsp;progress</span><h4>Get on the&nbsp;board</h4><p>You see where you stand with every Summit&nbsp;dad.</p></div></li>
 </ol>
 <h3 class="h3"><span class="nw">Here&rsquo;s what you do</span> <span class="nw">your first <em>three days</em></span></h3>
 <ol class="devs"><li><figure class="dev" role="group" aria-label="Day 1 of Challenge 1 on your phone."><div class="dev-s"><div class="dev-st" aria-hidden="true"><span>9:41</span><i class="dev-is"></i><svg viewBox="0 0 44 12" width="44" height="12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 4h2v7H9zM13 1h2v10h-2z" fill="currentColor"/><rect x="22.5" y="1.5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="24.5" y="3.5" width="12" height="5" rx="1" fill="currentColor"/><rect x="41.5" y="4.5" width="1.6" height="3" rx=".8" fill="currentColor"/></svg></div><div class="app-ph"><img src="/images/summit/day1.webp" width="640" height="480" alt="A dad pulls his kids on a sled in the snow." loading="lazy"></div><div class="app"><div class="app-back" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M20 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="app-labs"><span>Challenge 1 of&nbsp;13</span><span>Day 1 of&nbsp;12</span></div><div class="app-h">Saturday&rsquo;s <em>plan</em></div><div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="app-card"><span class="lab"><span class="l-app">Today</span><span class="l-bare">Day 1 &middot; Sat, Jan&nbsp;9</span></span><b>Your first ten minutes</b><p>Tell each kid they get ten minutes alone with you, and they pick what you do. Set a timer and follow their&nbsp;lead.</p><span class="lab">Say</span><p>&ldquo;You get ten minutes with me today, all to yourself. You pick what we&nbsp;do.&rdquo;</p><span class="app-done" aria-hidden="true">Done</span></div></div></div></figure></li><li><figure class="dev" role="group" aria-label="Day 2 of Challenge 1 on your phone."><div class="dev-s"><div class="dev-st" aria-hidden="true"><span>9:41</span><i class="dev-is"></i><svg viewBox="0 0 44 12" width="44" height="12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 4h2v7H9zM13 1h2v10h-2z" fill="currentColor"/><rect x="22.5" y="1.5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="24.5" y="3.5" width="12" height="5" rx="1" fill="currentColor"/><rect x="41.5" y="4.5" width="1.6" height="3" rx=".8" fill="currentColor"/></svg></div><div class="app-ph"><img src="/images/summit/day2.webp" width="640" height="480" alt="A dad and his two kids play with toy cars at a table." loading="lazy"></div><div class="app"><div class="app-back" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M20 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="app-labs"><span>Challenge 1 of&nbsp;13</span><span>Day 2 of&nbsp;12</span></div><div class="app-h">Sunday&rsquo;s <em>plan</em></div><div class="sq" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="app-card"><span class="lab"><span class="l-app">Today</span><span class="l-bare">Day 2 &middot; Sun, Jan&nbsp;10</span></span><b>Say what you see</b><p>Put your phone in another room. Say out loud what they&rsquo;re doing as they do it. Hold your&nbsp;questions.</p><span class="lab">Say</span><p><span class="q">&ldquo;You&rsquo;re lining up all the&nbsp;horses.&rdquo;</span> <span class="q">&ldquo;You put the big one in&nbsp;front.&rdquo;</span></p><span class="app-done" aria-hidden="true">Done</span></div></div></div></figure></li><li><figure class="dev" role="group" aria-label="Day 3 of Challenge 1 on your phone."><div class="dev-s"><div class="dev-st" aria-hidden="true"><span>9:41</span><i class="dev-is"></i><svg viewBox="0 0 44 12" width="44" height="12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 4h2v7H9zM13 1h2v10h-2z" fill="currentColor"/><rect x="22.5" y="1.5" width="18" height="9" rx="2.5" fill="none" stroke="currentColor"/><rect x="24.5" y="3.5" width="12" height="5" rx="1" fill="currentColor"/><rect x="41.5" y="4.5" width="1.6" height="3" rx=".8" fill="currentColor"/></svg></div><div class="app-ph"><img src="/images/summit/day3.webp" width="640" height="480" alt="A dad and his kid build with blocks on the floor." loading="lazy"></div><div class="app"><div class="app-back" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M20 12H5m6-6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="app-labs"><span>Challenge 1 of&nbsp;13</span><span>Day 3 of&nbsp;12</span></div><div class="app-h">Monday&rsquo;s <em>plan</em></div><div class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="app-card"><span class="lab"><span class="l-app">Today</span><span class="l-bare">Day 3 &middot; Mon, Jan&nbsp;11</span></span><b>Copy what they do</b><p>Do what they do and play by their rules. They&rsquo;re the boss for ten&nbsp;minutes.</p><span class="lab">Say</span><p><span class="q">&ldquo;I&rsquo;m going to build the same thing you&rsquo;re&nbsp;building.&rdquo;</span> <span class="q">&ldquo;Okay, your rules. Show me how it&nbsp;goes.&rdquo;</span></p><span class="app-done" aria-hidden="true">Done</span></div></div></div></figure></li></ol>
@@ -789,7 +846,7 @@ em{font-style:italic;color:#FFB413}
 <li><span class="tm">8:30pm</span><div>They&rsquo;re asleep. You tell yourself you&rsquo;ll play&nbsp;tomorrow.</div></li>
 </ol></div>
 <img class="tw-ph" src="/images/summit/dinner.webp" width="1200" height="800" alt="A dad laughs with his daughter and son at the dinner table on a winter night." loading="lazy">
-<div class="card on"><div class="card-h"><h3>With DOTY&nbsp;Summit</h3><div class="lab2">Day 3 of Ten Minutes&nbsp;Each</div></div>
+<div class="card on"><div class="card-h"><h3>With DOTY&nbsp;Summit</h3><div class="lab2">Day 3 of 12&nbsp;One&nbsp;on&nbsp;Ones</div></div>
 <ol class="tl">
 <li><span class="tm">4:30pm</span><div>Day 3 shows up on your phone. It&rsquo;s ten minutes alone with each kid, and they pick what you&nbsp;do.</div></li>
 <li><span class="tm">6:30pm</span><div>It&rsquo;s your daughter&rsquo;s ten minutes. She picks the floor is lava. Your foot touches the rug and she yells, &ldquo;You&rsquo;re&nbsp;OUT!&rdquo;</div></li>
@@ -801,7 +858,7 @@ em{font-style:italic;color:#FFB413}
 
 <section class="sec year"><div class="wrap">
 <div class="head"><div class="eb">We set every date</div><h2><span class="nw">We already planned</span> <span class="nw">your <em>2027</em></span></h2>
-<p class="lead"><span class="ib">A new challenge starts every four&nbsp;weeks.</span> <span class="ib">Here&rsquo;s the&nbsp;list.</span></p></div>
+<p class="lead"><span class="ib">A new challenge starts every four&nbsp;weeks.</span> <span class="ib">Here are four of the&nbsp;13.</span></p></div>
 <div class="seasons">{{ROWS}}</div>
 <p class="under">This list will change as we go. Some challenges will be for you, and some will be with your guys. Sign ups close the Thursday before each&nbsp;start.</p>
 </div></section>
@@ -811,10 +868,10 @@ em{font-style:italic;color:#FFB413}
 <div>
 <div class="head"><div class="eb">Years from now</div><h2><span class="nw">If you show up, this&nbsp;is</span> <span class="nw">what they&rsquo;ll <em>remember</em></span></h2></div>
 <ul class="quotes">
-<li><q>I got Dad all to myself, and I got to pick what we&nbsp;did.</q><span>Ten Minutes Each</span></li>
-<li><q>My dad taught me how to check the&nbsp;tires.</q><span>Teach Them Tools</span></li>
-<li><q>We built that.</q><span>Build One Thing</span></li>
-<li><q>He walked me around the block and asked me&nbsp;stuff.</q><span>Walk and Talk</span></li>
+<li><q>I got Dad all to myself, and I got to pick what we&nbsp;did.</q><span>Challenge&nbsp;1</span></li>
+<li><q>My dad taught me how to check the&nbsp;tires.</q><span>Challenge&nbsp;3</span></li>
+<li><q>We built that.</q><span>Challenge&nbsp;6</span></li>
+<li><q>He walked me around the block and asked me&nbsp;stuff.</q><span>Challenge&nbsp;9</span></li>
 </ul>
 </div>
 </div></section>
@@ -853,8 +910,8 @@ em{font-style:italic;color:#FFB413}
 </ol>
 <div class="box" id="prices">
 <p class="stake">Without other dads in it with you, you&rsquo;ll probably be back to the old routine by&nbsp;February.</p>
-<p class="ol"><span>Founding pricing</span></p>
-<p class="whyb">You get these prices because you ordered 52&nbsp;Saturday&nbsp;Mornings. Sign ups for Challenge&nbsp;1 close Thursday, January&nbsp;7.</p>
+<p class="whyb">You get these prices because you ordered 52&nbsp;Saturday&nbsp;Mornings.</p>
+<p class="ol"><span>Founding pricing</span><span class="ol-d">Next challenge starts Jan&nbsp;9</span></p>
 <div class="opts">
 <div class="opt best"><span class="tag" id="bt1">Best value</span><div class="pl" id="bn1">All 13 challenges</div><div class="price"><s>$871</s><b id="bp1">$197</b></div><span class="per" id="br1">Pay once</span>
 <button class="yes" id="by1" type="button" data-offer="summit" data-terms="$197 is one time and doesn&rsquo;t renew." aria-labelledby="by1 bt1 bn1 bp1 br1">Yes, I&rsquo;m&nbsp;in</button></div>
@@ -863,9 +920,12 @@ em{font-style:italic;color:#FFB413}
 </div>
 <p class="fine ymsg" role="status" hidden></p>
 <p class="fine terms"><span class="t1">One click charges the card you just&nbsp;used.</span> <span><b>$47</b> today, then $47 every four weeks from February&nbsp;6. Cancel&nbsp;any&nbsp;time at&nbsp;doty.media/manage.</span></p>
+<p class="gtee"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>30 day guarantee<span class="g-s"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8.500 3.500v4M15.500 3.500v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>You start Jan&nbsp;9</span></p>
 <a class="no" id="no" href="/start?p=all">No thanks, take me to my&nbsp;order</a>
-<p class="gtee"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>30 day guarantee</p>
-<p class="fine">Join by January&nbsp;7 and you can finish Challenge&nbsp;1 before your 30 days are up. If you want your money back within 30 days, for any reason, we&rsquo;ll refund you. We only want to keep your money if you&rsquo;re&nbsp;happy.</p>
+<div class="g1"><div class="g1-h"><svg class="g1-s" viewBox="0 0 72 84" width="72" height="84" aria-hidden="true"><path d="M36 3l31 11.500v24c0 20.500-13.200 35.500-31 42.500-17.800-7-31-22-31-42.500v-24z" fill="#FFB413"/><path d="M36 9.200l25.200 9.300v20c0 17.200-10.600 29.800-25.200 36.200-14.600-6.400-25.200-19-25.200-36.200v-20z" fill="none" stroke="#022822" stroke-width="1.500"/><text x="36" y="45" text-anchor="middle" font-family="'Libre Baskerville',Georgia,serif" font-weight="700" font-size="25" fill="#022822">30</text><text x="37" y="58" text-anchor="middle" font-family="'DM Mono',ui-monospace,monospace" font-weight="500" font-size="10" letter-spacing="1.500" fill="#022822">DAYS</text></svg><div><h3>The Challenge&nbsp;1 Guarantee</h3>
+<p>If you want your money back within 30 days, for any reason, we&rsquo;ll refund&nbsp;you.</p></div></div>
+<div class="g1-b" role="img" aria-label="Your 30 days cover all 12 days of Challenge 1."><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="g1-k" aria-hidden="true"><span>Challenge&nbsp;1</span><span>Day&nbsp;30</span></div></div>
 </div>
 </div></section>
 <footer class="sf"><div class="sf-in"><span>&copy; 2026 Dad of the Year, LLC.</span><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/accessibility">Accessibility</a></div></footer>

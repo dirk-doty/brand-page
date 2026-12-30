@@ -11,14 +11,14 @@ UID:doty-summit-2027-01@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270121
-SUMMARY:Dad Challenge 1: 12 Days\, Ten Minutes Each
+SUMMARY:Dad Challenge 1
 DESCRIPTION:Every day you spend ten minutes alone with each kid\, and they
   pick what you do. 12 days\, one small thing a day\, and other dads do it
   too. Sign ups close Thu Jan 7.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Ten Minutes Each
+DESCRIPTION:Tomorrow: Dad Challenge 1 starts
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
@@ -27,14 +27,14 @@ UID:doty-summit-2027-02@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270218
-SUMMARY:Dad Challenge 2: 12 Days\, Phone Down
+SUMMARY:Dad Challenge 2
 DESCRIPTION:From dinner to bedtime your phone stays in a drawer. 12 days\,
   one small thing a day\, and other dads do it too. Sign ups close Thu Feb
   4.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Phone Down
+DESCRIPTION:Tomorrow: Dad Challenge 2 starts
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
@@ -43,14 +43,14 @@ UID:doty-summit-2027-03@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270318
-SUMMARY:Dad Challenge 3: 12 Days\, Teach Them Tools
+SUMMARY:Dad Challenge 3
 DESCRIPTION:Every day you hand them one real tool\, show them how it works
  \, and they use it. 12 days\, one small thing a day\, and other dads do i
  t too. Sign ups close Thu Mar 4.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Teach Them Tools
+DESCRIPTION:Tomorrow: Dad Challenge 3 starts
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
@@ -59,14 +59,14 @@ UID:doty-summit-2027-04@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270415
-SUMMARY:Dad Challenge 4: 12 Days\, Outside Before Dinner
+SUMMARY:Dad Challenge 4
 DESCRIPTION:Every day you get them outside for twenty minutes before dinne
  r\, rain or sun. 12 days\, one small thing a day\, and other dads do it t
  oo. Sign ups close Thu Apr 1.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Outside Before Dinner
+DESCRIPTION:Tomorrow: Dad Challenge 4 starts
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
@@ -75,14 +75,14 @@ UID:doty-summit-2027-05@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270513
-SUMMARY:Dad Challenge 5: 12 Days\, Move Together
+SUMMARY:Dad Challenge 5
 DESCRIPTION:Every day you and the kids do one hard physical thing together
  . 12 days\, one small thing a day\, and other dads do it too. Sign ups cl
  ose Thu Apr 29.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Move Together
+DESCRIPTION:Tomorrow: Dad Challenge 5 starts
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
@@ -91,14 +91,14 @@ UID:doty-summit-2027-06@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270610
-SUMMARY:Dad Challenge 6: 12 Days\, Build One Thing
+SUMMARY:Dad Challenge 6
 DESCRIPTION:You build one thing with them\, a little every day\, until it'
  s done. 12 days\, one small thing a day\, and other dads do it too. Sign 
  ups close Thu May 27.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Build One Thing
+DESCRIPTION:Tomorrow: Dad Challenge 6 starts
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
@@ -107,14 +107,14 @@ UID:doty-summit-2027-07@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270626
 DTEND;VALUE=DATE:20270708
-SUMMARY:Dad Challenge 7: 12 Days\, Call the Guys
+SUMMARY:Dad Challenge 7
 DESCRIPTION:Every day you and the kids pick one man who matters to you and
   call him. 12 days\, one small thing a day\, and other dads do it too. Si
  gn ups close Thu Jun 24.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Call the Guys
+DESCRIPTION:Tomorrow: Dad Challenge 7 starts
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
@@ -123,14 +123,14 @@ UID:doty-summit-2027-08@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270724
 DTEND;VALUE=DATE:20270805
-SUMMARY:Dad Challenge 8: 12 Days\, Fire and Stars
+SUMMARY:Dad Challenge 8
 DESCRIPTION:Every day ends outside with them\, at sunset\, around a fire o
  r under the stars. 12 days\, one small thing a day\, and other dads do it
   too. Sign ups close Thu Jul 22.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Fire and Stars
+DESCRIPTION:Tomorrow: Dad Challenge 8 starts
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
@@ -139,14 +139,14 @@ UID:doty-summit-2027-09@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270821
 DTEND;VALUE=DATE:20270902
-SUMMARY:Dad Challenge 9: 12 Days\, Walk and Talk
+SUMMARY:Dad Challenge 9
 DESCRIPTION:Every day you take one of your kids on a walk\, ask one questi
  on and listen. 12 days\, one small thing a day\, and other dads do it too
  . Sign ups close Thu Aug 19.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Walk and Talk
+DESCRIPTION:Tomorrow: Dad Challenge 9 starts
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
@@ -155,14 +155,14 @@ UID:doty-summit-2027-10@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270918
 DTEND;VALUE=DATE:20270930
-SUMMARY:Dad Challenge 10: 12 Days\, Feed the Family
+SUMMARY:Dad Challenge 10
 DESCRIPTION:Every day you make part of a meal with them\, and they do the 
  real work. 12 days\, one small thing a day\, and other dads do it too. Si
  gn ups close Thu Sep 16.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Feed the Family
+DESCRIPTION:Tomorrow: Dad Challenge 10 starts
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
@@ -171,14 +171,14 @@ UID:doty-summit-2027-11@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20271016
 DTEND;VALUE=DATE:20271028
-SUMMARY:Dad Challenge 11: 12 Days\, Lend a Hand
+SUMMARY:Dad Challenge 11
 DESCRIPTION:Every day you and the kids do one thing to help someone outsid
  e your house. 12 days\, one small thing a day\, and other dads do it too.
   Sign ups close Thu Oct 14.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Lend a Hand
+DESCRIPTION:Tomorrow: Dad Challenge 11 starts
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
@@ -187,14 +187,14 @@ UID:doty-summit-2027-12@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20271113
 DTEND;VALUE=DATE:20271125
-SUMMARY:Dad Challenge 12: 12 Days\, Say Thanks
+SUMMARY:Dad Challenge 12
 DESCRIPTION:Every day you and the kids thank one person\, out loud or with
   a note. 12 days\, one small thing a day\, and other dads do it too. Sign
   ups close Thu Nov 11.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Say Thanks
+DESCRIPTION:Tomorrow: Dad Challenge 12 starts
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
@@ -203,14 +203,14 @@ UID:doty-summit-2027-13@doty.media
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20271211
 DTEND;VALUE=DATE:20271223
-SUMMARY:Dad Challenge 13: 12 Days\, Start a Tradition
+SUMMARY:Dad Challenge 13
 DESCRIPTION:Every day you do one small Christmas thing with them that you'
  ll do again next year. 12 days\, one small thing a day\, and other dads d
  o it too. Sign ups close Thu Dec 9.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tomorrow: 12 Days\, Start a Tradition
+DESCRIPTION:Tomorrow: Dad Challenge 13 starts
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
