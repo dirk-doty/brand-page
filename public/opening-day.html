@@ -405,7 +405,7 @@ function show(y){
     clearTimeout(late); if(mine!==turn||failed)return; failed=true;
     /* The 5 payment spots are taken. He can still pay in full, and the page says so. */
     if(why&&why.message==='plan-full'){cap('opening day plan full');shut();y.classList.add('gone');y.setAttribute('aria-disabled','true');y.setAttribute('tabindex','-1');
-      setTimeout(function(){say(['The 5 payment spots are taken. You can still pay in\u00a0full.']);},60);return;}
+      setTimeout(function(){say(['The 5 payment spots are gone. You can still pay in\u00a0full.']);},60);return;}
     /* Our previews hold no Stripe key, so the form can't open there. The sheet stays up with a box that says so, and the rest of it can be looked at. */
     if(PREVIEW){if(co){try{co.destroy();}catch(e){}co=null;}var st=d.createElement('p');st.className='pay-stand';st.textContent='Stripe\u2019s order form opens here on the live page. A preview can\u2019t open it.';var pf=d.getElementById('payform');pf.textContent='';pf.appendChild(st);return;}
     cap('opening day form failed',{pay:way});
