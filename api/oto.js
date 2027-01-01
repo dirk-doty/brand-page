@@ -81,6 +81,8 @@ export default async function handler(req, res) {
   const other = SUMMIT_OTHER[which];
   // An order from the Summit order form (api/summit-checkout.js) already is DOTY Summit, so there is nothing to add to it in one click (23 Dec 2026).
   if (cs.metadata && SUMMIT_OTHER[cs.metadata.summit_offer]) return res.status(409).json({ error: 'already', has: cs.metadata.summit_offer });
+  // An order from the Opening Day order form (api/opening-day-checkout.js) is never offered a one click charge, so none can be made on it (1 Jan 2027).
+  if (cs.metadata && cs.metadata.opening_day) return res.status(409).json({ error: 'not-this-order' });
   let tries = 0, notesDown = false; // notesDown: Stripe didn't answer a note, so we don't make him wait on another one
   if (other) {
     const m = pi.metadata || {};

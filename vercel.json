@@ -58,6 +58,10 @@
       "destination": "/summit-founding.html"
     },
     {
+      "source": "/opening-day",
+      "destination": "/opening-day.html"
+    },
+    {
       "source": "/crew",
       "destination": "/crew.html"
     },

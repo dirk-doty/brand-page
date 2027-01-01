@@ -10,6 +10,7 @@ import { OURS, userData, sendEvent } from './_meta.js';
 import { buyerToAttio, mtDate } from './_attio.js';
 import { PRICES, cart, orderSale, note } from './_sales.js';
 import { FORM_OFFERS, summitFormOrder } from './_summit-form.js';
+import { WAYS as OPENING_DAY, openingDayOrder } from './_opening-day.js';
 // Optional: ATTIO_API_KEY. When set, every real paid order puts the buyer on the Attio Dads list as a Buyer (20 Dec 2026).
 
 const TAGS = { deck: 25434786, phone: 25434787, reset: 25434788, b52: 26601154, rainy: 26905652, council: 26905653 };
@@ -123,6 +124,11 @@ export default async function handler(req, res) {
   // DOTY Summit bought on its own order form (/summit-founding, 23 Dec 2026). It isn't one of the products below, so it has its own steps.
   if (FORM_OFFERS.includes(session.metadata?.summit_offer)) {
     const done = await summitFormOrder(session, { email, name, stripeKey, kitKey, kit, alreadySent });
+    return res.status(done.status).json(done.body);
+  }
+  // Opening Day bought on its own order form (/opening-day, 1 Jan 2027). Its own steps too, in api/_opening-day.js.
+  if (OPENING_DAY.includes(session.metadata?.opening_day)) {
+    const done = await openingDayOrder(session, { email, name, stripeKey, kitKey, kit, alreadySent });
     return res.status(done.status).json(done.body);
   }
   const { bought, system } = cart(session);

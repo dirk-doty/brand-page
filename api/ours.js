@@ -35,6 +35,8 @@ export default async function handler(req, res) {
   if (OURS(s.customer_details?.email || s.customer_email)) return res.status(200).json({ ours: true, sales: [] });
   // An order from the Summit order form is counted by our server alone (api/_summit-form.js), so no page ever sends it (23 Dec 2026).
   if (s.metadata?.summit_offer) return res.status(200).json(nothing);
+  // The same goes for an order from the Opening Day order form (api/_opening-day.js, 1 Jan 2027).
+  if (s.metadata?.opening_day) return res.status(200).json(nothing);
   const pay = s.payment_intent; // none on a subscription checkout. With nowhere to keep the note, the server's copy counts it alone.
   if (s.payment_status !== 'paid' || !(s.amount_total > 0) || !pay) return res.status(200).json(nothing);
 
