@@ -335,7 +335,7 @@ function youreIn(pay,j){
   if(shown)return;shown=true;
   /* A weekday stays on one line with its date, and a month with its day. */
   function whole(t){return String(t).replace(/ /g,'\u00a0');}
-  if(j&&j.start)d.getElementById('thxs').textContent=tail('Your 90 days start '+whole(j.start)+'. Your first step comes by email that morning.');
+  if(j&&j.start)d.getElementById('thxs').textContent=tail('Your 90 days start '+whole(j.start)+'. The first step comes by email that morning.');
   if(pay==='plan'){var n=d.getElementById('thxn');
     n.textContent=tail(j&&j.next&&j.next.length?'Your next four payments of $495 are on '+list(j.next.map(whole))+'.':'Your next four payments of $495 come every 3 weeks.');n.hidden=false;}
   d.getElementById('okbar').hidden=false;
