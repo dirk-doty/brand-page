@@ -11,23 +11,37 @@ import { note } from './_sales.js';
 
 export const WAYS = ['full', 'plan'];
 // full  $1,995 once (Stripe price price_1UsxwZRSkOmNEmoxLmYKwXsa).
-// plan  5 payments of $495, three weeks apart (Dirk, 31 Dec 2026). The form takes the first today. The other four come from a Stripe plan on
-//       price_1UsxwbRSkOmNEmoxNt14BGU0 ($495 every 3 weeks), which starts 21 days after the form opened and stops itself after its fourth charge.
+// plan  5 payments of $495 (Dirk, 31 Dec 2026), two weeks apart, the first when he reserves and the last two weeks before the finish
+//       (Dirk, 1 Jan 2027: "Yes two weeks is perfect. First one when they reserve their spot. The last one needs to be two weeks from the finish though.").
+//       The form takes the first today. The other four come from a Stripe plan that charges $495 on January 21, February 4, February 18 and March 4
+//       and then stops itself. It is pay as you go: a dad can stop before any payment and gives up his spot (our pick from the read of the lending
+//       rules, with Dirk as a decision on 1 Jan 2027).
+//       THE PLAN'S PRICE IS NOT MADE YET. It is $495 every 2 weeks on product prod_VunXvgSFVFFcxr, and making it in live Stripe needs Dirk's word.
+//       Its id goes in Vercel's settings as OPENING_DAY_PLAN_PRICE. Until then no 5 payment form opens (api/opening-day-checkout.js answers 503).
+//       The old price, price_1UsxwbRSkOmNEmoxNt14BGU0, is $495 every 3 weeks: never use it here.
 export const PAY = {
   full: { cents: 199500, price: 'price_1UsxwZRSkOmNEmoxLmYKwXsa', sku: 'opening-day-full', name: 'Opening Day', line: 'Opening Day' },
-  plan: { cents: 49500, plan: 'price_1UsxwbRSkOmNEmoxNt14BGU0', sku: 'opening-day-plan', name: 'Opening Day, 5 payments', line: 'Opening Day, payment 1 of 5' },
+  plan: { cents: 49500, get plan() { return process.env.OPENING_DAY_PLAN_PRICE || null; }, sku: 'opening-day-plan', name: 'Opening Day, 5 payments', line: 'Opening Day, payment 1 of 5' },
 };
-export const GAP = 21 * 86400; // three weeks between payments
+const DAY = 86400;
+export const FIRST = Date.UTC(2027, 0, 18, 7) / 1000; // Monday, January 18, 2027, midnight in Denver: the first crew's first day
+export const GAP = 14 * DAY; // two weeks between payments
 export const MORE = 4; // payments after the first
-export const PLAN_SPOTS = 10; // how many dads can be on the plan at once. Our number until Dirk sets his.
+export const PLAN_SPOTS = 10; // how many dads can be on the plan. Our number until Dirk sets his.
+// The 5 payment plan closes when the crew starts. From then on a first payment would land days before the second. Our pick.
+export const PLAN_CLOSES = FIRST;
+// What time it is, in seconds. The tests set their own.
+export const T = { now: () => Math.floor(Date.now() / 1000) };
 const TAG = 28099237; // Kit tag opening-day-buyer (made 1 Jan 2027). No email hangs on it yet: Dirk OKs every email first.
 const TITLE = 'Opening Day'; // the name Attio gets
 
-// When the plan charges, counted from the second the form opened: days 21, 42, 63 and 84.
-export function planDates(createdS) { return Array.from({ length: MORE }, (x, i) => createdS + (i + 1) * GAP); }
-// When the plan stops. One second before a sixth payment would come due (day 105), so Stripe ends the plan and never bills it.
+// When the plan charges: the first crew's first four call days that are two weeks apart. Thursday, January 21, at 10am in Denver, then
+// February 4, February 18 and March 4. The last is two weeks before the finish on March 18. The same dates for every dad, whenever he reserved.
+const CHARGE_1 = FIRST + 3 * DAY + 10 * 3600;
+export function planDates() { return Array.from({ length: MORE }, (x, i) => CHARGE_1 + i * GAP); }
+// When the plan stops. One second before a sixth payment would come due (March 18), so Stripe ends the plan and never bills it.
 // It has to sit at the end of the last paid stretch: Stripe cuts the last payment down when a plan ends part way through one.
-export function planEnd(createdS) { return createdS + (MORE + 1) * GAP - 1; }
+export function planEnd() { return CHARGE_1 + MORE * GAP - 1; }
 
 async function stripe(path, key, opts = {}) {
   try {
@@ -43,7 +57,7 @@ async function stripe(path, key, opts = {}) {
   } catch (e) { return { ok: false, status: 0, j: null }; }
 }
 
-// The other four payments. The form took today's $495 and saved the card. Stripe's plan charges $495 on days 21, 42, 63 and 84 and then ends.
+// The other four payments. The form took today's $495 and saved the card. Stripe's plan charges $495 on the four dates above and then ends.
 // The wait before its first charge is set with trial_end, as api/_summit-form.js does. Nothing is charged here.
 // A note on the payment and Stripe's idempotency key keep a second post from starting a second plan.
 // Answers { plan } when he has one, or { error } when it couldn't start this time, with the payment's notes as it just read them.
@@ -56,12 +70,13 @@ async function startPlan(session, payment, stripeKey) {
   const customer = typeof session.customer === 'string' ? session.customer : session.customer && session.customer.id;
   const pm = typeof pi.j.payment_method === 'string' ? pi.j.payment_method : pi.j.payment_method && pi.j.payment_method.id;
   if (!customer || !pm) { console.error('opening day: no saved card on a paid plan order', id); return { error: 'opening-day-no-card', notes }; }
+  if (!PAY.plan.plan) { console.error('opening day: the plan has no price yet', id); return { error: 'opening-day-no-price', notes }; }
   const q = new URLSearchParams();
   q.set('customer', customer);
   q.set('default_payment_method', pm);
   q.set('items[0][price]', PAY.plan.plan);
-  q.set('trial_end', String(session.created + GAP));
-  q.set('cancel_at', String(planEnd(session.created)));
+  q.set('trial_end', String(planDates()[0]));
+  q.set('cancel_at', String(planEnd()));
   q.set('off_session', 'true');
   q.set('description', PAY.plan.name);
   q.set('metadata[doty_sku]', PAY.plan.sku);

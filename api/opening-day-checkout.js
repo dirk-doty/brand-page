@@ -2,44 +2,55 @@
 // The order form for Opening Day on its own page, /opening-day (1 Jan 2027). Built the way api/summit-checkout.js is: Stripe's own form takes the card,
 // and nothing is charged until he pays on it.
 //   POST { pay: 'full' | 'plan' }   opens the form (Stripe embedded Checkout) and answers { clientSecret }.
-//                                   409 { error: 'plan-full' } when the 5 payment spots are taken.
-//   GET  ?session_id=cs_...         tells the page he comes back to whether that form was paid: { status, pay, start, next }. No buyer details.
+//                                   409 { error: 'plan-full' } when the 5 payment spots are taken, or the crew has started.
+//                                   503 { error: 'plan-not-ready' } while the plan's price is not made in Stripe (see api/_opening-day.js).
+//   GET  ?session_id=cs_...         tells the page he comes back to whether that form was paid: { status, pay, start, call, next }. No buyer details.
 //                                   status is complete, open, expired, none (no such Opening Day form) or unknown (Stripe couldn't say).
 // full  $1,995 once.
-// plan  $495 today, then $495 four more times, three weeks apart. The form takes the first and saves the card. When Stripe posts the paid order to
-//       api/stripe-webhook.js, api/_opening-day.js starts a plan for the other four, and that plan stops itself after its fourth charge.
+// plan  $495 today, then $495 on January 21, February 4, February 18 and March 4. The form takes the first and saves the card. When Stripe posts the
+//       paid order to api/stripe-webhook.js, api/_opening-day.js starts a plan for the other four, and that plan stops itself after its fourth charge.
 //       It can't be a plain subscription form: it would have no end, and the page promises five payments.
-// Needs in Vercel env: STRIPE_KEY (the restricted key, with Checkout Sessions set to Write).
-// OPENING_DAY_TICK=1 in Vercel env adds a box he has to tick ("All sales are final"). It is OFF until Dirk has seen how it looks on the live form
-// (his rule, 21 Dec 2026: no new box, field or step on a checkout without his OK). Stripe only shows the box when the account has a Terms of Service
-// address in its settings. If Stripe refuses the box, the form opens without it.
-import { WAYS, PAY, PLAN_SPOTS, planDates } from './_opening-day.js';
+// Needs in Vercel env: STRIPE_KEY (the restricted key, with Checkout Sessions set to Write), and OPENING_DAY_PLAN_PRICE for the 5 payment plan.
+// THE BOX HE TICKS ("All sales are final. No refunds.") IS ON. Our read of the card networks' guidance (1 Jan 2027) is that a no refund policy only
+// holds up when the buyer agreed to it at checkout. Stripe only shows the box when the account has a Terms of Service address in its settings, and
+// Dirk sees how it looks on the live form before a dad does (his rule, 21 Dec 2026: no new box on a checkout without his OK). If Stripe refuses the
+// box, the form opens without it and says so in the log. OPENING_DAY_TICK=0 in Vercel env switches the box off.
+import { WAYS, PAY, PLAN_SPOTS, PLAN_CLOSES, FIRST, T, planDates } from './_opening-day.js';
 
 const SITES = ['https://doty.media', 'https://www.doty.media'];
 // A Vercel preview shows the form on its own address, so we can look at it before it is live. Production only answers our own site.
 const PREVIEW = /^https:\/\/[a-z0-9-]+\.vercel\.app$/;
 const DENVER = 'America/Denver';
-const FIRST = Date.UTC(2027, 0, 18, 7) / 1000; // Monday, January 18, 2027, midnight in Denver: the first group's first day
+const CREW_DAYS = 14; // a new crew starts every two weeks (Dirk, 1 Jan 2027: "We should start a new group every two weeks, right?")
 
 const dayOf = (s) => new Date(s * 1000).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: DENVER });
 const list = (a) => (a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || '');
 
-// The words under the form's button. The dates are worked out the way the charges are, from the second the form opened.
-export function terms(which, nowS) {
-  if (which === 'full') return 'One payment of $1,995. All sales are final.';
-  return `This is payment 1 of 5. The next four are $495 each, on ${list(planDates(nowS).map(dayOf))}. That’s $2,475 in all. All sales are final.`;
+// The words under the form's button. Everything the plan asks of him is here, before he pays: the four dates, the total, that we charge the card
+// by ourselves, and how to stop.
+// "No refunds" is said once on our sheet, right above the form, and once where he agrees to it. With the box to tick on, the box says it, so
+// the words under the button don't say it a third time (box true). Without the box, the words under the button say it.
+const FINAL = 'All sales are final. No refunds.';
+export function terms(which, box) {
+  if (which === 'full') return box ? '' : 'One payment of $1,995. ' + FINAL;
+  const plan = `This is payment 1 of 5. The next 4 are $495 each, on ${list(planDates().map(dayOf))}. That’s $2,475 in all. We charge this card on each date. You can stop before any payment, but you give up your spot. To stop, email howdy@doty.media.`;
+  return box ? plan : plan + ' ' + FINAL;
 }
 
-// The Monday his 90 days start. The first group starts Monday, January 18. A dad who joins after that starts the Monday after he joins.
-export function startDay(createdS) {
-  if (createdS >= FIRST) {
-    const [m, d, y] = new Date(createdS * 1000).toLocaleDateString('en-US', { timeZone: DENVER }).split('/').map(Number);
-    const noon = new Date(Date.UTC(y, m - 1, d, 12));
-    noon.setUTCDate(noon.getUTCDate() + (((8 - noon.getUTCDay()) % 7) || 7));
-    return noon.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
-  }
-  return new Date(FIRST * 1000).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: DENVER });
+// The Monday his crew starts, as a date at noon. The first crew starts Monday, January 18, and a new one starts every two weeks.
+// A dad who orders once a crew has started is in the next one. The days are counted on Denver's calendar, so a clock change can't move a Monday.
+function crewNoon(createdS) {
+  const first = new Date(Date.UTC(2027, 0, 18, 12));
+  if (createdS < FIRST) return first;
+  const [m, d, y] = new Date(createdS * 1000).toLocaleDateString('en-US', { timeZone: DENVER }).split('/').map(Number);
+  const days = Math.round((Date.UTC(y, m - 1, d, 12) - first.getTime()) / 86400000);
+  first.setUTCDate(first.getUTCDate() + (Math.floor(days / CREW_DAYS) + 1) * CREW_DAYS);
+  return first;
 }
+const longDay = (noon) => noon.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+export function startDay(createdS) { return longDay(crewNoon(createdS)); }
+// His first call: the Thursday of his first week.
+export function callDay(createdS) { const t = crewNoon(createdS); t.setUTCDate(t.getUTCDate() + 3); return longDay(t); }
 
 async function paid(req, res, key) {
   const sid = String((req.query && req.query.session_id) || '');
@@ -56,7 +67,7 @@ async function paid(req, res, key) {
   const pay = s.metadata && WAYS.includes(s.metadata.opening_day) ? s.metadata.opening_day : null;
   if (!pay) return res.status(200).json({ status: 'none', pay: null });
   const status = s.status === 'complete' && s.payment_status === 'paid' ? 'complete' : s.status === 'expired' ? 'expired' : 'open';
-  return res.status(200).json({ status, pay, start: startDay(s.created), next: pay === 'plan' ? planDates(s.created).map(dayOf) : [] });
+  return res.status(200).json({ status, pay, start: startDay(s.created), call: callDay(s.created), next: pay === 'plan' ? planDates().map(dayOf) : [] });
 }
 
 // How many dads are on the 5 payment plan. Every plan ever started counts, finished ones too. If our key may not look, or Stripe is slow,
@@ -85,8 +96,11 @@ export default async function handler(req, res) {
   const which = body && WAYS.includes(body.pay) ? body.pay : null;
   if (!which) return res.status(400).json({ error: 'bad-pay' });
   const O = PAY[which];
-  if (which === 'plan' && (await planTaken(key)) >= PLAN_SPOTS) return res.status(409).json({ error: 'plan-full' });
-  const now = Math.floor(Date.now() / 1000);
+  if (which === 'plan') {
+    // No price for the plan yet: no form, so no dad pays a first $495 with nothing behind it to take the other four.
+    if (!O.plan) return res.status(503).json({ error: 'plan-not-ready' });
+    if (T.now() >= PLAN_CLOSES || (await planTaken(key)) >= PLAN_SPOTS) return res.status(409).json({ error: 'plan-full' });
+  }
   const site = preview ? origin : 'https://doty.media';
 
   const p = new URLSearchParams();
@@ -96,7 +110,7 @@ export default async function handler(req, res) {
   p.set('line_items[0][price_data][currency]', 'usd');
   p.set('line_items[0][price_data][unit_amount]', String(O.cents));
   p.set('line_items[0][price_data][product_data][name]', O.line);
-  p.set('custom_text[submit][message]', terms(which, now));
+  p.set('custom_text[submit][message]', terms(which, false));
   p.set('customer_creation', 'always');
   // The other four payments are charged on the saved card, so the form asks for that and says so.
   if (which === 'plan') p.set('payment_intent_data[setup_future_usage]', 'off_session');
@@ -130,13 +144,15 @@ export default async function handler(req, res) {
     } catch (e) { return null; }
   };
 
-  // The box he ticks, when it is switched on. Stripe refuses it on an account with no Terms of Service address, so a refused form opens again without it.
-  let tick = process.env.OPENING_DAY_TICK === '1';
+  // The box he ticks. Stripe refuses it on an account with no Terms of Service address, so a refused form opens again without it.
+  let tick = process.env.OPENING_DAY_TICK !== '0';
   let got = null;
   if (tick) {
     const withBox = new URLSearchParams(p);
     withBox.set('consent_collection[terms_of_service]', 'required');
-    withBox.set('custom_text[terms_of_service_acceptance][message]', 'I agree to the [Terms](https://doty.media/terms). All sales are final.');
+    withBox.set('custom_text[terms_of_service_acceptance][message]', 'I agree to the [Terms](https://doty.media/terms). ' + FINAL);
+    const under = terms(which, true);
+    if (under) withBox.set('custom_text[submit][message]', under); else withBox.delete('custom_text[submit][message]');
     got = await open(withBox);
     if (got && !got.r.ok && got.r.status === 400) { console.error('opening day form: Stripe refused the tick box', got.j && got.j.error ? got.j.error.code || got.j.error.type : null); tick = false; got = null; }
   }
