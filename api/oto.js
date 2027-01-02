@@ -19,14 +19,16 @@ const OFFERS = {
   monthly: { cents: 4700, tag: 27528321, sku: 'summit-monthly-founding', name: 'DOTY Summit founding monthly', key: 'oto-monthly-', event: 'purchase_monthly_', url: 'https://doty.media/summit-monthly',
     price: 'price_1UnpTiRSkOmNEmox5crU9X6O', first: 'price_1UnpTiRSkOmNEmoxit1VXPjq' },
 };
-// Challenge start dates: Sat Jan 9 2027, then every 28 days, at 10am MT (17:00 UTC).
+// Challenge start dates, at 10am MT (17:00 UTC): Challenge 1 is Sat Jan 16 2027, Challenge 2 is Sat Feb 6 2027, then every 28 days.
+// (Challenge 1 was Sat Jan 9. It moved back a week on 1 Jan 2027. Feb 6 and every later date stayed.)
 // The $47 charged today pays for the next challenge to start: the first start date more than two days away (squad sign ups close two days before).
-// The plan's own $47 then starts one challenge later. Bought before Thu Jan 7: today's $47 is Challenge 1, the next $47 is Sat Feb 6 (19 Dec 2026 fix:
+// The plan's own $47 then starts one challenge later. Bought before Thu Jan 14: today's $47 is Challenge 1, the next $47 is Sat Feb 6 (19 Dec 2026 fix:
 // the old code set the next charge to Jan 9, so a December buyer would have paid $47 twice before Challenge 2).
-const C1 = Date.UTC(2027, 0, 9, 17, 0, 0) / 1000;
+const C1 = Date.UTC(2027, 0, 16, 17, 0, 0) / 1000;
+const C2 = Date.UTC(2027, 1, 6, 17, 0, 0) / 1000;
 const STEP = 28 * 86400;
-function nextStart(nowS) { let t = C1; while (t < nowS + 2 * 86400) t += STEP; return t; }
-function nextCharge(nowS) { return nextStart(nowS) + STEP; }
+function nextStart(nowS) { if (C1 >= nowS + 2 * 86400) return C1; let t = C2; while (t < nowS + 2 * 86400) t += STEP; return t; }
+function nextCharge(nowS) { const s = nextStart(nowS); return s === C1 ? C2 : s + STEP; }
 // The two ways to buy DOTY Summit. A dad gets one of them on an order, never both.
 const SUMMIT_OTHER = { summit: 'monthly', monthly: 'summit' };
 const SITES = ['https://doty.media', 'https://www.doty.media'];
@@ -198,4 +200,4 @@ export default async function handler(req, res) {
   return res.status(200).json({ ok: true, id: paidId });
 }
 
-export { OFFERS, nextCharge, C1, STEP }; // api/ours.js reads the names and prices from here; the Summit order form (api/summit-checkout.js, api/_summit-form.js) reads the start dates too
+export { OFFERS, nextCharge, C1, C2, STEP }; // api/ours.js reads the names and prices from here; the Summit order form (api/summit-checkout.js, api/_summit-form.js) reads the start dates too

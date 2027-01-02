@@ -8,8 +8,8 @@ var PK='pk_live_51QbpzxRSkOmNEmox1rTmAqyBXmlkitOB95mKoYkFklYOS7EmQCvVQpTShwI9wlU
 function cap(n,p){try{if(window.posthog&&posthog.capture)posthog.capture(n,p||{});}catch(e){}}
 
 /* His last screen. The words are the ones his order page (/start) uses for the same two offers. */
-var IN={summit:{eb:'DOTY Summit \u00b7 founding\u00a0member',h:['Your 2027','is set.'],p:'All 13 Dad Challenges are yours. Challenge\u00a01 starts Sat Jan\u00a09, and sign ups close Thu Jan\u00a07. We\u2019ll email you everything you need before it\u00a0starts.'},
-        monthly:{eb:'DOTY Summit \u00b7 monthly',h:['You\u2019re in','for 2027.'],p:'Challenge\u00a01 starts Sat Jan\u00a09, and sign ups close Thu Jan\u00a07. We\u2019ll email you everything you need before it\u00a0starts. Your next $47 is on Sat Feb\u00a06, when Challenge\u00a02 starts. You can cancel any time at\u00a0'}};
+var IN={summit:{eb:'DOTY Summit \u00b7 founding\u00a0member',h:['Your 2027','is set.'],p:'All 13 Dad Challenges are yours. Challenge\u00a01 starts Sat Jan\u00a016, and sign ups close Thu Jan\u00a014. We\u2019ll email you everything you need before it\u00a0starts.'},
+        monthly:{eb:'DOTY Summit \u00b7 monthly',h:['You\u2019re in','for 2027.'],p:'Challenge\u00a01 starts Sat Jan\u00a016, and sign ups close Thu Jan\u00a014. We\u2019ll email you everything you need before it\u00a0starts. Your next $47 is on Sat Feb\u00a06, when Challenge\u00a02 starts. You can cancel any time at\u00a0'}};
 var shown=false;
 function plain(){if(shown)return;shown=true;H.classList.remove('chk');}
 function youreIn(offer){

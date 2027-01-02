@@ -9,12 +9,12 @@ X-WR-TIMEZONE:America/Denver
 BEGIN:VEVENT
 UID:doty-summit-2027-01@doty.media
 DTSTAMP:20261217T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270121
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270128
 SUMMARY:Dad Challenge 1
 DESCRIPTION:Every day you spend ten minutes alone with each kid\, and they
   pick what you do. 12 days\, one small thing a day\, and other dads do it
-  too. Sign ups close Thu Jan 7.
+  too. Sign ups close Thu Jan 14.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

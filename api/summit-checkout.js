@@ -10,7 +10,7 @@
 //          api/stripe-webhook.js, api/_summit-form.js starts the $47 plan on the start date after that one, as a one click yes does in api/oto.js.
 //          It can't be a plain subscription form: Stripe's form would call the wait before the plan's first $47 a free trial.
 // Needs in Vercel env: STRIPE_KEY (the restricted key, with Checkout Sessions set to Write).
-import { OFFERS, nextCharge, C1, STEP } from './oto.js';
+import { OFFERS, nextCharge, C2, STEP } from './oto.js';
 
 const FORM = ['summit', 'monthly'];
 const SITES = ['https://doty.media', 'https://www.doty.media'];
@@ -25,7 +25,7 @@ export function terms(which, nowS) {
   return `$47 today is for Challenge ${challenge(nowS)}. Your next $47 is on ${day}, then every four weeks. Cancel any time at doty.media/manage.`;
 }
 // The number of the challenge today's $47 pays for: the next one to start.
-export function challenge(nowS) { return Math.round((nextCharge(nowS) - C1) / STEP); }
+export function challenge(nowS) { return Math.round((nextCharge(nowS) - C2) / STEP) + 1; }
 
 async function paid(req, res, key) {
   const sid = String((req.query && req.query.session_id) || '');

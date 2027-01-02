@@ -2,7 +2,7 @@
 import datetime, html, os, re, sys
 REPO = sys.argv[1]
 CH = [
- ("2027-01-09","12 One on Ones","Every day you spend ten minutes alone with each kid, and they pick what you do."),
+ ("2027-01-16","12 One on Ones","Every day you spend ten minutes alone with each kid, and they pick what you do."),
  ("2027-02-06","12 Phone Free Nights","From dinner to bedtime your phone stays in a drawer."),
  ("2027-03-06","12 Real Tools","Every day you hand them one real tool, show them how it works, and they use it."),
  ("2027-04-03","12 Days Outside","Every day you get them outside for twenty minutes before dinner, rain or sun."),
